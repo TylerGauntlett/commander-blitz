@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**564 cards** blocked by **463** capabilities.
+**565 cards** blocked by **464** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -476,6 +476,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [x-sized-ability-targets](#x-sized-ability-targets) | 1 | 1668 | engine |
 | [x-sized-linked-targets](#x-sized-linked-targets) | 1 | 12855 | engine |
 | [x-starting-loyalty](#x-starting-loyalty) | 1 | 6660 | engine |
+| [zero-toughness-clone-sandbox](#zero-toughness-clone-sandbox) | 1 | 8557 | engine |
 | [zombie-warrior-4-4-b-vigilance](#zombie-warrior-4-4-b-vigilance) | 1 | 2449 | token |
 
 ## rad-counters
@@ -7860,6 +7861,20 @@ Blocks **1** card.
 
 - **Nissa, Steward of Elements** (rank 6660) — `nissa_steward_of_elements`
   - Printed starting loyalty X (the planeswalker enters with X loyalty counters, X being the value chosen for {X} in its mana cost as it was cast)
+
+</details>
+
+## zero-toughness-clone-sandbox
+
+Blocks **1** card.
+
+- **(engine)** a verification sandbox position in which a creature card was put into a graveyard from the battlefield this turn (or a playable gate that accepts a printed 0/0 clone dying to state-based actions when its copy pool is empty), so a 0/0 as-enters clone over graveyard_arrival_this_turn can be proven
+  <br>Why the existing vocabulary won't do: The card itself is expressible as a self_enters_as_copy replacement (copying zone graveyard, controller any, types Creature, graveyard_arrival_this_turn [from_battlefield]; except_ add_subtypes Phyrexian), as Ezri Dax, Newly Joined is. But build_sandbox places its graveyard creature cards there directly, so none arrived from the battlefield this turn and the copy pool is empty; the printed 0/0 then dies to SBA, and the playable gate rejects a permanent that ends in the graveyard. Ezri passes only because she is a printed 2/2.
+
+<details><summary>Cards waiting on this</summary>
+
+- **Activated Sleeper** (rank 8557) — `activated_sleeper`
+  - You may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.
 
 </details>
 
