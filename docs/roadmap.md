@@ -1991,7 +1991,7 @@ it and dredge is offered. Abundance passes the six authoring gates in
 
 ### Federation Fleet (Star Trek Commander)
 
-Effort **M** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing · Awaiting decisions.
+Effort **M** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
 
 #### Today
 
@@ -2037,29 +2037,14 @@ whole-game test able to draw the deck.
   own item through `/plan-feature`, adds it to this item's `depends_on`, sets
   this item back to `proposed`, and opens the pull request with the cards and
   capabilities done so far. This item stays until the deck is whole.
-
-#### Open questions
-
-- **The set is newer than the card index.** `data/catalog/cards.sqlite` is
-  built from a Scryfall bundle older than this precon (its `meta` table names
-  the bundle), so of the cards `sync_precons.py --missing trc_federation_fleet`
-  lists, only the reprints are in the catalog; for every new Star Trek card
-  `author_cards.py --card` answers "no card named … in the catalog", and no
-  packet, template or gate can reach it. **Today**'s claim that the pipeline
-  can author the `--missing` list does not hold until the index is rebuilt.
-  Does a precon batch rebuild the catalog (`build_card_index.py --refresh`)
-  inside its own pull request, or does the refresh land first as its own item
-  that every `precon-trc-*` item depends on? Recommended: its own item, a
-  `chore(cards):` refresh of `cards.sqlite` and `registry_images.json` with the
-  new art, added to the `depends_on` of all four `precon-trc-*` items, because
-  a refresh moves every EDHREC rank and some oracle text across the whole
-  catalog and deserves its own review; the same question is open on
-  [precon-soc-prismari-artistry](precon-soc-prismari-artistry.md), and one
-  answer can settle both.
+- **The card index:** the set is newer than `data/catalog/cards.sqlite`, so
+  the run rebuilds it (`build_card_index.py --refresh`) inside its own pull
+  request as needed, before authoring the `--missing` list. No separate
+  refresh item comes first.
 
 ### Klingon Fury (Star Trek Commander)
 
-Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing · Awaiting decisions.
+Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
 
 #### Today
 
@@ -2105,26 +2090,14 @@ whole-game test able to draw the deck.
   own item through `/plan-feature`, adds it to this item's `depends_on`, sets
   this item back to `proposed`, and opens the pull request with the cards and
   capabilities done so far. This item stays until the deck is whole.
-
-#### Open questions
-
-- **The set is newer than the card index.** `data/catalog/cards.sqlite` is
-  built from a Scryfall bundle older than this precon (its `meta` table names
-  the bundle), so of the cards `sync_precons.py --missing trc_klingon_fury`
-  lists, only the reprints are in the catalog; for every new Star Trek card,
-  Worf, Defiant Commander among them, no packet, template or gate can reach
-  it. **Today**'s claim that the pipeline can author the `--missing` list does
-  not hold until the index is rebuilt. Does a precon batch rebuild the catalog
-  (`build_card_index.py --refresh`) inside its own pull request, or does the
-  refresh land first as its own item that every `precon-trc-*` item depends
-  on? Recommended: its own item, as on
-  [precon-trc-federation-fleet](precon-trc-federation-fleet.md), whose answer
-  settles this one too, because a refresh moves every EDHREC rank and some
-  oracle text across the whole catalog and deserves its own review.
+- **The card index:** the set is newer than `data/catalog/cards.sqlite`, so
+  the run rebuilds it (`build_card_index.py --refresh`) inside its own pull
+  request as needed, before authoring the `--missing` list. No separate
+  refresh item comes first.
 
 ### Landing Party (Star Trek Commander)
 
-Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing · Awaiting decisions.
+Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
 
 #### Today
 
@@ -2170,27 +2143,14 @@ whole-game test able to draw the deck.
   own item through `/plan-feature`, adds it to this item's `depends_on`, sets
   this item back to `proposed`, and opens the pull request with the cards and
   capabilities done so far. This item stays until the deck is whole.
-
-#### Open questions
-
-- **The set is newer than the card index.** `data/catalog/cards.sqlite` is
-  built from a Scryfall bundle older than this precon (its `meta` table names
-  the bundle), so of the cards `sync_precons.py --missing trc_landing_party`
-  lists, only the reprints and Captain Kirk, Boldly Going are in the catalog;
-  for every other new Star Trek card, Starship Enterprise and Commander Spock
-  among them, no packet, template or gate can reach it. **Today**'s claim
-  that the pipeline can author the `--missing` list does not hold until the
-  index is rebuilt. Does a precon batch rebuild the catalog
-  (`build_card_index.py --refresh`) inside its own pull request, or does the
-  refresh land first as its own item that every `precon-trc-*` item depends
-  on? Recommended: its own item, as on
-  [precon-trc-federation-fleet](precon-trc-federation-fleet.md), whose answer
-  settles this one too, because a refresh moves every EDHREC rank and some
-  oracle text across the whole catalog and deserves its own review.
+- **The card index:** the set is newer than `data/catalog/cards.sqlite`, so
+  the run rebuilds it (`build_card_index.py --refresh`) inside its own pull
+  request as needed, before authoring the `--missing` list. No separate
+  refresh item comes first.
 
 ### We Are the Borg (Star Trek Commander)
 
-Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing · Awaiting decisions.
+Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
 
 #### Today
 
@@ -2236,23 +2196,10 @@ whole-game test able to draw the deck.
   own item through `/plan-feature`, adds it to this item's `depends_on`, sets
   this item back to `proposed`, and opens the pull request with the cards and
   capabilities done so far. This item stays until the deck is whole.
-
-#### Open questions
-
-- **The set is newer than the card index.** `data/catalog/cards.sqlite` is
-  built from a Scryfall bundle older than this precon (its `meta` table names
-  the bundle), so of the cards `sync_precons.py --missing trc_we_are_the_borg`
-  lists, only the reprints (The Immortal Sun, Unwinding Clock, Stonespeaker
-  Crystal, Morphic Pool, Hive Mind Coprocessor) are in the catalog; for every
-  new Star Trek card, Locutus of Borg and The Borg Queen among them, no
-  packet, template or gate can reach it. **Today**'s claim that the pipeline
-  can author the `--missing` list does not hold until the index is rebuilt.
-  Does a precon batch rebuild the catalog (`build_card_index.py --refresh`)
-  inside its own pull request, or does the refresh land first as its own item
-  that every `precon-trc-*` item depends on? Recommended: its own item, as on
-  [precon-trc-federation-fleet](precon-trc-federation-fleet.md), whose answer
-  settles this one too, because a refresh moves every EDHREC rank and some
-  oracle text across the whole catalog and deserves its own review.
+- **The card index:** the set is newer than `data/catalog/cards.sqlite`, so
+  the run rebuilds it (`build_card_index.py --refresh`) inside its own pull
+  request as needed, before authoring the `--missing` list. No separate
+  refresh item comes first.
 
 ### Lorehold Spirit (Secrets of Strixhaven Commander)
 
