@@ -1,0 +1,22 @@
+{
+  "card_id": "u_s_s_enterprise_e_sovereign",
+  "name": "U.S.S. Enterprise-E, Sovereign",
+  "oracle_text": "When U.S.S. Enterprise-E enters, destroy all tapped creatures.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n8+ | Flying, vigilance",
+  "blocked_sentences": [
+    "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)",
+    "8+ | Flying, vigilance"
+  ],
+  "needs": [
+    {
+      "capability": "station",
+      "kind": "engine",
+      "what": "Station symbols (721) on keywords and triggered abilities: a keyword pair (8+ Flying, vigilance) gated at 8+ charge counters, and the Spacecraft becoming an artifact creature only at 8+ (721.2b), a noncreature artifact below it",
+      "why_existing_wont_do": "Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible"
+    }
+  ],
+  "closest_existing": [
+    "threshold",
+    "tap_permanents"
+  ],
+  "confidence": "high"
+}
