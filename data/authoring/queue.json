@@ -52522,12 +52522,12 @@
     },
     "Conjurer's Closet // Conjurer's Closet": {
       "edhrec_rank": 454,
-      "gate": null,
+      "gate": "template",
       "name": "Conjurer's Closet // Conjurer's Closet",
-      "reason": "",
+      "reason": "not a card that can be in a deck",
       "scryfall_id": "dc791c6a-331a-44f6-ab40-7a1ff9673170",
       "source": "",
-      "status": "pending",
+      "status": "unexpressible",
       "wanted": false
     },
     "Conjurer's Mantle": {
@@ -87292,12 +87292,12 @@
     },
     "Essence Flux // Essence Flux": {
       "edhrec_rank": 902,
-      "gate": null,
+      "gate": "template",
       "name": "Essence Flux // Essence Flux",
-      "reason": "",
+      "reason": "not a card that can be in a deck",
       "scryfall_id": "a4e971ed-f532-4f4b-a5ad-d08ff214fa9a",
       "source": "",
-      "status": "pending",
+      "status": "unexpressible",
       "wanted": false
     },
     "Essence Fracture": {
