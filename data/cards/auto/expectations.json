@@ -702,6 +702,13 @@
       "0": 42
     }
   },
+  "ambassador_k_ehleyr": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "ambition_s_cost": {
     "hand_size": {
       "0": 4
@@ -1992,6 +1999,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "b_elanna_torres_scrapper": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "back_in_town": {
     "zone": "graveyard"
   },
@@ -2532,6 +2543,10 @@
     "hand_size": {
       "0": 1
     },
+    "zone": "battlefield"
+  },
+  "beverly_crusher_ship_s_doctor": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "big_score": {
@@ -3967,6 +3982,13 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "captain_janeway_endgame": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "captain_lannery_storm": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -4565,6 +4587,10 @@
     },
     "zone": "graveyard"
   },
+  "chief_miles_o_brien": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "chief_of_the_foundry": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -4663,6 +4689,15 @@
   "chronomancer": {
     "battlefield_count": 33,
     "zone": "battlefield"
+  },
+  "chronomantic_escape": {
+    "graveyard_size": {
+      "0": 2
+    },
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "exile"
   },
   "chulane_teller_of_tales": {
     "battlefield_count": 33,
@@ -4895,6 +4930,13 @@
     },
     "zone": "battlefield"
   },
+  "cmdr_troi_outgoing_empath": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "coalition_relic": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -5097,6 +5139,13 @@
       "1": 1
     },
     "opponent_battlefield_count": 6,
+    "zone": "battlefield"
+  },
+  "commander_william_riker": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "commence_the_endgame": {
@@ -6258,6 +6307,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "data_exploring_humanity": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "dauntless_escort": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -7247,6 +7300,13 @@
     "battlefield_count": 33,
     "hand_size": {
       "0": 1
+    },
+    "zone": "battlefield"
+  },
+  "dr_pulaski_cynical_clinician": {
+    "battlefield_count": 33,
+    "life": {
+      "0": 40
     },
     "zone": "battlefield"
   },
@@ -8313,6 +8373,13 @@
   "enraged_revolutionary": {
     "zone": "battlefield"
   },
+  "ensign_harry_kim_operations": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "ensnared_by_the_mara": {
     "zone": "graveyard"
   },
@@ -9018,6 +9085,21 @@
   "faithbearer_paladin": {
     "zone": "battlefield"
   },
+  "faithful_mending": {
+    "graveyard_size": {
+      "0": 5
+    },
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 38
+    },
+    "life": {
+      "0": 42
+    },
+    "zone": "graveyard"
+  },
   "faithless_looting": {
     "graveyard_size": {
       "0": 5
@@ -9355,6 +9437,13 @@
     "zone": "battlefield"
   },
   "fetid_pools": {
+    "zone": "battlefield"
+  },
+  "fevered_visions": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "field_creeper": {
@@ -10596,6 +10685,16 @@
   },
   "geode_rager": {
     "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "geordi_la_forge_innovator": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 40
+    },
     "zone": "battlefield"
   },
   "geothermal_bog": {
@@ -13813,6 +13912,13 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "jean_luc_picard_luminary": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "jedit_ojanen": {
     "zone": "battlefield"
   },
@@ -13987,6 +14093,13 @@
   },
   "jukai_naturalist": {
     "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "julian_bashir_frontier_doctor": {
+    "battlefield_count": 33,
+    "graveyard_size": {
+      "0": 2
+    },
     "zone": "battlefield"
   },
   "jund_panorama": {
@@ -14411,6 +14524,13 @@
     },
     "library_size": {
       "0": 39
+    },
+    "zone": "battlefield"
+  },
+  "kes_evolving_telepath": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
     },
     "zone": "battlefield"
   },
@@ -16301,6 +16421,11 @@
     "zone": "battlefield"
   },
   "malcolm_keen_eyed_navigator": {
+    "zone": "battlefield"
+  },
+  "malfunctioning_holodeck": {
+    "battlefield_count": 33,
+    "opponent_battlefield_count": 5,
     "zone": "battlefield"
   },
   "malleable_impostor": {
@@ -18988,6 +19113,10 @@
   "omnath_locus_of_the_void": {
     "zone": "battlefield"
   },
+  "on_the_shoulders_of_giants": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "on_the_trail": {
     "battlefield_count": 33,
     "hand_size": {
@@ -21483,6 +21612,13 @@
     },
     "zone": "graveyard"
   },
+  "reg_barclay_fidgety_fantasist": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "regal_behemoth": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -22187,6 +22323,16 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "ro_laren_double_agent": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "life": {
+      "1": 40
+    },
+    "zone": "battlefield"
+  },
   "roadside_reliquary": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -22257,6 +22403,10 @@
     "zone": "battlefield"
   },
   "rolling_hamsphere": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "rom_and_leeta_unlikely_pair": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -23516,6 +23666,13 @@
     "tokens": {
       "count": 1,
       "id": "the_blackjack_3_3_c_flying_crew2"
+    },
+    "zone": "battlefield"
+  },
+  "seven_of_nine_tertiary_adjunct": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
     },
     "zone": "battlefield"
   },
@@ -25346,6 +25503,14 @@
     },
     "zone": "battlefield"
   },
+  "spot_felis_catus": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 1,
+      "id": "food_token"
+    },
+    "zone": "battlefield"
+  },
   "spotted_griffin": {
     "zone": "battlefield"
   },
@@ -25694,6 +25859,13 @@
       "battlefield",
       "graveyard"
     ]
+  },
+  "stonespeaker_crystal": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
   },
   "stonework_puma": {
     "zone": "battlefield"
@@ -26975,6 +27147,13 @@
       "0": 1
     },
     "zone": "exile"
+  },
+  "temporal_tribulation": {
+    "battlefield_count": 30,
+    "graveyard_size": {
+      "0": 3
+    },
+    "zone": "graveyard"
   },
   "tempt_with_bunnies": {
     "hand_size": {
@@ -28358,6 +28537,10 @@
   "tolarian_scholar": {
     "zone": "battlefield"
   },
+  "tom_paris_risk_taker": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "tomb_blade": {
     "battlefield_count": 33,
     "hand_size": {
@@ -28555,6 +28738,10 @@
     "zone": "battlefield"
   },
   "trained_orgg": {
+    "zone": "battlefield"
+  },
+  "training_center": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "tranquil_expanse": {
@@ -28940,6 +29127,10 @@
     "zone": "battlefield"
   },
   "tusked_colossodon": {
+    "zone": "battlefield"
+  },
+  "tuvok_chief_tactical_officer": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "twenty_toed_toad": {
@@ -29361,6 +29552,16 @@
       "battlefield",
       "graveyard"
     ]
+  },
+  "unification": {
+    "battlefield_count": 32,
+    "hand_size": {
+      "0": 3
+    },
+    "library_size": {
+      "0": 39
+    },
+    "zone": "battlefield"
   },
   "unite_the_coalition": {
     "zone": "graveyard"
@@ -30017,6 +30218,10 @@
     "zone": "battlefield"
   },
   "vibrant_cityscape": {
+    "zone": "battlefield"
+  },
+  "vic_fontaine_one_night_only": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "vicious_conquistador": {
@@ -31457,6 +31662,10 @@
     "zone": "battlefield"
   },
   "worf_chief_tactical_officer": {
+    "zone": "battlefield"
+  },
+  "worf_son_of_mogh": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "workshop_elders": {

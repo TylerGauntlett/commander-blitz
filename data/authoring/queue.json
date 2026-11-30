@@ -7172,12 +7172,12 @@
     },
     "Ambassador K'Ehleyr": {
       "edhrec_rank": 23544,
-      "gate": "template",
+      "gate": null,
       "name": "Ambassador K'Ehleyr",
-      "reason": "no template for: Parley — At the beginning of combat on your turn, each player reveals the top card of thei",
+      "reason": "",
       "scryfall_id": "5241fa80-1af1-4f9b-b2a2-cd94262e6f3d",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ambassador Laquatus": {
@@ -18892,12 +18892,12 @@
     },
     "B'Elanna Torres, Scrapper": {
       "edhrec_rank": 26833,
-      "gate": "template",
+      "gate": null,
       "name": "B'Elanna Torres, Scrapper",
-      "reason": "no template for: {2}, {T}: Surveil 2, then you may reveal the top card of your library. If an artifact card",
+      "reason": "",
       "scryfall_id": "85ed14c9-ff10-4c3b-856b-8128acc07aa8",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ba Sing Se": {
@@ -24632,12 +24632,12 @@
     },
     "Beverly Crusher, Ship's Doctor": {
       "edhrec_rank": 20798,
-      "gate": "template",
+      "gate": null,
       "name": "Beverly Crusher, Ship's Doctor",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, put a +1/+1 counter on each of up",
+      "reason": "",
       "scryfall_id": "35a289b9-18da-437a-ad0a-450accb99100",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Bewilder": {
@@ -39812,12 +39812,12 @@
     },
     "Captain Janeway, Endgame": {
       "edhrec_rank": 22511,
-      "gate": "template",
+      "gate": null,
       "name": "Captain Janeway, Endgame",
-      "reason": "no template for: Whenever one or more Officers you control deal combat damage to a player, you draw a card ",
+      "reason": "",
       "scryfall_id": "1fc05320-c8f8-4acd-8bac-86c4156352d2",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Captain Jean-Luc Picard": {
@@ -45792,12 +45792,12 @@
     },
     "Chief Miles O'Brien": {
       "edhrec_rank": 19209,
-      "gate": "template",
+      "gate": null,
       "name": "Chief Miles O'Brien",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, double the number of each kind of",
+      "reason": "",
       "scryfall_id": "095f7f84-b889-4536-a3a5-c40c643bdd00",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chief Montgomery Scott": {
@@ -46892,12 +46892,12 @@
     },
     "Chronomantic Escape": {
       "edhrec_rank": 12020,
-      "gate": "template",
+      "gate": null,
       "name": "Chronomantic Escape",
-      "reason": "no template for: Until your next turn, creatures can't attack you. Exile with three time counters on it",
+      "reason": "",
       "scryfall_id": "cb6989fd-05cf-4169-96c0-37c556454b92",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chronomaton": {
@@ -49682,12 +49682,12 @@
     },
     "Cmdr. Troi, Outgoing Empath": {
       "edhrec_rank": 21486,
-      "gate": "template",
+      "gate": null,
       "name": "Cmdr. Troi, Outgoing Empath",
-      "reason": "no template for: {T}: Target opponent whose turn it is may cast a spell from their hand without paying its ",
+      "reason": "",
       "scryfall_id": "7cc079c8-9c00-439f-9e5d-08e7c8e2c5ed",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Co-Option Adjutant": {
@@ -51422,12 +51422,12 @@
     },
     "Commander William Riker": {
       "edhrec_rank": 21252,
-      "gate": "template",
+      "gate": null,
       "name": "Commander William Riker",
-      "reason": "no template for: {1}, {T}: You and target opponent each draw two cards",
+      "reason": "",
       "scryfall_id": "24f91f09-0f6b-4766-80bc-be545e509056",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Commander's Authority": {
@@ -62562,12 +62562,12 @@
     },
     "Data, Exploring Humanity": {
       "edhrec_rank": 18228,
-      "gate": "template",
+      "gate": null,
       "name": "Data, Exploring Humanity",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, discover 4",
+      "reason": "",
       "scryfall_id": "2c769fc2-b234-4bb2-aac0-1373e6ad07d3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Data, New Life": {
@@ -73742,12 +73742,12 @@
     },
     "Dr. Pulaski, Cynical Clinician": {
       "edhrec_rank": 24748,
-      "gate": "template",
+      "gate": null,
       "name": "Dr. Pulaski, Cynical Clinician",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, you gain 4 life",
+      "reason": "",
       "scryfall_id": "0c4ca596-211c-4681-b90e-c91e36fd3e5a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Drach'Nyen": {
@@ -85532,12 +85532,12 @@
     },
     "Ensign Harry Kim, Operations": {
       "edhrec_rank": 23387,
-      "gate": "template",
+      "gate": null,
       "name": "Ensign Harry Kim, Operations",
-      "reason": "no template for: Whenever another creature you control enters, if it has greater power than Ensign Kim, put",
+      "reason": "",
       "scryfall_id": "1ccd6aeb-e6f4-4673-b4f5-a4b66b869992",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ensign Pavel Chekov": {
@@ -91412,12 +91412,12 @@
     },
     "Faithful Mending": {
       "edhrec_rank": 3692,
-      "gate": "template",
+      "gate": null,
       "name": "Faithful Mending",
-      "reason": "no template for: You gain 2 life, draw two cards, then discard two cards",
+      "reason": "",
       "scryfall_id": "a9bbf20d-52eb-4a5b-8f86-ba80caf23e1f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Faithful Pikemaster": {
@@ -95372,12 +95372,12 @@
     },
     "Fevered Visions": {
       "edhrec_rank": 4413,
-      "gate": "template",
+      "gate": null,
       "name": "Fevered Visions",
-      "reason": "no template for: At the beginning of each player's end step, that player draws a card. If the player is you",
+      "reason": "",
       "scryfall_id": "4b3b0ca4-0ee2-461c-811f-ce51ea12366c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Fey Steed": {
@@ -108242,12 +108242,12 @@
     },
     "Geordi La Forge, Innovator": {
       "edhrec_rank": 22305,
-      "gate": "template",
+      "gate": null,
       "name": "Geordi La Forge, Innovator",
-      "reason": "no template for: Geordi La Forge can't be blocked if you control a Spacecraft",
+      "reason": "",
       "scryfall_id": "b5b349ba-6421-487a-b4f7-f35fde7a7995",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Georgiou, Terran Emperor": {
@@ -143972,12 +143972,12 @@
     },
     "Jean-Luc Picard, Luminary": {
       "edhrec_rank": 18878,
-      "gate": "template",
+      "gate": null,
       "name": "Jean-Luc Picard, Luminary",
-      "reason": "no template for: Whenever another historic permanent you control with mana value 3 or greater enters, draw ",
+      "reason": "",
       "scryfall_id": "3221fc7e-2eed-4517-a785-3e3a1748450f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Jean-Luc, Mon Capitaine": {
@@ -145892,12 +145892,12 @@
     },
     "Julian Bashir, Frontier Doctor": {
       "edhrec_rank": 21855,
-      "gate": "template",
+      "gate": null,
       "name": "Julian Bashir, Frontier Doctor",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, put a +1/+1 counter on Julian Bas",
+      "reason": "",
       "scryfall_id": "0301c7fe-2acf-4f7b-9941-fd7e44a81e15",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Jumbo Cactuar": {
@@ -149832,12 +149832,12 @@
     },
     "Kes, Evolving Telepath": {
       "edhrec_rank": 26527,
-      "gate": "template",
+      "gate": null,
       "name": "Kes, Evolving Telepath",
-      "reason": "no template for: At the beginning of your end step, put a time counter on Kes, then draw X cards, where X i",
+      "reason": "",
       "scryfall_id": "282b02ed-9bfb-4490-947f-f0cc10d50b7f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Keskit, the Flesh Sculptor": {
@@ -167952,12 +167952,12 @@
     },
     "Malfunctioning Holodeck": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Malfunctioning Holodeck",
-      "reason": "no template for: Ward {2}",
+      "reason": "",
       "scryfall_id": "0faeffee-bb07-4b9d-8cdd-e9731bbd2396",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Malicious Advice": {
@@ -194852,12 +194852,12 @@
     },
     "On the Shoulders of Giants": {
       "edhrec_rank": 22074,
-      "gate": "template",
+      "gate": null,
       "name": "On the Shoulders of Giants",
-      "reason": "no template for: Historic creatures you control have flying",
+      "reason": "",
       "scryfall_id": "71807912-94e7-4ebd-91ca-d0b00dceae9c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "On the Trail": {
@@ -221562,12 +221562,12 @@
     },
     "Reg Barclay, Fidgety Fantasist": {
       "edhrec_rank": 22471,
-      "gate": "template",
+      "gate": null,
       "name": "Reg Barclay, Fidgety Fantasist",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, create a token that's a copy of a",
+      "reason": "",
       "scryfall_id": "4eb7acc5-ec39-445e-a56f-5b203d7e7a2f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Regal Behemoth": {
@@ -228422,12 +228422,12 @@
     },
     "Ro Laren, Double Agent": {
       "edhrec_rank": 22267,
-      "gate": "template",
+      "gate": null,
       "name": "Ro Laren, Double Agent",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, Ro Laren deals 2 damage to each o",
+      "reason": "",
       "scryfall_id": "54e9ffed-d541-4760-b9ae-8e62a4364da3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Road // Ruin": {
@@ -229502,12 +229502,12 @@
     },
     "Rom and Leeta, Unlikely Pair": {
       "edhrec_rank": 20583,
-      "gate": "template",
+      "gate": null,
       "name": "Rom and Leeta, Unlikely Pair",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, create two tapped Treasure tokens",
+      "reason": "",
       "scryfall_id": "2bba1d93-0904-464b-9797-a0f0f4b05df8",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Romana II": {
@@ -244272,12 +244272,12 @@
     },
     "Seven of Nine, Tertiary Adjunct": {
       "edhrec_rank": 17456,
-      "gate": "template",
+      "gate": null,
       "name": "Seven of Nine, Tertiary Adjunct",
-      "reason": "no template for: That Is Irrelevant — {T}: Draw a card, then discard a card. When you discard a nonland car",
+      "reason": "",
       "scryfall_id": "a5566e13-727d-4f51-a7af-9724df2d56e5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Seven of Nine, Unassimilated": {
@@ -263942,12 +263942,12 @@
     },
     "Spot, Felis catus": {
       "edhrec_rank": 22256,
-      "gate": "template",
+      "gate": null,
       "name": "Spot, Felis catus",
-      "reason": "no template for: Whenever Spot or another nontoken legendary permanent you control enters, create a Food to",
+      "reason": "",
       "scryfall_id": "ccdc8c1a-68ba-4498-a336-13676d8de107",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Spotcycle Scouter": {
@@ -268512,12 +268512,12 @@
     },
     "Stonespeaker Crystal": {
       "edhrec_rank": 3098,
-      "gate": "template",
+      "gate": null,
       "name": "Stonespeaker Crystal",
-      "reason": "no template for: {2}, {T}, Sacrifice this artifact: Exile any number of target players' graveyards. Draw a ",
+      "reason": "",
       "scryfall_id": "7654eb50-4ac1-4388-aea6-373aa2b361ae",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Stonesplitter Bolt": {
@@ -280662,12 +280662,12 @@
     },
     "Temporal Tribulation": {
       "edhrec_rank": 20926,
-      "gate": "template",
+      "gate": null,
       "name": "Temporal Tribulation",
-      "reason": "no template for: Exile two target permanents you control. Return those cards to the battlefield under their",
+      "reason": "",
       "scryfall_id": "44fc3020-1f50-4e26-a559-19a1784b0563",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Temporary Insanity": {
@@ -292242,12 +292242,12 @@
     },
     "Tom Paris, Risk-Taker": {
       "edhrec_rank": 22395,
-      "gate": "template",
+      "gate": null,
       "name": "Tom Paris, Risk-Taker",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, creatures you control gain flying",
+      "reason": "",
       "scryfall_id": "04ea9781-885c-479b-9b96-c08ba56a6438",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tom, Bert, and William": {
@@ -294392,12 +294392,12 @@
     },
     "Training Center": {
       "edhrec_rank": 149,
-      "gate": "template",
+      "gate": null,
       "name": "Training Center",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "12e601d1-cf31-4077-b3ad-e13dfce4dac3",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Training Compound": {
@@ -298162,12 +298162,12 @@
     },
     "Tuvok, Chief Tactical Officer": {
       "edhrec_rank": 25749,
-      "gate": "template",
+      "gate": null,
       "name": "Tuvok, Chief Tactical Officer",
-      "reason": "no template for: When Tuvok enters during the declare attackers step, choose up to two target attacking cre",
+      "reason": "",
       "scryfall_id": "40f61357-37b2-45b1-8163-69f016f794ec",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tuya Bearclaw": {
@@ -301682,12 +301682,12 @@
     },
     "Unification": {
       "edhrec_rank": 25148,
-      "gate": "template",
+      "gate": null,
       "name": "Unification",
-      "reason": "no template for: I — The owner of up to one target creature draws two cards, then shuffles that creature in",
+      "reason": "",
       "scryfall_id": "1c2378fb-fb29-499e-97c2-f10f97babf7b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Unified Front": {
@@ -307982,12 +307982,12 @@
     },
     "Vic Fontaine, One Night Only": {
       "edhrec_rank": 25810,
-      "gate": "template",
+      "gate": null,
       "name": "Vic Fontaine, One Night Only",
-      "reason": "no template for: Seek out — Whenever you draw your second card each turn, one or two target creatures each ",
+      "reason": "",
       "scryfall_id": "41887da1-5ff0-4785-a3ab-95fff12ca79e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Vicious Battlerager": {
@@ -322682,12 +322682,12 @@
     },
     "Worf, Son of Mogh": {
       "edhrec_rank": 21045,
-      "gate": "template",
+      "gate": null,
       "name": "Worf, Son of Mogh",
-      "reason": "no template for: Other Officers you control get +1/+1",
+      "reason": "",
       "scryfall_id": "c15be084-e71b-4525-8e63-67d991c25b15",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Worf, Still Not Merry": {
