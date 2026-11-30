@@ -1,0 +1,31 @@
+{
+  "card": {
+    "id": "commander_william_riker",
+    "name": "Commander William Riker",
+    "oracle_text": "Vigilance, haste\n{1}, {T}: You and target opponent each draw two cards.",
+    "mana_cost": "{1}{R}{W}",
+    "types": ["Creature"],
+    "supertypes": ["Legendary"],
+    "subtypes": ["Human", "Officer"],
+    "colors": ["R", "W"],
+    "color_identity": ["R", "W"],
+    "power": 3,
+    "toughness": 3,
+    "keywords": ["vigilance", "haste"],
+    "abilities": [
+      {
+        "kind": "activated",
+        "text": "{1}, {T}: You and target opponent each draw two cards.",
+        "cost": {"mana": "{1}", "tap": true},
+        "targets": [
+          {"id": "t1", "kind": "player", "selector": {"controller": "opponent"}}
+        ],
+        "effects": [
+          {"op": "draw", "player": "you", "amount": {"const": 2}},
+          {"op": "draw", "player": {"target": "t1"}, "amount": {"const": 2}}
+        ]
+      }
+    ]
+  },
+  "expectation": {"zone": "battlefield", "battlefield_count": 33, "hand_size": {"0": 1}}
+}

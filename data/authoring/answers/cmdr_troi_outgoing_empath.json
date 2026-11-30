@@ -1,0 +1,55 @@
+{
+  "card": {
+    "id": "cmdr_troi_outgoing_empath",
+    "name": "Cmdr. Troi, Outgoing Empath",
+    "oracle_text": "Vigilance\n{T}: Target opponent whose turn it is may cast a spell from their hand without paying its mana cost. If they do, you copy that spell. You may choose new targets for the copy. If they don't, you draw a card.",
+    "mana_cost": "{2}{U}{R}",
+    "types": ["Creature"],
+    "supertypes": ["Legendary"],
+    "subtypes": ["Betazoid", "Human", "Advisor"],
+    "power": 3,
+    "toughness": 3,
+    "colors": ["R", "U"],
+    "color_identity": ["R", "U"],
+    "keywords": ["vigilance"],
+    "abilities": [
+      {
+        "kind": "activated",
+        "text": "{T}: Target opponent whose turn it is may cast a spell from their hand without paying its mana cost. If they do, you copy that spell. You may choose new targets for the copy. If they don't, you draw a card.",
+        "cost": {"tap": true},
+        "targets": [
+          {
+            "id": "t1",
+            "kind": "player",
+            "count": 1,
+            "selector": {
+              "controller": {"except": "you", "not": {"not": "active_player"}}
+            }
+          }
+        ],
+        "effects": [
+          {
+            "op": "cast_from_hand",
+            "player": {"target": "t1"},
+            "as": "troi_cast"
+          },
+          {
+            "op": "if",
+            "condition": {"exists": {"binding": "troi_cast"}},
+            "then": [
+              {"op": "copy_spell", "spells": {"binding": "troi_cast"}, "new_targets": true}
+            ],
+            "else": [
+              {"op": "draw", "player": "you", "amount": {"const": 1}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expectation": {
+    "zone": "battlefield",
+    "battlefield_count": 33,
+    "hand_size": {"0": 1}
+  }
+}
