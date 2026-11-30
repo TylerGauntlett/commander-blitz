@@ -171963,6 +171963,454 @@
     {
       "abilities": [
         {
+          "effects": [
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "flying"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_flying",
+                  "counter": "flying",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "first_strike"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_first_strike",
+                  "counter": "first_strike",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "double_strike"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_double_strike",
+                  "counter": "double_strike",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "deathtouch"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_deathtouch",
+                  "counter": "deathtouch",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "hexproof"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_hexproof",
+                  "counter": "hexproof",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "indestructible"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_indestructible",
+                  "counter": "indestructible",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "lifelink"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_lifelink",
+                  "counter": "lifelink",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "menace"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_menace",
+                  "counter": "menace",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "reach"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_reach",
+                  "counter": "reach",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "trample"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_trample",
+                  "counter": "trample",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "keywords": [
+                    "vigilance"
+                  ],
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "placed_vigilance",
+                  "counter": "vigilance",
+                  "objects": {
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "add_counters"
+                }
+              ]
+            },
+            {
+              "amount": {
+                "sum": [
+                  {
+                    "binding": "placed_flying"
+                  },
+                  {
+                    "binding": "placed_first_strike"
+                  },
+                  {
+                    "binding": "placed_double_strike"
+                  },
+                  {
+                    "binding": "placed_deathtouch"
+                  },
+                  {
+                    "binding": "placed_hexproof"
+                  },
+                  {
+                    "binding": "placed_indestructible"
+                  },
+                  {
+                    "binding": "placed_lifelink"
+                  },
+                  {
+                    "binding": "placed_menace"
+                  },
+                  {
+                    "binding": "placed_reach"
+                  },
+                  {
+                    "binding": "placed_trample"
+                  },
+                  {
+                    "binding": "placed_vigilance"
+                  }
+                ]
+              },
+              "counter": "+1/+1",
+              "objects": {
+                "self_only": true
+              },
+              "op": "add_counters"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When Kathril enters, put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Then put a +1/+1 counter on Kathril for each counter put on a creature this way",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
+      "color_identity": [
+        "B",
+        "G",
+        "W"
+      ],
+      "colors": [
+        "B",
+        "G",
+        "W"
+      ],
+      "id": "kathril_aspect_warper",
+      "mana_cost": "{2}{W}{B}{G}",
+      "name": "Kathril, Aspect Warper",
+      "oracle_text": "When Kathril enters, put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Then put a +1/+1 counter on Kathril for each counter put on a creature this way.",
+      "power": 3,
+      "source": "auto",
+      "subtypes": [
+        "Nightmare",
+        "Insect"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 3,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
           "cost": {
             "mana": "{2}{U}"
           },

@@ -1902,12 +1902,12 @@
     },
     "Activated Sleeper": {
       "edhrec_rank": 8557,
-      "gate": "template",
+      "gate": "playable",
       "name": "Activated Sleeper",
-      "reason": "no template for: You may have this creature enter as a copy of any creature card in a graveyard that was pu",
+      "reason": "activated_sleeper is a permanent but ended in graveyard",
       "scryfall_id": "343d01cf-9806-4c2d-a993-ddc9ed248d7f",
       "source": "",
-      "status": "pending",
+      "status": "failed",
       "wanted": false
     },
     "Active Volcano": {
@@ -148382,12 +148382,12 @@
     },
     "Kathril, Aspect Warper": {
       "edhrec_rank": 14566,
-      "gate": "template",
+      "gate": null,
       "name": "Kathril, Aspect Warper",
-      "reason": "no template for: When Kathril enters, put a flying counter on any creature you control if a creature card i",
+      "reason": "",
       "scryfall_id": "ebc57f73-a517-463e-8d55-56aa996d091e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Katilda and Lier": {

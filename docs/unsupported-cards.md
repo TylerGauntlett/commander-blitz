@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**563 cards** blocked by **462** capabilities.
+**564 cards** blocked by **463** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -143,6 +143,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [cast-self-from-exile](#cast-self-from-exile) | 1 | 2197 | static_effect |
 | [cast-timing-restriction](#cast-timing-restriction) | 1 | 17407 | engine |
 | [cast-trigger-reads-x](#cast-trigger-reads-x) | 1 | 3909 | value |
+| [changeling](#changeling) | 1 | 6357 | replacement |
 | [chaos-ensues](#chaos-ensues) | 1 | 9707 | op |
 | [characteristics-outside-battlefield](#characteristics-outside-battlefield) | 1 | 1924 | static_effect |
 | [choose-card-type-from-list](#choose-card-type-from-list) | 1 | 611 | op |
@@ -3111,6 +3112,20 @@ Blocks **1** card.
 
 - **Old Stickfingers** (rank 3909) — `old_stickfingers`
   - When you cast this spell, reveal cards from the top of your library until you reveal X creature cards.
+
+</details>
+
+## changeling
+
+Blocks **1** card.
+
+- **(replacement)** a self_enters_as_copy except_ that gives the copy the changeling ability only if the copy is a creature (a conditional add_abilities entry, or an except_ key such as add_changeling with a condition), and residual-gate support in verify._covered for this sentence: 'in addition to its other types' satisfied by add_supertypes alone (here ['Legendary','Snow'] with no add_types/add_subtypes), and an unquoted 'has changeling' counted as one add_abilities position whose granted ability is the changeling add_subtype static
+  <br>Why the existing vocabulary won't do: except_ already takes add_supertypes, enters_with with a creature condition, and add_abilities (a grantable changeling static carrying condition exists self_only Creature loads and plays). But the residual gate rejects the sentence: its 'in addition to its other types' check asks only for add_types or add_subtypes, and its add_abilities count accepts only quoted abilities and 'with crew N', so an unquoted 'has changeling' position fails. The near miss, add_subtypes with CHANGELING_SUBTYPES, would pass the gate but is unconditional (a noncreature copy would gain creature types) and gives the copy subtypes rather than the changeling ability, so it is an approximation
+
+<details><summary>Cards waiting on this</summary>
+
+- **Moritte of the Frost** (rank 6357) — `moritte_of_the_frost`
+  - You may have Moritte enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling.
 
 </details>
 
