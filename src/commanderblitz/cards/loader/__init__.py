@@ -501,9 +501,12 @@ def load_deck_file(path: Path) -> DeckModel:
 #: has "{T}: Add {U}."" (Machine God's Effigy): positions in the card's
 #: ``grantable_abilities``, each quoted ability written there once and put on
 #: the copied face, range-checked by `_check_grant_targets`.
+#: ``add_supertypes`` is `become_copy`'s key of the same name: Ezri Dax, Newly
+#: Joined's "…and she's a legendary Trill in addition to her other types".
 ENTERS_COPY_EXCEPT_KEYS = frozenset(
     {
         "add_keywords",
+        "add_supertypes",
         "add_abilities",
         "add_types",
         "set_types",
@@ -604,6 +607,21 @@ def _check_enters_copy_except(spec: Mapping[str, Any], where: str) -> None:
         for s in removed:
             if s not in KNOWN_SUPERTYPES:
                 raise DslError(f"{where}.remove_supertypes: unknown supertype {s!r}")
+    if "add_supertypes" in spec:
+        # "…and she's a legendary Trill in addition to her other types" (Ezri
+        # Dax, Newly Joined). Dropped, the copy of a nonlegendary creature is
+        # no legend: the legend rule and every legendary count miss it.
+        added = spec["add_supertypes"]
+        if not isinstance(added, list) or not added:
+            raise DslError(f"{where}.add_supertypes: must be a non-empty list")
+        for s in added:
+            if s not in KNOWN_SUPERTYPES:
+                raise DslError(f"{where}.add_supertypes: unknown supertype {s!r}")
+        if both := set(added) & set(spec.get("remove_supertypes") or ()):
+            raise DslError(
+                f"{where}: {sorted(both)} both added and removed -- a clause "
+                f"says one or the other"
+            )
     if "add_abilities" in spec:
         # "…and it has "{T}: Add {U}."" (Machine God's Effigy). Positions in
         # this card's `grantable_abilities`; the range is checked against the

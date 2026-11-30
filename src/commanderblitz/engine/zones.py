@@ -2243,7 +2243,14 @@ def _enter_battlefield(
                 colors = exception.get("colors")
                 obj.copying_colors = frozenset(colors) if colors is not None else None
                 obj.copying_no_mana_cost = bool(exception.get("no_mana_cost"))
-                obj.copying_add_supertypes = None
+                # "…and she's a legendary Trill in addition to her other types"
+                # (Ezri Dax, Newly Joined): `become_copy`'s key of the same
+                # name, so the copy of a nonlegendary creature is legendary
+                # from the moment it arrives and the legend rule sees it.
+                supertypes_added = exception.get("add_supertypes")
+                obj.copying_add_supertypes = (
+                    frozenset(supertypes_added) if supertypes_added else None
+                )
                 obj.copying_power = None
                 obj.copying_toughness = None
                 obj.copying_own_abilities = None

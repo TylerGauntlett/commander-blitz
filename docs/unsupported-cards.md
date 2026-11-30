@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**565 cards** blocked by **464** capabilities.
+**564 cards** blocked by **463** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -217,7 +217,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [enlist](#enlist) | 1 | 13396 | keyword, value |
 | [entered-without-being-cast](#entered-without-being-cast) | 1 | 7379 | selector |
 | [enters-as-animated](#enters-as-animated) | 1 | 4716 | replacement |
-| [enters-as-copy-add-supertypes](#enters-as-copy-add-supertypes) | 1 | 25088 | replacement |
 | [enters-as-copy-of-exiled-card](#enters-as-copy-of-exiled-card) | 1 | 19072 | replacement |
 | [enters-as-copy-with-ability](#enters-as-copy-with-ability) | 1 | 2009 | replacement |
 | [enters-replacement-exile-unless-cast-with-mana](#enters-replacement-exile-unless-cast-with-mana) | 1 | 10409 | replacement |
@@ -4164,20 +4163,6 @@ Blocks **1** card.
 
 - **Displaced Dinosaurs** (rank 4716) — `displaced_dinosaurs`
   - As a historic permanent you control enters, it becomes a 7/7 Dinosaur creature in addition to its other types.
-
-</details>
-
-## enters-as-copy-add-supertypes
-
-Blocks **1** card.
-
-- **(replacement)** an `add_supertypes` key on a `self_enters_as_copy` replacement's `except_` ("...and she's a legendary Trill in addition to her other types"), written into the copiable values as the permanent arrives, beside the existing `name` and `add_subtypes`
-  <br>Why the existing vocabulary won't do: The packet's reference does not list the `self_enters_as_copy` replacement or its `except_` vocabulary at all, and in the loader `ENTERS_COPY_EXCEPT_KEYS` holds `remove_supertypes` but not `add_supertypes`. `zones._enter_battlefield` sets `copying_add_supertypes = None` on every as-enters copy. Only the one-shot copy op in ops_removal honours `add_supertypes`, and a `self_enters` trigger running `become_copy` is not an as-enters replacement (614.1b). Without the key the copy is not legendary, so the legend rule and every legendary count would miss it. Copying from the graveyard (`copying` selector `{zone: graveyard, controller: you, types: [Creature], graveyard_arrival_this_turn: [from_battlefield]}`) looks resolvable by `ask_enters_copy`'s `resolve_pool`, but no shipped card has proven it.
-
-<details><summary>Cards waiting on this</summary>
-
-- **Ezri Dax, Newly Joined** (rank 25088) — `ezri_dax_newly_joined`
-  - You may have Ezri Dax enter as a copy of any creature card in your graveyard that was put there from the battlefield this turn, except her name is Ezri Dax, Newly Joined and she's a legendary Trill in addition to her other types.
 
 </details>
 

@@ -4095,6 +4095,7 @@ The other keys, each a copiable value the copy carries until it ends:
 | `colors` | `copy_permanent`'s key of the same name: the copy's colours instead of the copied ones, on `copying_colors` |
 | `no_mana_cost` | `copy_permanent`'s key of the same name: the copy has no mana cost (202.1b), on `copying_no_mana_cost`; its mana value is 0 |
 | `remove_supertypes` | `copy_permanent`'s key of the same name: supertypes the copy does not take, on `copying_remove_supertypes`. The legend rule reads the result |
+| `add_supertypes` | `become_copy`'s key of the same name: supertypes the copy has in addition to the copied ones, on `copying_add_supertypes` — Ezri Dax, Newly Joined's "…she's a legendary Trill in addition to her other types" is `["Legendary"]` beside `add_subtypes: ["Trill"]`, so the legend rule sees the copy. Refused beside a `remove_supertypes` naming the same supertype |
 | `name` | the name the copy keeps (`become_copy`'s `except_name`), on `copying_name` |
 | `enters_with` | counters the copy enters with, each `{counter, amount, condition}`, the fields `self_enters_with_counters` has; `amount` is a value expression in which `{"x": true}` is the X announced on casting (Altered Ego) |
 | `condition` | the whole exception applies only when this holds, judged as the permanent arrives, before the copy, with it as the source; otherwise the copy is plain. Vizier of Many Faces' "except if this creature was embalmed" is `{"embalmed": true}` ([cookbook](card-dsl-cookbook.md#an-embalmed-token-that-enters-as-a-copy)) |
@@ -4124,6 +4125,13 @@ had (613.2a, 707.2), so a token's own creating exception (`copy_overrides`) does
 not apply while it is copying: only this exception does. A token copy of a card
 with this replacement is asked the question too, by `copy_permanent` before the
 token is made, unless what it copied was itself copying something.
+
+The `copying` pool is any selector, not only a battlefield one. Ezri Dax, Newly
+Joined's "…any creature card in your graveyard that was put there from the
+battlefield this turn" is `{"zone": "graveyard", "controller": "you", "types":
+["Creature"], "graveyard_arrival_this_turn": ["from_battlefield"]}`: a card has
+copiable values as surely as a permanent does (707.2), and the copy is of its
+printed face.
 
 `copying` is required on the event; `copying`, `except_` and a non-default
 `duration` are refused on the other four. Always an

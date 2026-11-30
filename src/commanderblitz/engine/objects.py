@@ -248,7 +248,9 @@ class GameObject:
     #: Supertypes the copy carries *in addition to* the copied ones (707.9b) --
     #: Sarkhan, Soul Aflame's "…and it's legendary in addition to its other
     #: types". Written by `become_copy` from its ``except_.add_supertypes``,
-    #: and read and cleared beside `copying_remove_supertypes`, for its reasons.
+    #: and by a `self_enters_as_copy` replacement from its own (Ezri Dax, Newly
+    #: Joined's "…she's a legendary Trill in addition to her other types"), and
+    #: read and cleared beside `copying_remove_supertypes`, for its reasons.
     copying_add_supertypes: frozenset[str] | None = None
     #: The base power and toughness the copy has *instead of* the copied ones
     #: (707.9b) -- Cephalid Facetaker's "…except it's 1/4". Written by

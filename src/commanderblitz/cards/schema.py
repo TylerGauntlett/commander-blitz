@@ -1594,7 +1594,8 @@ class ReplacementModel(BaseModel):
     #: ones (Machine God's Effigy's "…except it's an artifact");
     #: ``add_abilities``, positions in the card's ``grantable_abilities`` the
     #: copy has as copiable values (the Effigy's "…and it has "{T}: Add
-    #: {U}.""); and
+    #: {U}.""); ``add_supertypes``, `become_copy`'s spelling (Ezri Dax, Newly
+    #: Joined's "…she's a legendary Trill in addition to her other types"); and
     #: ``condition``, which makes the whole exception conditional (Vizier of
     #: Many Faces' "except if this creature was embalmed"). The loader holds
     #: the set as ``ENTERS_COPY_EXCEPT_KEYS``.
