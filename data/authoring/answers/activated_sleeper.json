@@ -1,0 +1,34 @@
+{
+  "card": {
+    "id": "activated_sleeper",
+    "name": "Activated Sleeper",
+    "oracle_text": "Flash\nYou may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.",
+    "mana_cost": "{2}{B}",
+    "types": ["Creature"],
+    "subtypes": ["Phyrexian", "Shapeshifter"],
+    "power": 0,
+    "toughness": 0,
+    "colors": ["B"],
+    "color_identity": ["B"],
+    "keywords": ["flash"],
+    "replacements": [
+      {
+        "event": "self_enters_as_copy",
+        "copying": {
+          "zone": "graveyard",
+          "controller": "any",
+          "types": ["Creature"],
+          "graveyard_arrival_this_turn": ["from_battlefield"]
+        },
+        "except_": {
+          "add_subtypes": ["Phyrexian"]
+        }
+      }
+    ]
+  },
+  "expectation": {
+    "zone": "graveyard",
+    "battlefield_count": 32,
+    "graveyard_size": {"0": 3}
+  }
+}
