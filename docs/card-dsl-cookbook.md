@@ -9837,6 +9837,32 @@ different, smaller number. `{"const": 4}` in the `gain_life` is the near miss �
 right exactly while nothing touches the damage. The binding is this op's damage
 alone; a second `damage` with the same `as` overwrites it.
 
+## "If you put two or more +1/+1 counters on creatures this way"
+
+```jsonc
+// Guinan, Ancient Advisor
+{ "kind": "activated", "cost": { "mana": "{1}", "tap": true },
+  "effects": [
+    { "op": "add_counters", "counter": "+1/+1", "amount": { "const": 1 },
+      "objects": { "zone": "battlefield", "controller": "you", "types": ["Creature"],
+                   "entered_this_turn": true, "count": "all" },
+      "as": "placed" },
+    { "op": "if",
+      "condition": { "cmp": ">=", "left": { "binding": "placed" }, "right": { "const": 2 } },
+      "then": [ { "op": "draw", "player": "you", "amount": { "const": 1 } } ] } ] }
+```
+
+`add_counters`' `as` binds **the counters that actually arrived**, summed over
+every recipient the one op reached (permanents, or players under `player`), as
+a plain int read back with `{"binding": …}`. It is what `primitives.add_counters`
+returns: after every counter replacement, so one creature under Hardened Scales
+binds 2 and Guinan draws; and 0 for a recipient that can't have the kind put on
+it (101.2), which no replacement rescues. The binding is written even when
+nothing arrived. A `count` of the creatures that entered this turn is the near
+miss — right exactly while nothing replaces or prohibits a placement — and
+`counters_put_this_turn` is turn-wide, so it counts earlier placements too. A
+second `add_counters` with the same `as` overwrites it.
+
 ### "As you cast this spell" — a value fixed at cast time
 
 A number the card fixes "as you cast this spell" (601.2) is written once, in the

@@ -54,6 +54,20 @@ from .values import evaluate_value
 
 @register("add_counters")
 def op_add_counters(ctx: EffectContext, spec: Mapping[str, Any]):
+    """Put ``amount`` counters of ``counter`` on each of ``objects``, or on players.
+
+    ``as`` binds the total number of counters that actually **arrived** across
+    every recipient, an int read back with ``{"binding": ...}``: Guinan,
+    Ancient Advisor's "if you put two or more +1/+1 counters on creatures
+    **this way**" (608.2c reads back what the earlier part of the effect did).
+    It is counted after every counter replacement (Hardened Scales' one more,
+    Doubling Season's twice as many) and counts nothing for a recipient that
+    can't have the kind put on it (101.2), because both answers come from
+    `primitives.add_counters`' own return. The binding is written even when
+    nothing arrived, so a read after it answers 0 rather than a stale count.
+    """
+    placed = 0
+    name = spec.get("as")
     # Rule 107.1b: a calculation that comes out negative uses zero. "Put
     # counters equal to its power" with a -1/-1 creature puts none -- Station's
     # release notes say so outright -- where the primitive, handed -1, would
@@ -70,15 +84,16 @@ def op_add_counters(ctx: EffectContext, spec: Mapping[str, Any]):
         # off a permanent) puts nothing.
         if kind in PLAYER_COUNTER_KINDS:
             for pid in select_players(ctx, spec["player"]):
-                add_player_counters(
+                placed += add_player_counters(
                     ctx.state, pid, kind, amount, source=ctx.source_oid, by=ctx.controller
                 )
-        return
-    oids = yield from choose_objects(ctx, spec.get("objects"), "Put counters on")
-    if kind is None:
-        return
-    for oid in oids:
-        add_counters(ctx.state, oid, kind, amount, source=ctx.source_oid)
+    else:
+        oids = yield from choose_objects(ctx, spec.get("objects"), "Put counters on")
+        if kind is not None:
+            for oid in oids:
+                placed += add_counters(ctx.state, oid, kind, amount, source=ctx.source_oid)
+    if name:
+        ctx.bindings[str(name)] = placed
 
 
 def _counter_kind(ctx: EffectContext, counter: Any) -> str | None:

@@ -1102,7 +1102,7 @@ fail differently — which is why one `as` covers both:
 `reveal` goes through `choose_objects`, which is what makes "reveal **any
 number**" sayable at all. `count` defaults to `"all"`.
 
-The ops that record are `engine.effects.RECORDING_OPS` -- among them `sacrifice`,
+The ops that record are `engine.effects.RECORDING_OPS` -- among them `add_counters`, `sacrifice`,
 `reveal`, `exile`, `destroy`, `create_token`, `copy_permanent`, `gain_control`, `snapshot`,
 `join_forces`, `roll_dice`, `search_library`, `search_zones`, `discard`, `mill`,
 `may`, `draw`, `lose_life` and `damage`. **No other op does**, and an `as` on one

@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**564 cards** blocked by **463** capabilities.
+**563 cards** blocked by **462** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -177,7 +177,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [cost-reduction-targeting-stack-object-targets](#cost-reduction-targeting-stack-object-targets) | 1 | 2461 | value |
 | [counter-all-spells](#counter-all-spells) | 1 | 4984 | op |
 | [counters-persist-across-zones](#counters-persist-across-zones) | 1 | 15120 | engine |
-| [counters-put-this-way](#counters-put-this-way) | 1 | 24831 | value |
 | [coven](#coven) | 1 | 1129 | value |
 | [crew-with-toughness](#crew-with-toughness) | 1 | 7596 | static_effect |
 | [crewed-by](#crewed-by) | 1 | 11451 | selector |
@@ -3597,20 +3596,6 @@ Blocks **1** card.
 
 - **Me, the Immortal** (rank 15120) — `me_the_immortal`
   - Counters remain on Me as it moves to any zone other than a player's hand or library.
-
-</details>
-
-## counters-put-this-way
-
-Blocks **1** card.
-
-- **(value)** a value that reads how many counters the preceding add_counters op in the same resolution actually placed (after counter replacement effects such as Hardened Scales or Doubling Season), so an `if` can compare it: {"cmp": ">=", "left": {"counters_put_this_way": {...}}, "right": {"const": 2}}
-  <br>Why the existing vocabulary won't do: The first sentence is expressible (add_counters over {controller: you, types: [Creature], entered_this_turn: true}), but nothing reads the result of that op. Counting the creatures that entered this turn (`count` with `entered_this_turn`) is wrong when a replacement doubles the counters (one creature with Hardened Scales gets 2 and should draw) or when a creature cannot receive counters. `counters_put_this_turn` is turn-wide, so it includes earlier placements, and there is no way to snapshot a numeric value before the op to take a delta (`snapshot` binds objects, not numbers).
-
-<details><summary>Cards waiting on this</summary>
-
-- **Guinan, Ancient Advisor** (rank 24831) — `guinan_ancient_advisor`
-  - If you put two or more +1/+1 counters on creatures this way, draw a card.
 
 </details>
 
