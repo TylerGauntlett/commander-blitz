@@ -1985,7 +1985,7 @@
       "abilities": [
         {
           "kind": "triggered",
-          "text": "At the beginning of your upkeep, you draw a card and you lose 1 life.",
+          "text": "At the beginning of your upkeep, you draw a card and lose 1 life.",
           "trigger": {
             "event": "upkeep",
             "controller": "you"
