@@ -1,0 +1,38 @@
+{
+  "card": {
+    "id": "chief_miles_o_brien",
+    "name": "Chief Miles O'Brien",
+    "oracle_text": "Seek out — Whenever you draw your second card each turn, double the number of each kind of counter on target artifact or creature you control.",
+    "mana_cost": "{2}{U}",
+    "supertypes": ["Legendary"],
+    "types": ["Creature"],
+    "subtypes": ["Human", "Artificer"],
+    "colors": ["U"],
+    "color_identity": ["U"],
+    "power": 2,
+    "toughness": 4,
+    "abilities": [
+      {
+        "kind": "triggered",
+        "text": "Seek out — Whenever you draw your second card each turn, double the number of each kind of counter on target artifact or creature you control.",
+        "trigger": {"event": "draw", "controller": "you", "nth": 2},
+        "targets": [
+          {
+            "id": "t1",
+            "kind": "permanent",
+            "count": 1,
+            "selector": {
+              "zone": "battlefield",
+              "controller": "you",
+              "any_types": ["Artifact", "Creature"]
+            }
+          }
+        ],
+        "effects": [
+          {"op": "double_counters", "objects": {"target": "t1"}}
+        ]
+      }
+    ]
+  },
+  "expectation": {"zone": "battlefield", "battlefield_count": 33}
+}

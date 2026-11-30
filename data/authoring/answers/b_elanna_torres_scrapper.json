@@ -1,0 +1,46 @@
+{
+  "card": {
+    "color_identity": ["R", "U"],
+    "colors": ["R", "U"],
+    "id": "b_elanna_torres_scrapper",
+    "keywords": ["vigilance", "trample"],
+    "mana_cost": "{1}{U}{R}",
+    "name": "B'Elanna Torres, Scrapper",
+    "oracle_text": "Vigilance, trample\n{2}, {T}: Surveil 2, then you may reveal the top card of your library. If an artifact card is revealed this way, draw a card. If you don't draw a card this way, put two +1/+1 counters on B'Elanna Torres.",
+    "power": 2,
+    "subtypes": ["Klingon", "Human", "Artificer"],
+    "supertypes": ["Legendary"],
+    "toughness": 2,
+    "types": ["Creature"],
+    "abilities": [
+      {
+        "kind": "activated",
+        "text": "{2}, {T}: Surveil 2, then you may reveal the top card of your library. If an artifact card is revealed this way, draw a card. If you don't draw a card this way, put two +1/+1 counters on B'Elanna Torres.",
+        "cost": {"mana": "{2}", "tap": true},
+        "effects": [
+          {"op": "surveil", "amount": {"const": 2}, "player": "you"},
+          {
+            "op": "may",
+            "prompt": "Reveal the top card of your library?",
+            "effects": [
+              {"op": "snapshot", "as": "top_card", "objects": {"controller": "you", "zone": "library"}},
+              {"op": "reveal", "objects": {"binding": "top_card"}},
+              {
+                "op": "if",
+                "condition": {"exists": {"binding": "top_card", "types": ["Artifact"], "zone": "library"}},
+                "then": [{"op": "draw", "amount": {"const": 1}, "player": "you"}],
+                "else": [
+                  {"op": "add_counters", "counter": "+1/+1", "amount": {"const": 2}, "objects": {"self_only": true, "zone": "battlefield"}}
+                ]
+              }
+            ],
+            "else": [
+              {"op": "add_counters", "counter": "+1/+1", "amount": {"const": 2}, "objects": {"self_only": true, "zone": "battlefield"}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expectation": {"zone": "battlefield", "battlefield_count": 33}
+}
