@@ -5963,6 +5963,27 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             f"{where}: 'grants_retrace' makes a cast_from_graveyard permission "
             f"retrace; nothing reads it on {model.effect!r}"
         )
+    if model.per_permanent_type:
+        # Muldrotha, the Gravetide. Read by the two graveyard permissions'
+        # meters and by nothing else.
+        if model.effect not in ("cast_from_graveyard", "play_lands_from_graveyard"):
+            raise DslError(
+                f"{where}: 'per_permanent_type' meters a cast_from_graveyard or "
+                f"play_lands_from_graveyard permission; nothing reads it on "
+                f"{model.effect!r}"
+            )
+        for key, present in (
+            ("max_per_turn", model.static_max_per_turn is not None),
+            ("grants_flashback", model.grants_flashback),
+            ("escape", model.escape is not None),
+            ("grants_retrace", model.grants_retrace),
+            ("pay_life_instead", model.pay_life_instead),
+        ):
+            if present:
+                raise DslError(
+                    f"{where}: 'per_permanent_type' beside '{key}' -- the meter is "
+                    f"one use of each permanent type a turn, at the printed price"
+                )
     if model.max_mana_value is not None and model.effect != "spells_have_cascade":
         raise DslError(
             f"{where}: 'max_mana_value' is the ceiling on a spells_have_cascade "
@@ -6009,6 +6030,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
                 ("pay_life_instead", model.pay_life_instead),
                 ("escape", model.escape is not None),
                 ("grants_retrace", model.grants_retrace),
+                ("per_permanent_type", model.per_permanent_type),
             )
             if present
         ]
@@ -6078,6 +6100,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             not model.static_max_per_turn
             and not model.grants_flashback
             and not model.surveilled_this_turn
+            and not model.per_permanent_type
         ):
             # `grants_flashback` IS the rate limit, and a different one: each
             # card is exiled as it resolves, so the permission spends itself
@@ -8662,6 +8685,11 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             if known:
                 raise DslError(f"{where}.arrived_this_turn_from: unknown zone(s) {sorted(known)}")
             static["arrived_this_turn_from"] = zones
+    if model.per_permanent_type:
+        # Read by `casting._permission_reaches` and
+        # `player_statics.graveyard_land_permission`, which bill each use to
+        # its type's slot on the granting permanent.
+        static["per_permanent_type"] = True
     if model.graveyard_arrival_this_turn is not None:
         # Read where `surveilled_this_turn` is read, and refused elsewhere for
         # its reason below.

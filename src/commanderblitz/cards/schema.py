@@ -1056,6 +1056,15 @@ class AbilityModel(BaseModel):
     #: printed price alone; the spell goes where it normally would afterwards.
     #: The discard is the rate limit, so the permission needs no `max_per_turn`.
     grants_retrace: bool = False
+    #: ``cast_from_graveyard`` or ``play_lands_from_graveyard``: the permission
+    #: is metered **once per permanent type** each turn -- Muldrotha, the
+    #: Gravetide's "you may play a land and cast a permanent spell of each
+    #: permanent type from your graveyard". Each type is its own use, counted
+    #: per granting permanent; the land play is the land type's use, and a
+    #: card with several types spends exactly one, the one its cast line names
+    #: (`Action.graveyard_type`). Refused beside `static_max_per_turn` (the
+    #: cap is one per type) and beside the self-braking riders.
+    per_permanent_type: bool = False
     #: ``double_triggers``: which EVENT counts as the cause. Veyran's "if **you
     #: casting or copying an instant or sorcery spell** causes a triggered
     #: ability ... to trigger" -- a clause about what happened, not about whose

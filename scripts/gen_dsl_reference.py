@@ -1074,7 +1074,9 @@ STATICS: dict[str, Entry] = {
                             "cards surveilled this turn by `surveilled_this_turn`, for life equal "
                             "to their mana value with `pay_life_instead`, for an escape "
                             "cost with `escape`, or with retrace's land discard on top with "
-                            "`grants_retrace`; with "
+                            "`grants_retrace`; metered once per permanent type, the type a "
+                            "multi-type card is billed as named by its cast line, with "
+                            "`per_permanent_type`; with "
                             "`active_zones: [\"graveyard\"]`, the card may cast itself from there.",
                             H_CASTING_FROM_GY),
     "cast_from_library_top": ("The player may cast spells from the top of their library: for life "
@@ -1153,8 +1155,9 @@ STATICS: dict[str, Entry] = {
                                                   '"Can\'t cause you to discard cards or sacrifice permanents"'),
     "play_lands_from_graveyard": ("The player may play lands from their graveyard: every land, or "
                                   "only those whose printed face matches `affects_spells`, or "
-                                  "those surveilled this turn with `surveilled_this_turn`.",
-                                  None),
+                                  "those surveilled this turn with `surveilled_this_turn`; "
+                                  "one a turn, as the land type's use, with `per_permanent_type`.",
+                                  H_CASTING_FROM_GY),
     "play_lands_from_library_top": ("The player may play lands from the top of their library.", None),
     "plot_cost_reduction": ("Plotting a card from the player's hand costs N less generic mana.", "Plot"),
     "blitz_cost_reduction": ("Blitz costs the player pays cost N less generic mana.",

@@ -3095,8 +3095,35 @@ def player_plays_lands_from_graveyard(state: GameState, pid: int) -> bool:
     return _player_static(state, pid, "play_lands_from_graveyard")
 
 
-def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> bool:
-    """Whether some `play_lands_from_graveyard` reaching ``pid`` covers *this* land.
+#: The ledger slots a ``per_permanent_type`` graveyard permission bills, one
+#: per permanent type (110.4a) -- Muldrotha, the Gravetide's "a land and a
+#: permanent spell **of each permanent type**". Keyed on the granting object
+#: through `TurnLedger.activations` like `casting.GRAVEYARD_CAST_SLOT` (-1)
+#: and below it, so neither a real ability index nor an ordinary
+#: graveyard-cast count shares a counter with them. One Muldrotha's land play
+#: and its casts read the same table: the land slot is the land play's.
+PERMANENT_TYPE_SLOTS: dict[str, int] = {
+    name: -2 - index
+    for index, name in enumerate(
+        ("Land", "Creature", "Artifact", "Enchantment", "Planeswalker", "Battle")
+    )
+}
+
+
+def permanent_type_slot_open(state: GameState, source: GameObject, type_name: str) -> bool:
+    """Is a ``per_permanent_type`` permission's ``type_name`` use unspent this turn?
+
+    One use per type per turn, counted per granting object -- two Muldrothas
+    are two creatures a turn, the way two Edgars are two artifacts.
+    """
+    slot = PERMANENT_TYPE_SLOTS.get(type_name)
+    return slot is not None and not state.turn_ledger.activations(source.oid, slot)
+
+
+def graveyard_land_permission(
+    state: GameState, pid: int, obj: GameObject
+) -> tuple[GameObject, bool] | None:
+    """The `play_lands_from_graveyard` a drop of *this* land would use, if any.
 
     The per-card half of the permission. Crucible of Worlds prints no filter and
     lets every land out; Hazezon, Shaper of Sand's "Desert lands" and Titania,
@@ -3108,8 +3135,17 @@ def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> b
 
     Eye of Duskmantle's ``surveilled_this_turn`` is asked of the land's
     *object*, for `graveyard_cast_arrival_ok`'s reason.
+
+    A ``per_permanent_type`` permission -- Muldrotha's "you may play a land
+    … from your graveyard" -- covers a land only while its land use is unspent
+    this turn, and an unmetered one is preferred to it: a drop Crucible could
+    make by itself spends nothing, so Muldrotha's use is not taken for no
+    reason. Returned as ``(grantor, metered)``; `Game._play_land` bills the
+    grantor's land slot when ``metered``, so the permission offered and the
+    permission spent are the same one.
     """
     card = state.card_of(obj)
+    metered: tuple[GameObject, bool] | None = None
     for source, static in _active_player_statics(state, "play_lands_from_graveyard"):
         if not _reaches_player(source, static, pid):
             continue
@@ -3119,9 +3155,21 @@ def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> b
         if ways is not None and not obj.arrived_in_graveyard_this_turn(state.turn, ways):
             continue
         filt = static.get("affects_spells")
-        if filt is None or _matches_printed(card, filt):
-            return True
-    return False
+        if filt is not None and not _matches_printed(card, filt):
+            continue
+        if not static.get("per_permanent_type"):
+            return source, False
+        if metered is None and permanent_type_slot_open(state, source, "Land"):
+            metered = (source, True)
+    return metered
+
+
+def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> bool:
+    """Whether some `play_lands_from_graveyard` reaching ``pid`` covers *this* land.
+
+    `graveyard_land_permission`, as a yes or no.
+    """
+    return graveyard_land_permission(state, pid, obj) is not None
 
 
 def graveyard_cast_permissions(

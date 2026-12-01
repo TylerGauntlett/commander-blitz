@@ -159,6 +159,15 @@ class Action:
     #: ``False`` for every other cast, including a card's own printed retrace,
     #: which `CardDef.retrace` already prices.
     retrace: bool = False
+    #: Cast from a graveyard under a ``per_permanent_type`` permission, billed
+    #: as this permanent type -- Muldrotha's "a permanent spell of each
+    #: permanent type … (If a card has multiple permanent types, choose one as
+    #: you play it.)". The choice *is* the line, as an alternative cost's is:
+    #: an artifact creature offers an "as creature" and an "as artifact" line,
+    #: which share every other field, so the type is part of the identity.
+    #: ``None`` for every other cast, including one under an Edgar-shaped
+    #: permission metered as a whole.
+    graveyard_type: str | None = None
     #: Cast out of the exile it was foretold to, for the foretell cost. Part of
     #: the identity like `flashback`: the same card can be nowhere else, but the
     #: price is not the printed one and the action must not compare equal to a
@@ -334,6 +343,9 @@ class Action:
             # A granted retrace line and the printed-price line under an Edgar
             # share everything else.
             self.retrace,
+            # A Muldrotha line's "as creature" and "as artifact" share
+            # everything else.
+            "" if self.graveyard_type is None else self.graveyard_type,
             # A shock land's two drops share everything else.
             -1 if self.enters_paid is None else int(self.enters_paid),
         )

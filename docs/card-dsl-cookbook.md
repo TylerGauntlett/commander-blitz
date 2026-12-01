@@ -8259,6 +8259,50 @@ The near misses are the card-level `retrace: true`, which is retrace printed on
 the card being cast, and the same permission without `grants_retrace`, which
 casts at the printed cost and is the Edgar line, a much stronger card.
 
+#### One of each permanent type
+
+```jsonc
+// Muldrotha, the Gravetide -- "During each of your turns, you may play a land
+//  and cast a permanent spell of each permanent type from your graveyard. (If a
+//  card has multiple permanent types, choose one as you play it.)"
+{ "kind": "static", "effect": "play_lands_from_graveyard", "affects_player": "you",
+  "condition": { "is_your_turn": true }, "per_permanent_type": true },
+{ "kind": "static", "effect": "cast_from_graveyard", "affects_player": "you",
+  "affects_spells": { "any_types": ["Artifact", "Creature", "Enchantment",
+                                    "Planeswalker", "Battle"] },
+  "condition": { "is_your_turn": true }, "per_permanent_type": true }
+```
+
+`per_permanent_type` meters a graveyard permission once per permanent type
+(110.4a) each turn, each type in its own slot on the granting permanent
+(`player_statics.PERMANENT_TYPE_SLOTS`). The two statics of one card share the
+table: the land play is the land type's use, and each cast spends the use of
+the type its line names. Both are needed, because a land is played and never
+cast (305.9). The land play is still the turn's land drop (305.2), so an extra
+land drop does not buy a second land from the graveyard, and an unmetered
+`play_lands_from_graveyard` beside it (Crucible of Worlds) is used first and
+spends nothing.
+
+The choice a multi-type card makes "as you play it" is the choice of cast line.
+`casting.per_type_graveyard_casts` offers the printed-price lines once per type
+whose use is still open, each carrying `Action.graveyard_type`, so an artifact
+creature has an "(as creature)" and an "(as artifact)" line while both are
+open, and `Game._cast` bills the type the line named. The type is spelled in
+the label only where a second line for the card would otherwise read the same.
+An artifact land is played, never cast, and spends the land use. A card with no
+permanent type is not covered, whatever `affects_spells` says. Cost and timing
+are the card's own, and the permission is gone when the permanent granting it
+leaves.
+
+The loader refuses `per_permanent_type` beside `max_per_turn` (the cap is one
+per type), `grants_flashback`, `escape`, `grants_retrace` and
+`pay_life_instead`, on a card's own `active_zones: ["graveyard"]` permission,
+and on any other static.
+
+The near miss is one Edgar-shaped `cast_from_graveyard` static per type with
+`max_per_turn: 1`. Those share one counter on the granting permanent, so they
+allow one cast a turn in all rather than one of each type.
+
 #### Mayhem
 
 "Mayhem {4}{R} (You may cast this card from your graveyard for {4}{R} if you

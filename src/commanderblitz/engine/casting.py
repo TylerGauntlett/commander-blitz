@@ -39,6 +39,7 @@ from .enums import COLORLESS, ActionKind, Keyword, Step, Zone
 from .mana import SYMBOL_INDEX, ManaCost, max_affordable_x, solve_payment
 from .objects import playable_condition_met
 from .player_statics import (
+    PERMANENT_TYPE_SLOTS,
     blitz_cost_reduction,
     cast_lock_min_x,
     free_cast_permission,
@@ -52,6 +53,7 @@ from .player_statics import (
     graveyard_cast_permissions,
     library_top_cast_permissions,
     own_graveyard_cast_permission,
+    permanent_type_slot_open,
     player_cant_cast_spells,
     player_casts_as_though_flash,
     player_casts_only_at_sorcery_speed,
@@ -326,11 +328,31 @@ def _cast_actions(state: GameState, pid: int, sorcery_speed: bool) -> list[Actio
         # you control a Zombie" is the same printed-price line, granted by the
         # card itself rather than a permanent -- so it is one line offered when
         # either permission holds, not two identical ones.
-        if (
+        printed = (
             _graveyard_cast_permission(state, pid, card, oid, pay_life=False) is not None
             or own_graveyard_cast_permission(state, pid, oid)
-        ):
+        )
+        if printed:
             out.extend(_cast_options(state, pid, oid, card, extra_generic=0))
+        # "…a permanent spell of each permanent type from your graveyard" --
+        # Muldrotha. The same printed-price lines once per type the card may
+        # be billed as, each naming its type, so "choose one as you play it"
+        # is the choice of line (601.2b) rather than a question mid-cast, and
+        # `Game._cast` bills the type the line named. The type is spelled out
+        # only where a second line would otherwise read the same.
+        per_type = per_type_graveyard_casts(state, pid, card, oid)
+        for type_name in per_type:
+            named = printed or len(per_type) > 1
+            for line in _cast_options(state, pid, oid, card, extra_generic=0):
+                base = line.base_label
+                if named:
+                    base += f" (as {type_name.lower()})"
+                rest = line.label.removeprefix(line.base_label)
+                out.append(
+                    dataclasses.replace(
+                        line, graveyard_type=type_name, base_label=base, label=base + rest
+                    )
+                )
         # "If you cast a spell this way, you pay life equal to its mana value
         # rather than paying its mana cost" -- Eye of Duskmantle. The Citadel's
         # `pay_life_instead` on Edgar's permission: that permission's only
@@ -1377,12 +1399,18 @@ def _graveyard_cast_permission(
     oid: int | None = None,
     *,
     pay_life: bool | None = None,
+    as_type: str | None = None,
 ):
     """The permission that would let ``card`` be cast from a graveyard, if any.
 
     ``pay_life`` picks a lane: ``True`` only a permission priced in life
     (`pay_life_instead`, Eye of Duskmantle), ``False`` only one at the printed
     price (Edgar), ``None`` either.
+
+    ``as_type`` picks the other axis: ``None`` only the permissions metered
+    as a whole (Edgar), a permanent type only the ``per_permanent_type`` ones
+    (Muldrotha) whose use of that type is unspent -- the type the cast line
+    named, so the type billed is the type the player chose.
 
     Returns the granting permanent, or ``None``. Both `legality` and
     `Game._cast` go through here, so the permission a line was offered under is
@@ -1406,9 +1434,42 @@ def _graveyard_cast_permission(
             continue
         if pay_life is not None and bool(static.get("pay_life_instead")) != pay_life:
             continue
-        if _permission_reaches(state, pid, card, subject, source_obj, static):
+        if _permission_reaches(state, pid, card, subject, source_obj, static, as_type=as_type):
             return source_obj
     return None
+
+
+def castable_permanent_types(card: CardDef) -> list[str]:
+    """The permanent types a ``per_permanent_type`` permission may bill ``card`` as.
+
+    Every permanent type the printed face has, and none for a land card: a
+    land is played, never cast (305.9), an artifact land included, so its use
+    is the land play's. In the order of `PERMANENT_TYPE_SLOTS`, so the cast
+    lines are offered in a fixed order.
+    """
+    if card.is_land:
+        return []
+    return [t for t in PERMANENT_TYPE_SLOTS if t != "Land" and t in card.types]
+
+
+def per_type_graveyard_casts(
+    state: GameState, pid: int, card: CardDef, oid: int
+) -> list[str]:
+    """The types ``card`` may be cast as from a graveyard under a per-type permission.
+
+    "…cast a permanent spell of each permanent type from your graveyard. (If
+    a card has multiple permanent types, choose one as you play it.)" --
+    Muldrotha. Each type with an unspent use is its own cast line
+    (`Action.graveyard_type`), so an artifact creature is offered once as a
+    creature and once as an artifact while both uses are open, and only as
+    the type still open once one is spent.
+    """
+    return [
+        t
+        for t in castable_permanent_types(card)
+        if _graveyard_cast_permission(state, pid, card, oid, pay_life=False, as_type=t)
+        is not None
+    ]
 
 
 def _permission_reaches(
@@ -1418,8 +1479,17 @@ def _permission_reaches(
     subject: GameObject | None,
     source_obj: GameObject,
     static: Mapping[str, Any],
+    *,
+    as_type: str | None = None,
 ) -> bool:
-    """Does this one permission cover this card now, with a use left this turn?"""
+    """Does this one permission cover this card now, with a use left this turn?
+
+    ``as_type`` is the type a ``per_permanent_type`` permission bills; such a
+    permission reaches nothing without one, and every other permission
+    reaches nothing with one.
+    """
+    if bool(static.get("per_permanent_type")) != (as_type is not None):
+        return False
     if not graveyard_cast_allows(state, source_obj, static, card):
         return False
     # "…put there from anywhere other than the battlefield this turn" is a
@@ -1432,6 +1502,12 @@ def _permission_reaches(
     # in an opponent's graveyard is invisible to Edgar and to flashback.
     if subject is not None and subject.owner != pid and not static.get("any_graveyard"):
         return False
+    if as_type is not None:
+        # Muldrotha: one use per permanent type, each its own slot, and the
+        # card must have the type it is billed as.
+        return as_type in castable_permanent_types(card) and permanent_type_slot_open(
+            state, source_obj, as_type
+        )
     # An explicit ``None`` is the unmetered permission the loader allows
     # beside `surveilled_this_turn` (Eye of Duskmantle) and `escape`
     # (Underworld Breach): each cast takes a card out, and whatever returns

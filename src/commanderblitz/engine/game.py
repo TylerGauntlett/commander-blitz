@@ -92,11 +92,13 @@ from .legality import _targets_read_x
 from .mana import N_SYMBOLS, OTHER_PAYMENT, ManaCost, format_symbols, max_affordable_x
 from .player import PlayerState
 from .player_statics import (
+    PERMANENT_TYPE_SLOTS,
     ability_mana_tax,
     any_color_added_on_tap,
     blitz_cost_reduction,
     cast_lock_min_x,
     graveyard_cast_permissions,
+    graveyard_land_permission,
     library_top_cast_permissions,
     own_graveyard_cast_permission,
     player_doubles_mana_from,
@@ -392,6 +394,14 @@ class Game:
             # Scion): a land is one of them, so the drop spends the group the
             # way a cast does, in the same ledger slot legality reads.
             state.turn_ledger.activated(played.playable_group, GRAVEYARD_CAST_SLOT)
+        if played.zone is Zone.GRAVEYARD:
+            # "…you may play a land … from your graveyard" -- Muldrotha's
+            # land use, in its own slot beside the casts. The drop is still a
+            # land drop (305.2), counted above; this is only which permission
+            # it spent, the one legality offered it under.
+            billed = graveyard_land_permission(state, pid, played)
+            if billed is not None and billed[1]:
+                state.turn_ledger.activated(billed[0].oid, PERMANENT_TYPE_SLOTS["Land"])
         # A modal DFC played as its land half shows that face from the moment it
         # arrives, and the flag is set *before* the move so the enters-the-
         # battlefield replacements are read off the land rather than off the
@@ -1084,6 +1094,16 @@ class Game:
             if own_graveyard_cast_permission(state, pid, oid):
                 permission = oid
                 granting = None
+            elif action.graveyard_type is not None:
+                # Muldrotha: the type the line named is the type billed, in
+                # that type's own slot on the granting permanent.
+                granting = _graveyard_cast_permission(
+                    state, pid, card, oid, pay_life=False, as_type=action.graveyard_type
+                )
+                if granting is not None:
+                    state.turn_ledger.activated(
+                        granting.oid, PERMANENT_TYPE_SLOTS[action.graveyard_type]
+                    )
             else:
                 # The lane the line was offered in: a life line priced at the
                 # mana value is a `pay_life_instead` permission's (Eye of
@@ -1097,7 +1117,8 @@ class Game:
                     granting = _graveyard_cast_permission(state, pid, card, oid, pay_life=False)
             if granting is not None:
                 permission = granting.oid
-                state.turn_ledger.activated(granting.oid, GRAVEYARD_CAST_SLOT)
+                if action.graveyard_type is None:
+                    state.turn_ledger.activated(granting.oid, GRAVEYARD_CAST_SLOT)
 
                 for source_obj, static in graveyard_cast_permissions(state, pid):
                     if source_obj.oid != granting.oid:
