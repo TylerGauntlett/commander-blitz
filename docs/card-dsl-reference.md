@@ -15,7 +15,7 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Player specs](#player-specs) | 10 |
 | [Values](#values) | 81 |
 | [Conditions](#conditions) | 39 |
-| [Trigger events](#trigger-events) | 68 |
+| [Trigger events](#trigger-events) | 69 |
 | [Trigger filters](#trigger-filters) | 41 |
 | [Static effects](#static-effects) | 117 |
 | [Player-wide statics](#player-wide-statics) | 55 |
@@ -548,6 +548,7 @@ Every `event` a trigger may name, and the engine event each one listens to. Defi
 | `state` | `state` | A state holds (603.8): the trigger's `state` condition; no event. | [state — "When there are four or more page counters on this artifact"](card-dsl.md#state--when-there-are-four-or-more-page-counters-on-this-artifact) |
 | `surveils` | `surveilled` | A player surveils, once per surveil after its cards are placed (never for surveil 0); `nth` counts that player's surveils this turn. | [Surveil — the surveil op and the surveils trigger](card-dsl-cookbook.md#surveil--the-surveil-op-and-the-surveils-trigger) |
 | `token_created` | `token_created` | A token is created. | [Triggers](card-dsl.md#triggers) |
+| `transforms` | `transformed` | A permanent transforms in place (701.28); the subject is that permanent, showing the face it turned to. | [transforms — "Whenever this creature transforms into …"](card-dsl.md#transforms--whenever-this-creature-transforms-into-) |
 | `turned_face_up` | `turned_face_up` | A face-down permanent is turned face up; the subject is that permanent, face up. | ["When this creature is turned face up"](card-dsl-cookbook.md#when-this-creature-is-turned-face-up) |
 | `upkeep` | `upkeep` | At the beginning of the upkeep. | [Triggers](card-dsl.md#triggers) |
 | `wins_clash` | `clashed` | A clashing player wins a clash (701.23b), whatever made it; a lost or tied clash fires nothing. | [Clash](card-dsl-cookbook.md#clash) |
@@ -1356,7 +1357,7 @@ Every `EventType` the engine emits, and which trigger events listen to it. An ev
 | `tapped` | `becomes_tapped` |  | [Triggers](card-dsl.md#triggers) |
 | `time_counter_removed` |  |  | [Triggers](card-dsl.md#triggers) |
 | `token_created` | `token_created` |  | [Triggers](card-dsl.md#triggers) |
-| `transformed` |  |  | [Triggers](card-dsl.md#triggers) |
+| `transformed` | `transforms` |  | [Triggers](card-dsl.md#triggers) |
 | `turn_began` |  |  | [Triggers](card-dsl.md#triggers) |
 | `turn_skipped` |  |  | [Triggers](card-dsl.md#triggers) |
 | `turned_face_up` | `turned_face_up` |  | [Triggers](card-dsl.md#triggers) |

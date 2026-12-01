@@ -270,7 +270,7 @@ under [Simplified](#simplified); what is missing outright is under
 
 | Area | Detail |
 |---|---|
-| **Transforming double-faced cards** | Two `CardDef`s over one `GameObject`, `transformed` picking which face `GameState.card_of` returns; enters front face up (712.13a) |
+| **Transforming double-faced cards** | Two `CardDef`s over one `GameObject`, `transformed` picking which face `GameState.card_of` returns; enters front face up (712.13a); `transforms` fires once the new face shows, so "transforms into <this face>" is a self trigger printed on that face, and entering transformed fires nothing (701.28); a flip (711) goes through the same `transform` and is heard as a transformation by a `transforms` watcher |
 | **Modal double-faced lands** | The land half is a land drop with `second_face=True` (`legality._second_face_land`), `showing_second_face` set before the move so the land's enters-replacements apply (Malakir Rebirth) |
 | **A second castable face — adventure, aftermath, split cards** | `second_face` with `second_face_zone` and `adventure`; `showing_second_face` set as the spell goes on the stack, the exile rider firing only as the Adventure resolves (715.3c, 702.127a); `grant_playable`'s `as_adventure` permits only the Adventure half out of another zone (Hildibrand Manderville) |
 | **Flip cards** | 711: `back_face` plus `transform`; a flipped permanent that leaves comes back unflipped (712.13a) |

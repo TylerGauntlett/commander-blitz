@@ -996,6 +996,8 @@ TRIGGER_EVENT_DESCRIPTIONS: dict[str, Entry] = {
     "token_created": ("A token is created.", None),
     "turned_face_up": ("A face-down permanent is turned face up; the subject is that permanent, face up.",
                        '"When this creature is turned face up"'),
+    "transforms": ("A permanent transforms in place (701.28); the subject is that permanent, showing the face it turned to.",
+                   '`transforms` — "Whenever this creature transforms into …"'),
     "upkeep": ("At the beginning of the upkeep.", None),
     "wins_clash": ("A clashing player wins a clash (701.23b), whatever made it; a lost or tied clash fires nothing.",
                    "Clash"),

@@ -7379,7 +7379,43 @@ Events: `self_enters` · `permanent_enters` · `dies` · `creature_dies` ·
 `becomes_monarch` ·
 `counter_placed` · `sacrificed` · `leaves_graveyard` · `put_into_graveyard` · `token_created` · `draw` · `discard` · `cycle` ·
 `ability_activated` · `damage_prevented` · `deals_damage_to_player` ·
-`searches_library` · `wins_coin_flip` · `wins_clash` · `gives_gift` · `turned_face_up` · `state`
+`searches_library` · `wins_coin_flip` · `wins_clash` · `gives_gift` · `turned_face_up` · `transforms` · `state`
+
+### `transforms` — "Whenever this creature transforms into …"
+
+A permanent turned over in place (701.28) by `transform` — the op, a daybound
+or nightbound permanent as day and night change, or anything else that calls
+`primitives.transform` — fires `transforms` once the new face is showing. The
+subject is the permanent as it now is, so `source: "self"` is "this creature",
+`controller` asks who controls it and a `filter` asks the face it turned to.
+
+"Into <this face>" is not a key. Triggers look at the game after the event
+(603.2), and after a transformation the abilities that exist are the new
+face's, so a self trigger printed on a face hears only transformations *into*
+that face. Write it on the face the printed line names:
+
+```jsonc
+// Ashling, Rimebound (the back face)
+{ "kind": "triggered",
+  "text": "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.",
+  "trigger": { "event": "transforms", "source": "self" },
+  "effects": [ { "op": "add_mana", "any_one_color": true, "amount": { "const": 2 },
+                 "mana_restriction": { "cast": [[{ "mana_value": { "op": ">=", "value": 4 } }]] } } ] }
+```
+
+"Enters or transforms into" and "transforms into … and at the beginning of your
+first main phase" are two triggered abilities claiming one printed line, the
+same `text` on each: one `transforms`, the other `self_enters` or
+`precombat_main` with `controller: "you"`. Another permanent transforming is
+`controller` plus a `filter` without `source` — "whenever a permanent you
+control transforms into a Phyrexian" is `{ "event": "transforms", "controller":
+"you", "filter": { "subtypes": ["Phyrexian"] } }`.
+
+Entering transformed is not transforming: `exile_and_return` with `face:
+"back"` and a disturb cast put the permanent onto the battlefield back face up
+and fire `self_enters` on the back face, never `transforms`. A permanent already
+showing the face a forced `to_back` asks for does not transform and fires
+nothing.
 
 ### `state` — "When there are four or more page counters on this artifact"
 

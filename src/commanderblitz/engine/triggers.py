@@ -246,6 +246,25 @@ TRIGGER_EVENTS: dict[str, str] = {
     #: wrong moment: the permanent entered face down, long before, and turning
     #: it up is not entering (708.8). `counter_placed` catches megamorph alone.
     "turned_face_up": EventType.TURNED_FACE_UP,
+    #: "Whenever this creature transforms into Ashling, Rimebound, …" with
+    #: `source: "self"`, printed on the face it names; "whenever a permanent
+    #: you control transforms into a non-Human creature" (Cult of the Waxing
+    #: Moon) with `controller: "you"` and a `filter`. One event per permanent
+    #: turned over in place (701.28), fired by `primitives.transform`, the one
+    #: place that happens, after the new face is showing.
+    #:
+    #: "Into" needs no key. Triggers look at the game after the event (603.2),
+    #: so the abilities live then are the new face's: a self trigger printed on
+    #: Ashling, Rimebound is only there to hear a transformation into Ashling,
+    #: Rimebound, and the front's line is gone by the time the back shows. For
+    #: the same reason the subject (see `OBJECT_SUBJECT_TRIGGERS`) is the
+    #: permanent as it now is, so a `filter` asks the face it transformed into.
+    #:
+    #: Entering transformed is not transforming: `exile_and_return` and a
+    #: disturb cast put the permanent onto the battlefield back face up without
+    #: going through `transform`, and fire nothing here. "Enters or transforms
+    #: into" is two abilities claiming one printed line, `self_enters` and this.
+    "transforms": EventType.TRANSFORMED,
     #: "When this Class becomes level 2" (716.4). Always `source: "self"` --
     #: the loader supplies it -- and always with the `level` it waits for, which
     #: is compared against the event exactly as `chapter` is.
@@ -765,6 +784,9 @@ OBJECT_SUBJECT_TRIGGERS = frozenset(
         # The permanent turned face up, so `source: "self"` is "when *this*
         # creature is turned face up" and a filter asks about the face-up card.
         "turned_face_up",
+        # The permanent that turned over, showing the face it turned to, so
+        # `source: "self"` is "this creature" and a filter asks what it became.
+        "transforms",
         # The Class whose level changed, so the supplied `source: "self"` means
         # *this* Class and not every Class on the table.
         "becomes_level",
