@@ -376,7 +376,8 @@ OPS: dict[str, tuple[str, str, str | None]] = {
                 "Creature-lands"),
     "add_subtype": ("Modify", "Permanents gain a subtype in addition to their others, "
                     "for good, for a duration, or `while_counter` (with `counter`) for as long "
-                    "as a counter of that kind stays on it.",
+                    "as a counter of that kind stays on it; `\"subtypes\": \"all_creature_types\"` "
+                    "is every creature type.",
                     '"It becomes a Vampire in addition to its other types"'),
     "add_color": ("Modify", "Permanents gain a colour in addition to their others, for as long "
                   "as they stay on the battlefield; no duration, no type or size.",
@@ -1017,7 +1018,8 @@ STATICS: dict[str, Entry] = {
     "add_mana_on_tap": ("Whenever a matching permanent is tapped for mana, add extra mana.", None),
     "add_subtype": ("Matching permanents have an extra subtype; a printed one with "
                     "`off_battlefield` also reaches matching spells you control and cards "
-                    "you own in every other zone.",
+                    "you own in every other zone; `\"subtypes\": \"all_creature_types\"` is "
+                    "every creature type (changeling).",
                     '"…is the chosen type in addition to its other types"'),
     "attack_tax": ("Matching creatures can't attack unless their controller pays "
                    "(`x_per_attacker`: {X} read off each attacker).",

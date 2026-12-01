@@ -17329,10 +17329,12 @@ of these labels" and returns the index, so legality, `game.apply` and the
 authoring verifier's auto-answer table all work unchanged. Reach for an existing
 `ask_*` before adding a kind; this is the same lesson `two_piles` teaches.
 
-The prompt offers every creature subtype the **card pool** contains, sorted. The
-rules say any creature type; a type no card in the game has is a choice with no
-consequence, and the full Comprehensive Rules list would make the prompt
-unusable without making any card play differently.
+The prompt offers every creature type the **card pool** prints on a Creature or
+Kindred card (`CardRegistry.creature_types`), sorted and kept inside
+`enums.CREATURE_TYPES`, so Dryad Arbor's Forest is not offered. The rules say
+any creature type; a type no card in the game prints is a choice no card plays
+differently from another unprinted one (a changeling is all of them alike), and
+the full Comprehensive Rules list would make the prompt unusable.
 
 *Divergence*: the printed line is "**as** this artifact enters", a replacement
 that cannot be responded to. `zones._enter_battlefield` applies enter-
@@ -17397,7 +17399,7 @@ into every zone with `off_battlefield`.
 // aren't on the battlefield."
 { "kind": "static", "effect": "add_subtype",
   "affects":  { "types": ["Creature"] },
-  "subtypes": [ /* every creature type: the template's CHANGELING_SUBTYPES */ ],
+  "subtypes": "all_creature_types",
   "off_battlefield": true }
 ```
 

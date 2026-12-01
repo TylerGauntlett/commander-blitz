@@ -30,6 +30,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+from ...engine.enums import ALL_CREATURE_TYPES, CREATURE_TYPES
 from ...engine.mana import ManaCost
 from ..loader.vocabulary import KNOWN_KEYWORDS
 from ..proxy import CardFacts, ProxyResult, build_proxy
@@ -271,16 +272,6 @@ _SAC_SELECTORS: dict[str, dict] = {
 #: "Companion — <condition>", reminder text already gone: the condition.
 _COMPANION = re.compile(r"^companion\s*[—-]\s*(?P<condition>[^()]+)$", re.I)
 _CYCLING = re.compile(r"^cycling (?P<cost>(?:\{[^}]+\})+)$", re.I)
-
-#: Every creature type a shipped card mentions.  A real Changeling is *all* of
-#: them, which is unbounded; this is the closed set the engine can actually be
-#: asked about, and anything outside it could not be selected for anyway.
-CHANGELING_SUBTYPES = (
-    "Human", "Soldier", "Warrior", "Wizard", "Cleric", "Rogue", "Knight", "Elf",
-    "Goblin", "Zombie", "Vampire", "Spirit", "Beast", "Elemental", "Dragon",
-    "Angel", "Demon", "Sphinx", "Bird", "Cat", "Snake", "Insect", "Serpent",
-    "Giant", "Orc", "Merfolk", "Druid", "Shaman", "Bear", "Wall",
-)
 
 #: ``Mayhem {4}{R}`` -- the card-level `mayhem` price (702.187a). The whole
 #: printed line is the keyword and its mana; the discard condition, the
@@ -553,7 +544,9 @@ def _translate_line(line: str, *, is_spell: bool):
                 "text": line.strip(),
                 "effect": "add_subtype",
                 "affects": {"self_only": True},
-                "subtypes": list(CHANGELING_SUBTYPES),
+                # 702.73a: every creature type, expanded to the 205.3m list
+                # as the card loads.
+                "subtypes": ALL_CREATURE_TYPES,
             },
             Translation(effects=[], expect={}),
             "changeling",
@@ -946,12 +939,16 @@ def _animation(match: re.Match[str]) -> dict | None:
             return None
 
     keywords: list[str] = []
+    every_type = False
     extra = match.group("extra")
     if extra:
         if _ALL_CREATURE_TYPES.match(extra.strip()):
-            # Mutavault. A changeling clause, not a keyword clause -- and the
-            # engine's answer to changeling is the same closed subtype set.
-            subtypes.extend(CHANGELING_SUBTYPES)
+            # Mutavault. A changeling clause, not a keyword clause: every
+            # creature type, so the named ones are already among them -- and a
+            # named subtype that is no creature type has nowhere to go.
+            if not set(subtypes) <= set(CREATURE_TYPES):
+                return None
+            every_type = True
         else:
             found = _keywords_in(extra)
             if found is None:
@@ -967,7 +964,9 @@ def _animation(match: re.Match[str]) -> dict | None:
         "types": types,
         "objects": {"zone": "battlefield", "self_only": True},
     }
-    if subtypes:
+    if every_type:
+        effect["subtypes"] = ALL_CREATURE_TYPES
+    elif subtypes:
         effect["subtypes"] = subtypes
     if colors:
         effect["colors"] = colors

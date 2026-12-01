@@ -11,7 +11,9 @@ from __future__ import annotations
 import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from commanderblitz.engine.enums import ALL_CREATURE_TYPES, CREATURE_TYPES
 
 Strict = ConfigDict(extra="forbid")
 
@@ -1736,10 +1738,56 @@ class EmblemModel(BaseModel):
     abilities: list[AbilityModel] = Field(default_factory=list)
 
 
+#: The subtype grants that may say "every creature type": the ``effect`` (a
+#: static) or ``op`` (an effect) of the mapping whose ``subtypes`` it is. A copy
+#: exception's ``add_subtypes`` ("…it's every creature type in addition to its
+#: other types") is a grant wherever it is written, so it needs no owner.
+_ALL_TYPES_OWNERS = frozenset({"add_subtype", "animate"})
+
+
+def expand_all_creature_types(node: Any, path: str = "card") -> Any:
+    """``"subtypes": "all_creature_types"`` -> the 205.3m list, before validation.
+
+    Changeling (702.73a) is "every creature type", and so is Mutavault's "with
+    all creature types". One spelling stands for that set in a card file and
+    the loader writes `CREATURE_TYPES` in its place, so the compiled card holds
+    plain names and every reader of a subtype set -- `CardDef.cda_subtypes`, a
+    lord's filter, a behold, "shares a creature type" -- works unchanged.
+
+    Accepted as the whole value of ``subtypes`` on an ``add_subtype`` static
+    or op or an ``animate``, and of a copy exception's ``add_subtypes``.
+    Anywhere else it is refused: a selector's ``subtypes`` would iterate the
+    string as its letters and load as a filter matching nothing.
+    """
+    if isinstance(node, list):
+        return [expand_all_creature_types(item, f"{path}[{i}]") for i, item in enumerate(node)]
+    if not isinstance(node, dict):
+        return node
+    owner = {v for v in (node.get("effect"), node.get("op")) if isinstance(v, str)}
+    out: dict[str, Any] = {}
+    for key, value in node.items():
+        if value == ALL_CREATURE_TYPES:
+            if (key == "subtypes" and owner & _ALL_TYPES_OWNERS) or key == "add_subtypes":
+                out[key] = list(CREATURE_TYPES)
+                continue
+            raise ValueError(
+                f"{path}.{key}: {ALL_CREATURE_TYPES!r} is every creature type on a "
+                f"grant -- the 'subtypes' of an add_subtype static or op or of an "
+                f"animate, or a copy exception's 'add_subtypes' -- not here"
+            )
+        out[key] = expand_all_creature_types(value, f"{path}.{key}")
+    return out
+
+
 class CardModel(BaseModel):
     """One card definition."""
 
     model_config = Strict
+
+    @model_validator(mode="before")
+    @classmethod
+    def _expand_all_creature_types(cls, data: Any) -> Any:
+        return expand_all_creature_types(data)
 
     id: str
     name: str

@@ -8475,8 +8475,21 @@ filters read it too.
 ```jsonc
 // Omni-Changeling, Crib Swap: "Changeling (This card is every creature type.)"
 { "kind": "static", "effect": "add_subtype", "affects": { "self_only": true },
-  "subtypes": [ /* every creature type: the template's CHANGELING_SUBTYPES */ ] }
+  "subtypes": "all_creature_types" }
 ```
+
+`"all_creature_types"` is every creature type (205.3m): the loader writes
+`enums.CREATURE_TYPES` in its place before validation
+(`schema.expand_all_creature_types`), so the compiled card holds plain names
+and every reader of a subtype set is unchanged. It is the whole value of
+`subtypes` on an `add_subtype` static or op or an `animate` ("with all creature
+types", Mutavault), or of a copy exception's `add_subtypes`; anywhere else —
+a selector's or a lord's `subtypes`, `set_creature_types`, a printed type line —
+it is refused at load. A literal list of types is the near miss: a changeling
+missing one type is no Elk to Jegantha and no Sorcerer to a Sorcerer lord.
+`CREATURE_TYPES` is the catalog's creature types plus the 205.3m types it has
+no card of, pinned by a test that re-derives it, so a catalog refresh that
+prints a new type fails until the list has it.
 
 An unconditional `add_subtype` whose `affects` is exactly `self_only` is the
 card's characteristic-defining ability (702.73a), and 604.3 has a CDA work in

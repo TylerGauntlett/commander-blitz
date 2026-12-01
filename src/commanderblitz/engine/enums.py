@@ -759,3 +759,88 @@ SUBTYPE_CLASS: dict[str, str] = {
     "You": "Planeswalker",
     "Zariel": "Planeswalker",
 }
+
+#: Every creature type -- 205.3m, the list changeling (702.73a, "this object is
+#: every creature type") and "all creature types" (Mutavault, Maskwood Nexus)
+#: mean.
+#:
+#: Sorted, so expanding it is the same list on every run: the loader writes it
+#: in place of the DSL spelling ``"subtypes": "all_creature_types"``
+#: (`cards.schema.expand_all_creature_types`), and every reader of a subtype
+#: set -- a lord's filter, a behold, a "shares a creature type" check, a
+#: chosen-type anthem -- keeps reading plain names.
+#:
+#: Derived from `data/catalog/cards.sqlite` the way `SUBTYPE_CLASS` is: every
+#: subtype on a Creature or Kindred type line, less the subtypes that table
+#: files under another card type (Dryad Arbor's Forest, Lizard Blades'
+#: Equipment), with "Time Lord" the one name that is two words. The catalog is
+#: a subset of every card printed, so the 205.3m types it has no creature of
+#: are added by hand (`CREATURE_TYPES_NOT_IN_CATALOG`). The derivation is a
+#: test (`tests/unit/statics/test_changeling_every_creature_type.py`), so a
+#: catalog refresh that prints a new creature type says so instead of leaving
+#: every changeling one type short.
+CREATURE_TYPES: tuple[str, ...] = (
+    "Advisor", "Aenar", "Aetherborn", "Alien", "Ally", "Andorian", "Android", "Angel",
+    "Antelope", "Ape", "Archer", "Archon", "Armadillo", "Armored", "Army", "Artificer",
+    "Assassin", "Assembly-Worker", "Astartes", "Athlete", "Atog", "Aurochs",
+    "Automaton", "Avatar", "Azra", "Badger", "Bajoran", "Balloon", "Barbarian", "Bard",
+    "Basilisk", "Bat", "Bear", "Beast", "Beaver", "Beeble", "Beholder", "Berserker",
+    "Betazoid", "Bird", "Bison", "Blinkmoth", "Boar", "Bolian", "Borg", "Brainiac",
+    "Brikar", "Bringer", "Brushwagg", "C'tan", "Caitian", "Camarid", "Camel",
+    "Capybara", "Cardassian", "Caribou", "Carrier", "Cat", "Centaur", "Champion",
+    "Chimera", "Citizen", "Cleric", "Clown", "Cockatrice", "Construct", "Cow", "Coward",
+    "Coyote", "Crab", "Crocodile", "Custodes", "Cyberman", "Cyborg", "Cyclops", "Dalek",
+    "Dauthi", "Demigod", "Demon", "Denobulan", "Deserter", "Designer", "Detective",
+    "Devil", "Dinosaur", "Djinn", "Doctor", "Dog", "Dragon", "Drake", "Dreadnought",
+    "Drix", "Drone", "Druid", "Dryad", "Dwarf", "Echidna", "Edosian", "Efreet", "Egg",
+    "El-Aurian", "Elder", "Eldrazi", "Elemental", "Elephant", "Elf", "Elk", "Employee",
+    "Eternal", "Excalbian", "Eye", "Faerie", "Ferengi", "Ferret", "Fish", "Flagbearer",
+    "Fox", "Fractal", "Frog", "Fungus", "Gamer", "Gamma", "Gargoyle", "Germ", "Giant",
+    "Giraffe", "Gith", "Glimmer", "Gnoll", "Gnome", "Goat", "Goblin", "God", "Golem",
+    "Gorgon", "Gorn", "Graveborn", "Gremlin", "Griffin", "Guest", "Hag", "Halfling",
+    "Hamster", "Harpy", "Hedgehog", "Hellion", "Hero", "Hippo", "Hippogriff", "Hirogen",
+    "Homarid", "Homunculus", "Horror", "Horse", "Human", "Hydra", "Hyena", "Illusion",
+    "Illyrian", "Imp", "Incarnation", "Inhuman", "Inkling", "Inquisitor", "Insect",
+    "Jackal", "Jellyfish", "Jem'Hadar", "Juggernaut", "Kangaroo", "Kavu", "Kelpien",
+    "Kirin", "Kithkin", "Klingon", "Knight", "Kobold", "Kor", "Kraken", "Kree",
+    "Kwejian", "Lamia", "Lammasu", "Lanthanite", "Leech", "Lemur", "Leviathan",
+    "Lhurgoyf", "Licid", "Lizard", "Lobster", "Manticore", "Masticore", "Medusan",
+    "Melkotian", "Mercenary", "Merfolk", "Metathran", "Mime", "Mindless-One", "Minion",
+    "Minotaur", "Mite", "Mole", "Monger", "Mongoose", "Monk", "Monkey", "Moogle",
+    "Moonfolk", "Mount", "Mouse", "Mutant", "Myr", "Mystic", "Na'kuhl", "Naga",
+    "Nautilus", "Necron", "Nephilim", "Nightmare", "Nightstalker", "Ninja", "Noble",
+    "Noggle", "Nomad", "Nymph", "Ocampa", "Octopus", "Officer", "Ogre", "Ooze", "Orb",
+    "Orc", "Orgg", "Orion", "Otter", "Ouphe", "Ox", "Oyster", "Pangolin", "Peasant",
+    "Pegasus", "Pentavite", "Performer", "Pest", "Phelddagrif", "Phoenix", "Phyrexian",
+    "Pilot", "Pincher", "Pirate", "Plant", "Platypus", "Pony", "Porcupine", "Possum",
+    "Praetor", "Primarch", "Prism", "Processor", "Q", "Qu", "Rabbit", "Raccoon",
+    "Ranger", "Rat", "Rebel", "Reflection", "Rhino", "Rigger", "Robot", "Rogue",
+    "Romulan", "Rukh", "Sable", "Salamander", "Samurai", "Sand", "Saproling", "Satyr",
+    "Scarecrow", "Scientist", "Scion", "Scorpion", "Scout", "Sculpture", "Seal", "Serf",
+    "Serpent", "Servo", "Shade", "Shaman", "Shapeshifter", "Shark", "Sheep", "Shi'ar",
+    "Siren", "Skeleton", "Skrull", "Skunk", "Slith", "Sliver", "Sloth", "Slug", "Snail",
+    "Snake", "Soldier", "Soltari", "Sorcerer", "Spawn", "Specter", "Spellshaper",
+    "Sphinx", "Spider", "Spike", "Spirit", "Splinter", "Sponge", "Spuzzem", "Spy",
+    "Squid", "Squirrel", "Starfish", "Surrakar", "Survivor", "Symbiote", "Synth",
+    "Talaxian", "Talosian", "Tamarian", "Teddy", "Tellarite", "Tentacle", "Tetravite",
+    "Thalakos", "Tholian", "Thopter", "Thrull", "Tiefling", "Time Lord", "Tosk", "Toy",
+    "Treefolk", "Tribble", "Trill", "Trilobite", "Triskelavite", "Troll", "Turtle",
+    "Tyranid", "Unicorn", "Urzan", "Utrom", "Vampire", "Varmint", "Vau-N'Akat",
+    "Vedalken", "Villain", "Volver", "Vorta", "Vulcan", "Wall", "Walrus", "Warlock",
+    "Warrior", "Weasel", "Weird", "Werewolf", "Whale", "Wizard", "Wolf", "Wolverine",
+    "Wombat", "Worm", "Wraith", "Wurm", "Xindi", "Yeti", "Zombie", "Zubera",
+)
+
+#: The 205.3m creature types the committed catalog has no creature or Kindred
+#: card of -- the half of `CREATURE_TYPES` its derivation test cannot find.
+CREATURE_TYPES_NOT_IN_CATALOG: frozenset[str] = frozenset(
+    {
+        "Blinkmoth", "Camarid", "Caribou", "Deserter", "Guest", "Orb", "Pincher",
+        "Prism", "Splinter", "Tetravite",
+    }
+)
+
+#: The DSL spelling of "every creature type" on a subtype grant: an
+#: ``add_subtype`` static or op, an ``animate``, a copy exception's
+#: ``add_subtypes``. Expanded to `CREATURE_TYPES` as the card loads.
+ALL_CREATURE_TYPES = "all_creature_types"
