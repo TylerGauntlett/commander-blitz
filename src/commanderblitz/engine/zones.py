@@ -2141,6 +2141,9 @@ def _enter_battlefield(
         obj.cast_escaped = False
         # A granted evoke's sacrifice is owed by the evoked cast alone.
         obj.cast_evoke_sacrifice = False
+        # And so is a printed one (702.74a, "if its evoke cost was paid"): a
+        # reanimated Mulldrifter was not cast at all, and stays.
+        obj.cast_evoked = False
         # And "if {G}{G} was spent to cast it": nothing was, this time.
         obj.mana_spent_by_color = NO_MANA_BY_COLOR
     # A fresh arrival answers for nothing that happened before it.

@@ -29,7 +29,8 @@ from commanderblitz.cards.loader import compile_card
 from commanderblitz.cards.schema import CardModel
 from commanderblitz.engine.enums import ActionKind, Zone
 from commanderblitz.engine.errors import DslError
-from tests.conftest import only_oid
+from commanderblitz.engine.zones import move_object
+from tests.conftest import only_oid, settle_completely
 
 EVOKER = {
     "id": "t_evoker_probe",
@@ -158,6 +159,33 @@ class TestTheEvokedCopyDies:
         oid = only_oid(game, "t_evoker")
         assert game.state.objects[oid].zone is Zone.BATTLEFIELD
         assert game.state.objects[oid].cast_evoked is False
+
+
+class TestOnlyTheEvokedArrivalIsSacrificed:
+    """702.74a: "When this permanent enters, if its evoke cost was paid, its
+    controller sacrifices it." Only the arrival that resolved from the evoked
+    cast paid it. A permanent put onto the battlefield some other way is a new
+    object (400.7) that was never cast, so the flag left over from the earlier
+    cast must not reach it -- the same wipe `cast_impending` and `cast_escaped`
+    get. The Ashling deck is the witness: Haunting Voyage and Muldrotha bring
+    evoked Elementals back, and they were being sacrificed a second time.
+    """
+
+    def test_a_reanimated_evoked_creature_stays(self, builder):
+        game = board(builder)
+        cast_it(game, evoked=True)
+        settle(game)
+        [oid] = [
+            o for o in game.state.players[0].graveyard
+            if game.state.objects[o].def_id == "t_evoker"
+        ]
+        before = len(game.state.players[0].library)
+        move_object(game.state, oid, Zone.BATTLEFIELD, to_player=0)
+        settle_completely(game)
+        assert game.state.objects[oid].zone is Zone.BATTLEFIELD, "sacrificed again"
+        assert game.state.objects[oid].cast_evoked is False
+        # Its own enters trigger still fires: only the sacrifice was the cast's.
+        assert len(game.state.players[0].library) == before - 2
 
 
 class TestManaValueIsUnchanged:
