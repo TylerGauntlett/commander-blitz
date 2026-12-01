@@ -798,6 +798,46 @@ madness cast) still passes no purpose, which withholds restricted mana: right
 for this token whenever that spell is not an artifact, and an under-permit, never
 an over-permit, when it is.
 
+#### A restriction on which pip the mana pays — `generic`
+
+```jsonc
+// Jegantha, the Wellspring — "{T}: Add {W}{U}{B}{R}{G}. This mana can't be
+// spent to pay generic mana costs."
+"mana_restriction": { "generic": false }
+```
+
+Every other key narrows *what the mana pays for*; `generic` narrows *which pip
+it pays*, and takes only `false` (`true` is ordinary mana and is refused, as is
+anything else). Alone it is the whole restriction: the three halves are all
+`"any"`, so it pays for any spell, any ability and any other payment, and
+`costs.mana_sources` offers it even with no purpose in mind
+(`ManaRestriction.purpose_free`). Beside `cast` or `activate` the halves mean
+what they always mean, omitted ones included, and the pip rule applies on top.
+It is the same on a mana ability and on an `add_mana` effect.
+
+What the mana pays, by 107.4e: a coloured pip, `{C}`, either half of a
+two-colour hybrid pip, a Phyrexian pip paid with mana, and a `{2/W}` pip the
+`{W}` way. What it never pays: generic mana, including a `{2/W}` pip's `{2}`
+half, and any tax, X or commander tax, which all land in the generic part.
+
+This one is enforced in the solver rather than by withholding a source, because
+the question is per pip. `ManaPool.spendable` answers a `mana.Spendable` — the
+six counts plus `locked`, how many of each can't pay generic — and
+`solve_payment` counts the same of every source whose restriction says so.
+`satisfies` and `assign_hybrid` give the locked mana to coloured and hybrid pips
+first and meet the generic part from the rest; `ManaPool.spend` takes it first
+for every non-generic pip and skips it for generic, so the payment cannot
+disagree with the offer. On a board with no such mana both run exactly as
+before. The restriction rides the pip, so it survives everything else that keeps
+a pip: `mana_doesnt_empty`, `mana_retention`, and `mana_becomes_colorless`, after
+which it pays a `{C}` pip and still no generic.
+
+The near miss is the restriction left off, which is five mana that casts
+anything — a strictly better card than Jegantha. Spending it "as though it were
+mana of any color" (Chromatic Orrery) folds the pips into generic first
+(`Requirement.as_any_color`), so the locked mana then pays nothing there: an
+under-permit, recorded in `docs/rules-coverage.md`.
+
 ### Restricted mana an *effect* made
 
 ```jsonc

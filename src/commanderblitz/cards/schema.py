@@ -841,10 +841,14 @@ class AbilityModel(BaseModel):
     #: prohibition ("can't be spent to cast a nonartifact spell", the Vibranium
     #: token) still pays a ward price, a tax or a special action. Omitted, as on
     #: every "spend this mana only to …" card, those payments are refused.
+    #:
+    #: A fourth key, ``"generic"``, takes only ``false``: "This mana can't be
+    #: spent to pay generic mana costs" (Jegantha, the Wellspring). Alone it
+    #: leaves every payment permitted and narrows only which pips the mana pays.
     mana_restriction: (
         str
         | list[str | dict[str, Any] | list[str | dict[str, Any]]]
-        | dict[str, str | list[str | dict[str, Any] | list[str | dict[str, Any]]]]
+        | dict[str, bool | str | list[str | dict[str, Any] | list[str | dict[str, Any]]]]
         | None
     ) = None
     #: "…**and that spell can't be countered**" -- Cavern of Souls, Delighted

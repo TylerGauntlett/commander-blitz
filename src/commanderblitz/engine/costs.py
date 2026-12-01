@@ -251,6 +251,7 @@ def resolve_mana_restriction(ability: Ability, obj: Any) -> ManaRestriction | No
         cast=_resolve_groups(restriction.cast, chosen),
         activate=_resolve_groups(restriction.activate, chosen),
         other=restriction.other,
+        generic=restriction.generic,
     )
 
 

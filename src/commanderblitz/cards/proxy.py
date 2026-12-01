@@ -565,7 +565,7 @@ def _mana_ability(facts: CardFacts, types: list[str]) -> tuple[list[dict], list[
             "effects": effects + rider,
         }
         if condition is not None:
-            ability["condition"] = condition
+            ability.update(condition)
         abilities.append(ability)
         consumed.add(line)
 
@@ -587,8 +587,18 @@ _RIDER_DAMAGE = re.compile(
 )
 
 
+#: "This mana can't be spent to pay generic mana costs." -- Jegantha, the
+#: Wellspring. The whole tail, anchored: a restriction on which pips the mana
+#: pays, so an ability-level `mana_restriction` and neither an effect nor a
+#: condition.
+_RIDER_NO_GENERIC = re.compile(r"^this mana can't be spent to pay generic mana costs\.$", re.I)
+
+
 def _mana_rider(line: str, name: str) -> tuple[list[dict], dict | None, str | None]:
-    """``(rider effects, activation condition, refusal note)`` after ``Add ...``.
+    """``(rider effects, ability keys, refusal note)`` after ``Add ...``.
+
+    The ability keys are merged into the generated ability: an activation
+    ``condition``, or Jegantha's ``mana_restriction``.
 
     At most one of the three is ever set.  A tail this cannot read is a
     *refusal* -- the caller drops the whole mana ability rather than generating
@@ -624,8 +634,10 @@ def _mana_rider(line: str, name: str) -> tuple[list[dict], dict | None, str | No
                 "player": "you",
             }
         ], None, None
+    if _RIDER_NO_GENERIC.match(tail):
+        return [], {"mana_restriction": {"generic": False}}, None
     if condition := _activation_condition(tail):
-        return [], condition, None
+        return [], {"condition": condition}, None
     return [], None, f"mana ability not generated; its rider is {tail!r}"
 
 
