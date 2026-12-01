@@ -57,7 +57,7 @@ from .mana import (
     format_symbols,
     solve_payment,
 )
-from .objects import MINUS_ONE
+from .objects import MINUS_ONE, NO_MANA_BY_COLOR
 from .player_statics import (
     ability_cost_floored_reductions,
     ability_cost_reduction,
@@ -2412,6 +2412,11 @@ def pay(
     # `exile_from_graveyard` cost that takes three cards takes them at
     # once. See `triggers._queue`.
     state.event_batch += 1
+    if record_colors_on is not None and (cast := state.objects.get(record_colors_on)):
+        # A cast's payment starts here, and "if {G}{G} was spent to cast it"
+        # asks about this cast alone -- not one the card had before it was
+        # bounced and cast again. See `GameObject.mana_spent_by_color`.
+        cast.mana_spent_by_color = NO_MANA_BY_COLOR
     if cost is None and not extra_generic:
         return True
     cost = cost or Cost()
@@ -3001,6 +3006,11 @@ def pay_mana(
     state.bump_chars()
     if record_colors_on is not None and (obj := state.objects.get(record_colors_on)):
         obj.colors_spent = spent.colors
+        # "If {G}{G} was spent to cast it." Summed, not assigned, for
+        # `mana_spent`'s reason below: a cast can pay in more than one call.
+        obj.mana_spent_by_color = tuple(
+            a + b for a, b in zip(obj.mana_spent_by_color, spent.color_amounts, strict=True)
+        )
         obj.mana_sources_spent = spent.sources
         # "…if mana from a Treasure was spent to cast it." Unioned, not
         # assigned, for `uncounterable_mana_spent`'s reason one line down: a

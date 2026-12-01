@@ -13,7 +13,7 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Effect ops](#effect-ops) | 192 |
 | [Selectors](#selectors) | 84 |
 | [Player specs](#player-specs) | 10 |
-| [Values](#values) | 80 |
+| [Values](#values) | 81 |
 | [Conditions](#conditions) | 39 |
 | [Trigger events](#trigger-events) | 68 |
 | [Trigger filters](#trigger-filters) | 41 |
@@ -395,7 +395,8 @@ Every head a value expression may have, anywhere a number is expected. Defined u
 | `loop_value` | The current item of an enclosing `for_each`. | [Value expressions](card-dsl.md#value-expressions) |
 | `loyalty_activations_this_turn` | Loyalty abilities the player activated this turn. | [Counting an event rather than the board](card-dsl.md#counting-an-event-rather-than-the-board) |
 | `mana_spent_from` | Units of mana spent to cast this whose source matched a `paid_by`-style filter ("for each mana from a Desert"). | [mana_spent_from — how much of the payment came from a kind of permanent](card-dsl.md#mana_spent_from--how-much-of-the-payment-came-from-a-kind-of-permanent) |
-| `mana_spent_of` | Mana of a color actually spent to cast this. | [mana_spent_of — what was paid, not what is printed](card-dsl.md#mana_spent_of--what-was-paid-not-what-is-printed) |
+| `mana_spent_of` | Total mana actually spent to cast an object, every color and colorless. | [mana_spent_of — what was paid, not what is printed](card-dsl.md#mana_spent_of--what-was-paid-not-what-is-printed) |
+| `mana_spent_of_color` | Units of one color (`W`/`U`/`B`/`R`/`G`) spent to cast this, generic part included ("if {G}{G} was spent"). | [mana_spent_of_color — how much of one color was spent](card-dsl.md#mana_spent_of_color--how-much-of-one-color-was-spent) |
 | `mana_symbols` | Pips of a color, or of any of a list of colors, among a pool's mana costs (chroma, devotion). | [Counting mana symbols](card-dsl.md#counting-mana-symbols) |
 | `mana_value_of` | Mana value of an object (summed over a pool). | [Value expressions](card-dsl.md#value-expressions) |
 | `max` | The greatest of several values. | [Value expressions](card-dsl.md#value-expressions) |

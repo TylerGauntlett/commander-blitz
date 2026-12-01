@@ -30,7 +30,7 @@ from .effects.values import evaluate_value, object_mana_value
 from .enums import Keyword, Zone
 from .events import EventType
 from .mana import OTHER_PAYMENT
-from .objects import FINALITY, GameObject
+from .objects import FINALITY, NO_MANA_BY_COLOR, GameObject
 from .player_statics import counter_placement_replacements, counters_prohibited
 from .structs import CONVOKED_BINDING, CastThisWayLink, LastKnown
 from .temp_effects import end_redirects_to, end_source_bound
@@ -2141,6 +2141,8 @@ def _enter_battlefield(
         obj.cast_escaped = False
         # A granted evoke's sacrifice is owed by the evoked cast alone.
         obj.cast_evoke_sacrifice = False
+        # And "if {G}{G} was spent to cast it": nothing was, this time.
+        obj.mana_spent_by_color = NO_MANA_BY_COLOR
     # A fresh arrival answers for nothing that happened before it.
     obj.left_with = ()
     # What it carried in, so the counters it enters with -- and only those --

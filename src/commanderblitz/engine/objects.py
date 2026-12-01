@@ -16,9 +16,13 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any
 
-from .enums import Step, Zone
+from .enums import COLOR_ORDER, Step, Zone
 from .mana import ManaOrigin
 from .structs import AttackMark, CastRider, CastThisWayLink, PermanentShield, TempEffect
+
+#: `GameObject.mana_spent_by_color` before anything was spent: one zero per
+#: colour in `COLOR_ORDER`.
+NO_MANA_BY_COLOR: tuple[int, ...] = (0,) * len(COLOR_ORDER)
 
 #: Counter kinds the engine understands specially.  Anything else is inert data,
 #: except a P/T-modifying spelling (`pt_counter`), which any kind may be.
@@ -161,6 +165,24 @@ class GameObject:
     #: *generic* part too, which is what both keywords say -- a Sunburst artifact
     #: cast for `{4}` off five different lands enters with five counters.
     colors_spent: frozenset[str] = frozenset()
+    #: **How much** mana of each colour was spent casting this, in
+    #: `COLOR_ORDER`, generic part included -- "if {G}{G} was spent to cast it"
+    #: (Wistfulness, Shadowmoor's "if {R}{R} was spent" cycle), read by the
+    #: ``mana_spent_of_color`` value. `colors_spent` is the set beside it and
+    #: cannot tell one green from two.
+    #:
+    #: Written by `pay_mana`, and zeroed wherever a cast begins -- `costs.pay`
+    #: for a cast's payment, `suspend.cast_for_free` and the madness and
+    #: miracle line in `replacements`, which pay nothing that is recorded -- so
+    #: a card cast again starts over. Zeroed too by `zones._enter_battlefield`
+    #: on any arrival that is not its own resolution: a reanimated or
+    #: flickered permanent is a new object that was never cast (400.7).
+    #:
+    #: **Not** cleared by `reset_permanent_state`, which is where
+    #: `mana_spent_origins` goes: an evoked creature's enters trigger re-checks
+    #: its intervening-if as it resolves (603.4), and the evoke sacrifice may
+    #: have resolved first and put the card in the graveyard.
+    mana_spent_by_color: tuple[int, ...] = NO_MANA_BY_COLOR
     #: How much mana was actually **spent** casting this spell, written by
     #: `pay_mana` beside `colors_spent` and at the same instant, for the same
     #: reason: it is knowable exactly once, while the payment is happening.

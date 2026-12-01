@@ -870,6 +870,10 @@ class SpentMana:
 
     #: Sunburst and converge -- which colours were spent, generic included.
     colors: frozenset[str] = frozenset()
+    #: **How much** of each colour was spent, in `COLOR_ORDER`, generic
+    #: included -- "if {G}{G} was spent to cast it" (Wistfulness). `colors`
+    #: above is a set, so it cannot tell one green from two.
+    color_amounts: tuple[int, ...] = (0,) * len(COLOR_ORDER)
     #: "When **that mana** is spent..." -- which permanents' mana abilities made
     #: the mana this payment consumed. Path of Ancestry, Opal Palace.
     sources: frozenset[int] = frozenset()
@@ -1182,6 +1186,10 @@ class ManaPool:
         spend_triggers: list[ManaSpendTrigger] = []
         # One entry per pip with a known source -- see `SpentMana.origins`.
         origins: list[ManaOrigin] = []
+        # Per colour, counted where the pips are taken -- coloured, hybrid and
+        # generic alike -- so every unit of a colour is one, whichever part of
+        # the cost it paid. See `SpentMana.color_amounts`.
+        by_color = [0] * len(COLOR_ORDER)
 
         # The pool as this payment may spend it, kept in step with every take
         # below: a restricted pip is not in these counts and is not taken.
@@ -1209,6 +1217,8 @@ class ManaPool:
 
         def take(index: int, count: int, *, generic: bool = False) -> None:
             avail[index] -= count
+            if index < len(COLOR_ORDER):
+                by_color[index] += count
             taken = self._take(index, count, purpose, generic=generic)
             if locked is not None:
                 locked[index] -= sum(1 for pip in taken if pip.locks_generic)
@@ -1263,6 +1273,7 @@ class ManaPool:
                 spent.add(COLOR_ORDER[best].value)
         return SpentMana(
             colors=frozenset(spent),
+            color_amounts=tuple(by_color),
             sources=frozenset(made_by),
             source_traits=frozenset(made_by_traits),
             origins=tuple(origins),

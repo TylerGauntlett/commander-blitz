@@ -2437,6 +2437,7 @@ Anywhere a number is expected -- the leaf list is
 { "mana_symbols": { "of": ["W", "B"],           // devotion to white and black
                     "objects": { "controller": "you" } } }
 { "colors_of_mana_spent": true }                // sunburst, converge
+{ "mana_spent_of_color": "G" }                  // how much green paid for it ("if {G}{G} was spent")
 { "rolled": { "binding": "roll" } }             // how many dice a roll_dice threw
 { "rolled": { "binding": "roll",                // …how many came up even
               "parity": "even" } }              //    ("odd" is the other half)
@@ -7609,6 +7610,42 @@ source was spent: it reads a set with one entry per source, so a Desert that
 taps for two is one entry there and two here. `mana_spent_of` is the total
 with no filter. The loader refuses an empty filter and any key a remembered
 source cannot answer.
+
+### `mana_spent_of_color` — how much of one color was spent
+
+"When this creature enters, **if {G}{G} was spent to cast it**, exile target
+artifact or enchantment an opponent controls" — Wistfulness, and Shadowmoor's
+"if {R}{R} was spent" cards.
+
+```jsonc
+"trigger": { "event": "self_enters", "source": "self",
+             "condition": { "cmp": ">=", "left": { "mana_spent_of_color": "G" },
+                            "right": { "const": 2 } } }
+```
+
+The number of **units** of one color spent to cast the source object. The
+argument is one color letter, `W`, `U`, `B`, `R` or `G`; the loader refuses
+anything else, colorless included, because `{C}` is not a color. Mana spent on
+the **generic** part counts, as it does for sunburst: a {2}{G} spell paid off
+three Forests had three green spent. A **hybrid** pip counts as the half that
+was actually paid, so Wistfulness's evoke cost {G/U}{G/U} paid with two Forests
+fires the green trigger, with two Islands the blue one, and with one of each
+neither.
+
+`ManaPool.spend` counts each color as it takes the pips and `pay_mana`
+accumulates the counts onto the cast object (`GameObject.mana_spent_by_color`).
+Read off the source object like `colors_of_mana_spent`: a spell's own
+`spell_effects`, or the permanent it became. The record belongs to one cast. It
+is zeroed where a cast begins, so a card cast again starts over, and on any
+arrival onto the battlefield other than its own resolution, so a reanimated or
+flickered permanent reads 0. It is **not** cleared as the permanent leaves: an
+evoked creature's sacrifice resolves before its enters triggers, and each one
+re-asks its intervening-if (603.4) of the card in the graveyard.
+
+The near misses: `colors_of_mana_spent` is how many **distinct** colors were
+spent, a set that cannot tell one green from two; `mana_spent_of` is the total
+of every color; `mana_symbols` counts printed pips, which a hybrid cost has of
+both colors whatever was paid.
 
 ### Discarding a whole hand, and reading the greatest that went
 
