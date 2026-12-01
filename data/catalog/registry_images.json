@@ -7648,9 +7648,17 @@
     "artist": "Chris Rahn",
     "scryfall_id": "5058b049-98fb-4f20-ab0c-a50377582789"
   },
+  "fell_mire": {
+    "artist": "Yeong-Hao Han",
+    "scryfall_id": "a3cb782d-c459-468d-9779-9b5669abc337"
+  },
   "fell_the_mighty": {
     "artist": "Samuel Perin",
     "scryfall_id": "0cdf4215-0867-47d8-ae61-0da2af542d7b"
+  },
+  "fell_the_profane_fell_mire": {
+    "artist": "Yeong-Hao Han",
+    "scryfall_id": "a3cb782d-c459-468d-9779-9b5669abc337"
   },
   "fellwar_stone": {
     "artist": "John Avon",
@@ -7947,6 +7955,10 @@
   "flamebraider": {
     "artist": "Pete Venters",
     "scryfall_id": "b8aa428c-5a77-444f-b75e-a113e46fe4e0"
+  },
+  "flamekin_village": {
+    "artist": "Ron Spears",
+    "scryfall_id": "df0affe7-92d8-422f-833d-74089626b829"
   },
   "flamerush_rider": {
     "artist": "Min Yum",
@@ -8531,6 +8543,10 @@
   "gangly_stompling": {
     "artist": "Scott Murphy",
     "scryfall_id": "502000a7-a3c1-4259-aea5-ff01724396a1"
+  },
+  "gardenize": {
+    "artist": "Toru Terada",
+    "scryfall_id": "1ed34863-2dca-444e-85ea-70f305b0d32a"
   },
   "gargoyle_flock": {
     "artist": "Nikola Matkovic",
@@ -11544,6 +11560,10 @@
   "jenny_generated_anomaly": {
     "artist": "Mandy Jurgens",
     "scryfall_id": "18c430ce-b6c4-4b05-9439-07b4fbfdfe62"
+  },
+  "jenova_ancient_calamity": {
+    "artist": "Ignatius Budi",
+    "scryfall_id": "22dd493f-e481-4563-8f87-c5bdbfd54fdd"
   },
   "jenson_carthalion_druid_exile": {
     "artist": "Livia Prima",
@@ -15755,6 +15775,10 @@
     "artist": "Arif Wijaya",
     "scryfall_id": "6183342b-7dce-49e1-a1c3-bdadbeeabbd3"
   },
+  "omni_changeling": {
+    "artist": "Jeff Laubenstein",
+    "scryfall_id": "d40f9aef-869e-4859-9187-b0d960a01f9d"
+  },
   "on_the_trail": {
     "artist": "Erikas Perl",
     "scryfall_id": "0d36eeb4-7c11-4c55-848a-182351e5e3eb"
@@ -17973,6 +17997,10 @@
     "artist": "Viko Menezes",
     "scryfall_id": "b3149976-2811-4bbd-af1e-d59016bb0754"
   },
+  "replicator": {
+    "artist": "Vilhelmas Banys",
+    "scryfall_id": "98308586-5ac3-4130-878b-d235b9e1343c"
+  },
   "reprieve": {
     "artist": "Warren Mahy",
     "scryfall_id": "d2afc2b0-bd68-494b-9952-1fe53213552f"
@@ -19844,6 +19872,10 @@
   "shineshadow_snarl": {
     "artist": "Raymond Swanland",
     "scryfall_id": "6e6147c6-0b51-4e33-a90b-94ed296e665e"
+  },
+  "shinestriker": {
+    "artist": "Ron Spencer",
+    "scryfall_id": "214e78f9-5364-49ab-b17e-0c76549c583e"
   },
   "shining_aerosaur": {
     "artist": "Dan Murayama Scott",
@@ -24055,6 +24087,10 @@
   "twinflame": {
     "artist": "Chase Stone",
     "scryfall_id": "85c863ef-b266-410d-87b3-ced791f99966"
+  },
+  "twinflame_travelers": {
+    "artist": "Jeff Miracola",
+    "scryfall_id": "5fc9f409-3aef-4403-bf17-6e9a72ecfada"
   },
   "twinflame_tyrant": {
     "artist": "Xabi Gaztelua",
