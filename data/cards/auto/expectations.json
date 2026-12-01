@@ -9278,6 +9278,17 @@
   "fell_the_mighty": {
     "zone": "graveyard"
   },
+  "fell_the_profane_fell_mire": {
+    "battlefield_count": 31,
+    "graveyard_size": {
+      "0": 4
+    },
+    "hand_size": {
+      "0": 1
+    },
+    "opponent_battlefield_count": 6,
+    "zone": "graveyard"
+  },
   "fellwar_stone": {
     "zone": "battlefield"
   },
@@ -9654,6 +9665,10 @@
     "zone": "battlefield"
   },
   "flamebraider": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "flamekin_village": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -10378,6 +10393,13 @@
     "zone": "graveyard"
   },
   "gangly_stompling": {
+    "zone": "battlefield"
+  },
+  "gardenize": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "gargoyle_flock": {
@@ -13827,6 +13849,13 @@
   },
   "jenny_generated_anomaly": {
     "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "jenova_ancient_calamity": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "jenson_carthalion_druid_exile": {
@@ -18988,6 +19017,10 @@
   "omnath_locus_of_the_void": {
     "zone": "battlefield"
   },
+  "omni_changeling": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "on_the_trail": {
     "battlefield_count": 33,
     "hand_size": {
@@ -21637,6 +21670,14 @@
     "opponent_battlefield_count": 6,
     "zone": "graveyard"
   },
+  "replicator": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 1,
+      "id": "food_token"
+    },
+    "zone": "battlefield"
+  },
   "reprieve": {
     "hand_size": {
       "0": 2,
@@ -23869,6 +23910,10 @@
     "zone": "battlefield"
   },
   "shineshadow_snarl": {
+    "zone": "battlefield"
+  },
+  "shinestriker": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "shining_aerosaur": {
@@ -28984,6 +29029,10 @@
   "twinflame": {
     "battlefield_count": 34,
     "zone": "graveyard"
+  },
+  "twinflame_travelers": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
   },
   "twinflame_tyrant": {
     "battlefield_count": 33,

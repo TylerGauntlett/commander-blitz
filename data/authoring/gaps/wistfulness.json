@@ -1,0 +1,17 @@
+{
+  "card_id": "wistfulness",
+  "name": "Wistfulness",
+  "oracle_text": "When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.\nWhen this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.\nEvoke {G/U}{G/U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+  "blocked_sentences": [
+    "When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.",
+    "When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card."
+  ],
+  "needs": [{
+    "capability": "mana_spent_of_color",
+    "kind": "value",
+    "what": "a value that counts how much mana of one given color was spent to cast an object (e.g. {\"mana_spent_of_color\": \"G\"}), read off the permanent in its own enters trigger, so a condition can test 'if {G}{G} was spent to cast it' as count of green mana spent >= 2",
+    "why_existing_wont_do": "mana_spent_of is the total amount of mana spent with no color breakdown; colors_of_mana_spent counts distinct colors (obj.colors_spent is a frozenset), so it cannot tell one green from two; mana_spent_from filters by the source permanent's types/name, not the color of the mana. The engine records no per-color amounts on the cast object"
+  }],
+  "closest_existing": ["colors_of_mana_spent", "mana_spent_of", "mana_spent_from", "evoke"],
+  "confidence": "high"
+}

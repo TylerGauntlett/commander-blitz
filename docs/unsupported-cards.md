@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**558 cards** blocked by **462** capabilities.
+**559 cards** blocked by **463** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -120,6 +120,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [battle-protector](#battle-protector) | 1 | 17299 | selector |
 | [become-copy-remove-supertypes](#become-copy-remove-supertypes) | 1 | 4458 | op |
 | [become-copy-until-your-next-turn](#become-copy-until-your-next-turn) | 1 | 13431 | op |
+| [behold-chosen-type](#behold-chosen-type) | 1 | 9896 | cost |
 | [blocked-by-source](#blocked-by-source) | 1 | 21010 | selector |
 | [blocking-equipped-creature](#blocking-equipped-creature) | 1 | 8137 | selector |
 | [bloodthirst](#bloodthirst) | 1 | 6438 | keyword |
@@ -1101,8 +1102,8 @@ Blocks **4** cards.
   <br>Why the existing vocabulary won't do: The first sentence is now `cost_reduction: {"energy_spent_this_turn": "you"}`, and the attack trigger, `add_energy`, the `may` with `pay: {"pay_energy": 8}` and `reflexive_trigger` all exist. But `damage.divided` is accepted only as a top-level spell effect over a `permanent` target spec: the loader refuses it on an ability, and dividing among players or 'any target' is not modelled (card-dsl.md, 'Dividing damage among targets'). Eight separate 1-damage targets or a fixed split would fix the division the printed card lets the controller choose, an approximation
 - **(engine)** `damage` with `divided` inside a triggered ability's effects, with the division announced when the trigger is put on the stack and its targets chosen (603.3d / 601.2d), over an ability-level target spec of 'any number of target creatures and/or planeswalkers your opponents control' capped at one target per point of damage
   <br>Why the existing vocabulary won't do: `damage.divided` exists, but `loader._check_division_homes` refuses it anywhere but a top-level spell effect ('divided damage is only supported as a top-level effect of a spell'), because the division is only announced from `Game._cast` and `engine.division.divided_damage` reads only `card.spell_effects`. `distribute_counters` is the activated-ability-only analogue and divides counters, not damage; fixed per-target `damage` effects would fix the target count and the split, an approximation
-- **(engine)** `damage` with `divided` inside a triggered ability's effects, with the division announced when the trigger is put on the stack and its targets chosen (603.3d / 601.2d), over an ability-level target spec of 'any number of target creatures and/or planeswalkers' capped at one target per point of damage
-  <br>Why the existing vocabulary won't do: `damage.divided` exists, but `loader._check_division_homes` refuses it anywhere but a top-level spell effect ('divided damage is only supported as a top-level effect of a spell'), because `Game._ask_damage_division` is only called from `Game._cast` and `engine.division.divided_damage` reads only `card.spell_effects`. `distribute_counters` is the activated-ability-only analogue and divides counters, not damage; splitting into fixed per-target `damage` effects would fix the target count and the split, an approximation
+- **(engine)** damage with `divided` on a triggered ability: the division among the trigger's chosen targets announced as the trigger is put on the stack (601.2d via 603.3d), with 'any number' of targets capped at the printed amount
+  <br>Why the existing vocabulary won't do: The damage op's `divided` option is accepted only as a top-level spell_effects entry of a spell, where Game._cast announces the split; the loader's _check_division_homes refuses it inside any ability. Plain per-target damage cannot split 4 as the controller chooses. Double strike and the non-mana evoke ({"exile_from_hand": {"colors": ["R"]}}) are expressible.
 - **(engine)** `damage` with `divided` inside a triggered ability's effects (self_enters and attacks triggers), with the division announced when the trigger is put on the stack and its targets chosen (603.3d / 601.2d), over an ability-level target spec of 'one, two, or three targets' that are ANY targets -- creatures, planeswalkers, battles and players -- each dealt at least one
   <br>Why the existing vocabulary won't do: `damage.divided` exists, but `loader._check_division_homes` refuses it anywhere but a top-level spell effect ('divided damage is only supported as a top-level effect of a spell'), because `Game._ask_damage_division` is only called from `Game._cast` and `engine.division.divided_damage` reads only `card.spell_effects`. It also requires the divided spec to have kind `permanent`, and `ops_life._damage_divided` only calls `damage_permanent`, so a player can never receive a share. `distribute_counters` is the activated-ability-only analogue and divides counters, not damage; fixed per-target `damage` effects would fix the target count and the split, an approximation
 
@@ -2757,6 +2758,21 @@ Blocks **1** card.
 
 - **Volrath, the Shapestealer** (rank 13431) — `volrath_the_shapestealer`
   - {1}: Until your next turn, Volrath becomes a copy of target creature with a counter on it, except it's 7/5 and it has this ability.
+
+</details>
+
+## behold-chosen-type
+
+Blocks **1** card.
+
+- **(cost)** an additional cost that chooses a creature type while the spell is being cast (601.2) and then beholds N creatures of that chosen type (behold selector subtypes reading the cast-time choice), with the chosen type stored on the spell's stack item so spell_effects can read it back via {"chosen_type_of": "self"} at resolution
+  <br>Why the existing vocabulary won't do: The behold cost (with additional_optional / additional_paid) takes only a literal selector such as {"subtypes": ["Dragon"]}; choose_type is an op that runs only at resolution, so the type cannot be chosen before the cost is paid, and as_cast binds numeric values, not a type choice. Without the cast-time choice, the search's destination_if (revealed card is the chosen type) has nothing to compare against either
+
+<details><summary>Cards waiting on this</summary>
+
+- **Celestial Reunion** (rank 9896) — `celestial_reunion`
+  - As an additional cost to cast this spell, you may choose a creature type and behold two creatures of that type
+  - Search your library for a creature card with mana value X or less, reveal it, put it into your hand, then shuffle. If this spell's additional cost was paid and the revealed card is the chosen type, put that card onto the battlefield instead of putting it into your hand
 
 </details>
 
@@ -4860,13 +4876,13 @@ Blocks **1** card.
 
 Blocks **1** card.
 
-- **(static_effect)** a static that grants evoke with a printed mana price to a class of spells (affects_spells: permanent spells with subtype Elemental, controller you) cast from a given zone (hand only): the cast line offers the granted mana cost as an alternative cost, marks the spell evoked, and the permanent it becomes is sacrificed when it enters (the evoke sacrifice trigger), with the evoked condition readable by the spell's own enters triggers
-  <br>Why the existing vocabulary won't do: card-level `evoke` only prices the card's own printed evoke; `granted_alternative_cost` accepts only pay_energy/pay_life and attaches no sacrifice-on-enter or evoked flag, and has no zone gate for 'from your hand'; `grant_warp` grants a mana alternative cost but with warp's exile-at-end-step rider, not evoke's sacrifice on entering
+- **(static_effect)** a static that grants evoke with a fixed mana price ({4}) to permanent spells you cast from your hand matching a spell filter (subtypes Elemental): an extra alternative cast line paying that mana, after which the permanent is sacrificed when it enters (702.74a), the same rider the card-level 'evoke' key gives a printed evoke card
+  <br>Why the existing vocabulary won't do: The card-level 'evoke' key only covers a card's own printed evoke. 'granted_alternative_cost' is the closest static but the loader allows only pay_energy/pay_life prices and it carries no sacrifice-on-enter rider; 'grant_blitz' and 'grant_warp' are the analogous granted-cost statics for other mechanics, but there is no grant_evoke
 
 <details><summary>Cards waiting on this</summary>
 
 - **Ashling, the Limitless** (rank 5749) — `ashling_the_limitless`
-  - Elemental permanent spells you cast from your hand gain evoke {4} as you cast them
+  - Elemental permanent spells you cast from your hand gain evoke {4} as you cast them. (If you cast a spell for its evoke cost, it's sacrificed when it enters.)
 
 </details>
 

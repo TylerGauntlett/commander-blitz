@@ -9,8 +9,8 @@
     {
       "capability": "graveyard_cast_per_permanent_type",
       "kind": "static_effect",
-      "what": "a cast_from_graveyard permission (plus a land-play-from-graveyard permission) metered once per turn PER PERMANENT TYPE (artifact, creature, enchantment, land, planeswalker, battle) from the same granting permanent, where a card with several permanent types has its controller choose which type's use it spends as it is played",
-      "why_existing_wont_do": "cast_from_graveyard with affects_spells + static_max_per_turn is Edgar-shaped: casting._graveyard_cast_permission bills every use to one ledger slot per granting permanent (GRAVEYARD_CAST_SLOT keyed on source oid), so five per-type statics on Muldrotha share one counter -- cap 1 allows only one cast total, cap 5 allows five creatures. There is no per-type slot and no choice of which type an artifact creature spends. play_lands_from_graveyard is unmetered and not tied to that per-turn allowance either"
+      "what": "a graveyard play/cast permission metered once per permanent type each turn (one land, one artifact, one creature, one enchantment, one planeswalker, one battle), where a card with several permanent types is billed against exactly one type chosen as it is played, and the land play still uses a land drop",
+      "why_existing_wont_do": "cast_from_graveyard and play_lands_from_graveyard meter their use with max_per_turn through one ledger slot per granting object (casting._permission_reaches keys turn_ledger.activations on source_obj.oid and the single GRAVEYARD_CAST_SLOT), so splitting the line into one static per type with affects_spells types and max_per_turn 1 would share a single counter and allow only one cast in total; and nothing lets a multi-typed card (an artifact creature) choose which type's allowance it consumes"
     }
   ],
   "closest_existing": ["cast_from_graveyard", "play_lands_from_graveyard"],
