@@ -18046,7 +18046,7 @@
       "name": "Avian Changeling",
       "reason": "",
       "scryfall_id": "dd21451e-42c5-4ed8-9b08-f07b3e97ef09",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -44646,7 +44646,7 @@
       "name": "Changeling Sentinel",
       "reason": "",
       "scryfall_id": "fe7e0c9f-000d-494d-86f6-95e8d2b59ac7",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -46206,7 +46206,7 @@
       "name": "Chitinous Graspling",
       "reason": "",
       "scryfall_id": "a9767360-d536-4902-9d2d-1f3474ce89d6",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -106086,7 +106086,7 @@
       "name": "Game-Trail Changeling",
       "reason": "",
       "scryfall_id": "f2bfd529-9ef5-4497-8545-9a25ac384849",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -106276,7 +106276,7 @@
       "name": "Gangly Stompling",
       "reason": "",
       "scryfall_id": "502000a7-a3c1-4259-aea5-ff01724396a1",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -136496,7 +136496,7 @@
       "name": "Impostor of the Sixth Pride",
       "reason": "",
       "scryfall_id": "41dfb1c3-d81f-4a27-add4-568da1e23bdc",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -177676,7 +177676,7 @@
       "name": "Mischievous Sneakling",
       "reason": "",
       "scryfall_id": "3b66fa00-2fa6-4060-9e7f-8e3fde6deb73",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -183446,7 +183446,7 @@
       "name": "Mutable Explorer",
       "reason": "",
       "scryfall_id": "8d10a060-5abd-4982-996c-a8fc420e44ba",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -183566,7 +183566,7 @@
       "name": "Mutavault",
       "reason": "",
       "scryfall_id": "2ac4ada1-1b60-49ec-b187-0b2844d5704f",
-      "source": "template:creature-land",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -209056,7 +209056,7 @@
       "name": "Prideful Feastling",
       "reason": "",
       "scryfall_id": "7578cb61-f606-4559-a10a-343a583228ab",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -301796,7 +301796,7 @@
       "name": "Universal Automaton",
       "reason": "",
       "scryfall_id": "bdb05eed-4c00-485d-a519-293a18815324",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -306516,7 +306516,7 @@
       "name": "Venomous Changeling",
       "reason": "",
       "scryfall_id": "4c5a1d73-d102-469b-82ca-ec18f616375e",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -322306,7 +322306,7 @@
       "name": "Woodland Changeling",
       "reason": "",
       "scryfall_id": "5970fdca-4c7b-49a1-9804-e3f4aee5a340",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
