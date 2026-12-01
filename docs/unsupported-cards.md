@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**554 cards** blocked by **458** capabilities.
+**553 cards** blocked by **457** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -181,7 +181,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [crewed-by](#crewed-by) | 1 | 11451 | selector |
 | [cursed-role](#cursed-role) | 1 | 7808 | token |
 | [damage-player-or-planeswalker](#damage-player-or-planeswalker) | 1 | 5120 | op |
-| [damage-source-creature-type](#damage-source-creature-type) | 1 | 3660 | selector |
 | [deals-damage-to-creature-trigger](#deals-damage-to-creature-trigger) | 1 | 19999 | trigger_event |
 | [dealt-combat-damage-this-game-by-name](#dealt-combat-damage-this-game-by-name) | 1 | 5080 | selector |
 | [delayed-creature-dies](#delayed-creature-dies) | 1 | 1661 | trigger_event |
@@ -3617,20 +3616,6 @@ Blocks **1** card.
 
 - **Vial Smasher the Fierce** (rank 5120) — `vial_smasher_the_fierce`
   - Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls.
-
-</details>
-
-## damage-source-creature-type
-
-Blocks **1** card.
-
-- **(selector)** a replace_damage `damage_source` filter that asks whether the dealing source has a creature type (here {"chosen_type_of": "self"}) off its current characteristics in any zone: a changeling permanent and a permanent granted the type (Arcane Adaptation, Maskwood Nexus) must count, and so must a Kindred instant or sorcery of that type dealing damage from the stack
-  <br>Why the existing vocabulary won't do: replace_damage's `damage_source` goes through player_statics._matches_damage_source, which takes the any-zone reading only for a filter of `controller`/`exclude_self` alone; a filter naming `subtypes` falls to characteristics._matches with derived=False, which refuses any object off the battlefield (so a Kindred spell of the chosen type is never doubled) and reads the printed subtype line plus recorded subtypes only, so changelings (whose every-creature-type is an add_subtype CDA static) and statically granted types are missed. The card would load and pass the sandbox but silently fail to double exactly the sources a tribal deck relies on. Convoke (`pay_generic_with: "tap_creatures"`) and the choice (`choose_type` on a self_enters trigger, as Arcane Adaptation writes it) are expressible
-
-<details><summary>Cards waiting on this</summary>
-
-- **Collective Inferno** (rank 3660) — `collective_inferno`
-  - Double all damage that sources you control of the chosen type would deal.
 
 </details>
 

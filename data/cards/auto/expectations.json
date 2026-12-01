@@ -5000,6 +5000,13 @@
     "opponent_battlefield_count": 5,
     "zone": "graveyard"
   },
+  "collective_inferno": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "collective_resistance": {
     "opponent_battlefield_count": 5,
     "zone": "graveyard"

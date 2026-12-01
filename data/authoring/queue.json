@@ -50592,12 +50592,12 @@
     },
     "Collective Inferno": {
       "edhrec_rank": 3660,
-      "gate": "template",
+      "gate": null,
       "name": "Collective Inferno",
-      "reason": "no template for: Convoke",
+      "reason": "",
       "scryfall_id": "1ec084cc-997d-4079-b445-8f701ec3c277",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": true
     },
     "Collective Nightmare": {
