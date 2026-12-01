@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "t_cez_changeling",
-      "name": "Test Changeling",
+      "name": "Test Every-Zone Changeling",
       "oracle_text": "Changeling (This card is every creature type.)",
       "mana_cost": "{1}{G}",
       "colors": ["G"],
