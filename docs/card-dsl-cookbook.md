@@ -509,6 +509,50 @@ granted and printed discounts, the clamp, and the full-price printed line.
 `tests/unit/keywords/test_grant_blitz.py` pins the price, each rider, the
 scope at the mana value boundary, and the printed-and-granted pair.
 
+### `grant_evoke` — evoke for a price handed to spells you cast from hand
+
+```jsonc
+{ "kind": "static", "effect": "grant_evoke", "affects_player": "you",
+  "evoke_cost": "{4}",
+  "affects_spells": { "controller": "you", "subtypes": ["Elemental"],
+                      "not_types": ["Instant", "Sorcery"] } }
+```
+
+Ashling, the Limitless: *"Elemental permanent spells you cast from your hand
+gain evoke {4} as you cast them."* `grant_warp`'s shape with evoke's rider
+(702.74a): `evoke_cost` is the price and `affects_spells` the spells, read by
+`player_statics.granted_evoke_cost` through `casting.evoke_granted` every time
+`casting._cast_options` builds the lines, and offered as an extra line beside
+the printed one (`Action.granted_evoke`, the price string, labelled
+"(evoke {4})"). "Permanent spells" is `not_types: ["Instant", "Sorcery"]`.
+
+**Hand-only**, which is the printed "from your hand" and the gate a printed
+evoke has too, so the filter takes no zone key. Never beside a free cast or
+airbend's price, which already replace the mana cost.
+
+**The spell is evoked.** `Game._cast` sets the stack item's `evoked`, so
+`cast_evoked` and the `evoked` condition cannot tell a granted evoke from a
+printed one — except on a card whose evoke slot is dash or blitz
+(`evoke_label`), where `evoked` means "the dash cost was paid" and stays false.
+
+**The sacrifice is the rule's**: the Elemental prints no "it's sacrificed when
+it enters", so the cast stamps `cast_evoke_sacrifice` on the permanent as it
+lands and `triggers._candidate_abilities` yields the rules-supplied
+`carddef.EVOKE_SACRIFICE` enters trigger for it. Its own enters triggers fire
+beside it, which is the point of evoking. A card that prints a true evoke
+writes that sacrifice itself on `{"evoked": true}`, so it gets no second one
+(`casting.evoke_grant_owes_sacrifice`), and keeps its printed evoke line: the
+granted line is offered beside it only when the prices differ. A copy of the
+spell is evoked too (707.10); a later arrival of the same card is a new object
+and is not sacrificed.
+
+`affects_spells` and `evoke_cost` are required, the filter takes
+`WARP_GRANT_FILTER_KEYS`, and an X price is refused. The near miss is
+`grant_warp`, which exiles at the next end step rather than sacrificing on
+arrival. `tests/unit/keywords/test_grant_evoke.py` pins the price, the
+sacrifice beside the enters trigger, the printed-and-granted pair, the dash
+card, and the scope.
+
 ### `grant_miracle` — miracle handed to cards in your hand
 
 ```jsonc
@@ -2030,6 +2074,8 @@ they take `affects_player` instead of `affects` — the full list is
   "warp_cost": "{2}{R}", "affects_spells": { "types": ["Artifact"] } }
 { "kind": "static", "effect": "grant_blitz", "affects_player": "you",
   "affects_spells": { "types": ["Creature"], "mana_value": { "op": ">=", "value": 4 } } }
+{ "kind": "static", "effect": "grant_evoke", "affects_player": "you",
+  "evoke_cost": "{4}", "affects_spells": { "subtypes": ["Elemental"] } }
 { "kind": "static", "effect": "blitz_cost_reduction", "affects_player": "you",
   "amount": { "commander_casts_this_game": "you" } }
 { "kind": "static", "effect": "reveal_library_top", "affects_player": "you" }

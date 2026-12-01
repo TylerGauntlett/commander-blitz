@@ -44,6 +44,7 @@ from .player_statics import (
     free_cast_permission,
     granted_alternative_cost,
     granted_blitz,
+    granted_evoke_cost,
     granted_pay_generic_with,
     granted_warp_cost,
     graveyard_cast_allows,
@@ -757,6 +758,51 @@ def blitz_granted(state: GameState, pid: int, card: CardDef) -> bool:
     return granted_blitz(state, pid, card)
 
 
+def evoke_granted(state: GameState, pid: int, card: CardDef) -> str | None:
+    """The granted evoke price this player may cast this card for, or None.
+
+    "Elemental permanent spells you cast from your hand gain evoke {4} as you
+    cast them" -- Ashling, the Limitless. A card that **prints** evoke keeps
+    its own line, the `evoked` one, and gains a second only when the prices
+    differ: `blitz_granted`'s rule, because a granted line at the printed
+    price is the same cast offered twice.
+    """
+    price = granted_evoke_cost(state, pid, card)
+    if price is None:
+        return None
+    if (
+        card.evoke is not None
+        and card.evoke_label == "evoked"
+        and card.evoke_payment is None
+        and card.evoke.text == ManaCost.parse(price).text
+    ):
+        return None
+    return price
+
+
+def evoke_grant_reads_as_evoked(card: CardDef) -> bool:
+    """Does a cast for a granted evoke cost answer the `evoked` condition?
+
+    Yes, unless the card prints its evoke slot under another word. A granted
+    evoke is evoke (702.74a), so a printed evoke card cast for Ashling's {4}
+    is evoked and its own "if evoked" riders run. But the slot also holds dash
+    and blitz (`CardDef.evoke_label`), and there the condition means "the dash
+    cost was paid" -- a dash card evoked by a grant must not return to its
+    owner's hand as though it had been dashed.
+    """
+    return card.evoke is None or card.evoke_label == "evoked"
+
+
+def evoke_grant_owes_sacrifice(card: CardDef) -> bool:
+    """Does the rule owe a granted-evoke permanent its sacrifice trigger?
+
+    Not when the card prints a true evoke: its own "it's sacrificed when it
+    enters" reads `evoked`, which the granted line sets, and a second rules
+    trigger beside it would be two sacrifices on the stack for one evoke.
+    """
+    return not (card.evoke is not None and card.evoke_label == "evoked")
+
+
 def _kicked_lines(
     state: GameState,
     pid: int,
@@ -1103,6 +1149,20 @@ def _cast_options(
     # for ever and never leave.
     if state.objects[oid].zone is Zone.HAND and (warp := warp_cost(state, pid, card)) is not None:
         out += _cast_variant(state, pid, oid, card, tuples, extra_generic=extra_generic, warp=warp)
+    # A granted evoke (702.74a) -- Ashling, the Limitless. Warp's slot for
+    # warp's reasons: a price a different permanent hands this card, asked
+    # afresh at every cast and carried on the action as a string. Hand-only,
+    # which is the printed "from your hand" and the printed evoke's gate. The
+    # sacrifice on entering is the rule's (`stack._place_after_resolution`).
+    if (
+        not free
+        and alt_cost is None
+        and state.objects[oid].zone is Zone.HAND
+        and (evoke_price := evoke_granted(state, pid, card)) is not None
+    ):
+        out += _cast_variant(
+            state, pid, oid, card, tuples, extra_generic=extra_generic, granted_evoke=evoke_price
+        )
     # Impending (702.176a): evoke's slot once more, with warp's kind of riders --
     # the time counters, the type change and the end-step tick are the rule's,
     # supplied by the loader and `characteristics._compute`, so this line only
@@ -2346,6 +2406,9 @@ def _cast_variant(
     # words -- so no branch of the price chain below reads it; the label and
     # the action carry it, and the riders are applied on resolution.
     blitzed: bool = False,
+    # A granted evoke's **price**, for `warp`'s reason: Ashling's {4} is on
+    # Ashling, not on the card. `Action.granted_evoke` carries the same string.
+    granted_evoke: str | None = None,
     impending: bool = False,
     emerge_oid: int | None = None,
     flashback: bool = False,
@@ -2570,6 +2633,9 @@ def _cast_variant(
         # printed one outright -- so it sits in this chain beside evoke rather
         # than being netted into `extra_generic` like a discount.
         cost = ManaCost.parse(warp)
+    elif granted_evoke is not None:
+        # Warp's reading for warp's reason: Ashling's price is on Ashling.
+        cost = ManaCost.parse(granted_evoke)
     elif impending and card.impending is not None:
         cost = card.impending[0]
     elif bestowed and card.bestow is not None:
@@ -2831,6 +2897,10 @@ def _cast_variant(
             # that prints its own blitz is offered that line too, labelled
             # "(blitz)" by `evoke_label`, and the two rows must not collapse.
             label_base += f" (blitz {card.mana_cost.text})"
+        if granted_evoke is not None:
+            # The word plus the price, for warp's and blitz's reasons: a card
+            # that prints evoke is offered "(evoked)" too, at another price.
+            label_base += f" (evoke {granted_evoke})"
         if impending:
             label_base += " (impending)"
         if fused:
@@ -2902,6 +2972,7 @@ def _cast_variant(
                     evoked=evoked,
                     warp=warp,
                     blitzed=blitzed,
+                    granted_evoke=granted_evoke,
                     impending=impending,
                     alternative=alternative,
                     overloaded=overloaded,

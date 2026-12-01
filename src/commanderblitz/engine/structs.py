@@ -1786,6 +1786,13 @@ class StackItem:
     #: that has blitz this way prints none of them -- and read at the same
     #: moment, in `_place_after_resolution`. A printed blitz is `evoked`.
     blitzed: bool = False
+    #: Cast for a **granted** evoke cost (702.74a, `Action.granted_evoke`) on a
+    #: card whose own text does not sacrifice it -- `warped`'s kind of flag,
+    #: the rider being the rule's. Copied onto the object as
+    #: `cast_evoke_sacrifice` just before the permanent enters, so
+    #: `triggers._candidate_abilities` hears its arrival. Whether the spell is
+    #: *evoked* is `evoked`, set beside this by `Game._cast`.
+    evoke_sacrifice: bool = False
     #: Cast for its **impending** cost (702.176a). `warped`'s kind of flag --
     #: every rider is the rule's -- and read at the same moment: copied onto
     #: the object as `cast_impending` just before the permanent enters, so the

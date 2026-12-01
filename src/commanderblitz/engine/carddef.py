@@ -2784,3 +2784,26 @@ BLITZ_DIES_DRAW = Ability(
     active_zones=(Zone.BATTLEFIELD,),
 )
 _RULES_ABILITIES.append(BLITZ_DIES_DRAW)
+
+
+#: Evoke's sacrifice (702.74a) for a permanent cast for a **granted** evoke
+#: cost: "When this permanent enters, if its evoke cost was paid, its
+#: controller sacrifices it."
+#:
+#: Rules-supplied for exalted's reason: "Elemental permanent spells you cast
+#: from your hand gain evoke {4}" (Ashling, the Limitless) hands evoke to a
+#: card that prints no such sentence. `triggers._candidate_abilities` yields it
+#: for a battlefield permanent whose `cast_evoke_sacrifice` is set, with that
+#: permanent as the source, and the flag is the "if its evoke cost was paid":
+#: it is written by the evoked resolution alone. A card that prints evoke
+#: writes this trigger itself, on `{"evoked": true}`, and never has the flag
+#: (`casting.evoke_grant_owes_sacrifice`).
+EVOKE_SACRIFICE = Ability(
+    kind=AbilityKind.TRIGGERED,
+    index=-len(_RULES_ABILITIES) - 1,
+    text="Evoke (it's sacrificed when it enters)",
+    trigger=TriggerSpec(event="self_enters"),
+    effects=({"op": "sacrifice", "objects": {"zone": "battlefield", "self_only": True}},),
+    active_zones=(Zone.BATTLEFIELD,),
+)
+_RULES_ABILITIES.append(EVOKE_SACRIFICE)

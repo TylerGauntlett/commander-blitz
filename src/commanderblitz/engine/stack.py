@@ -94,6 +94,7 @@ def push_spell(
     evoked: bool = False,
     warped: bool = False,
     blitzed: bool = False,
+    evoke_sacrifice: bool = False,
     impending: bool = False,
     flashback: bool = False,
     granted_escape: bool = False,
@@ -197,6 +198,7 @@ def push_spell(
         evoked=evoked,
         warped=warped,
         blitzed=blitzed,
+        evoke_sacrifice=evoke_sacrifice,
         impending=impending,
         fused=fused,
         bestowed=bestowed,
@@ -1294,6 +1296,10 @@ def _resolve_spell(state: GameState, item: StackItem) -> Generator[Any, list[int
     # replacement that puts the time counters on reads it *as* the permanent
     # enters, and `zones._enter_battlefield` keeps it only for this arrival.
     obj.cast_impending = item.impending
+    # A granted evoke's sacrifice (702.74a), for impending's reason: the rules
+    # trigger listens for *this* arrival, so the flag must be on the object as
+    # it enters, and `zones._enter_battlefield` keeps it for this arrival only.
+    obj.cast_evoke_sacrifice = item.evoke_sacrifice
     # Escape (702.138c), for impending's reason: "escapes with two +1/+1
     # counters" is a replacement read *as* the permanent enters, and only this
     # arrival keeps the stamp.

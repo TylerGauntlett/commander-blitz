@@ -2139,6 +2139,8 @@ def _enter_battlefield(
         # Escape (702.138c) asks the same thing of the same arrival: a
         # permanent that escaped, left and came back did not escape this time.
         obj.cast_escaped = False
+        # A granted evoke's sacrifice is owed by the evoked cast alone.
+        obj.cast_evoke_sacrifice = False
     # A fresh arrival answers for nothing that happened before it.
     obj.left_with = ()
     # What it carried in, so the counters it enters with -- and only those --

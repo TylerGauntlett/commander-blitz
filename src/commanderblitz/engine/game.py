@@ -34,6 +34,8 @@ from .casting import (
     convoke_payments,
     convoke_pips,
     deferred_target_spec,
+    evoke_grant_owes_sacrifice,
+    evoke_grant_reads_as_evoked,
     granted_escape_permission,
     granted_retrace_permission,
     life_x_ceiling,
@@ -629,6 +631,9 @@ class Game:
             # and this charge being made -- at which point a re-derived price
             # would be `None` and the spell would be charged its printed cost.
             cost = ManaCost.parse(action.warp)
+        elif action.granted_evoke is not None:
+            # A granted evoke's price, off the answer for `warp`'s reason.
+            cost = ManaCost.parse(action.granted_evoke)
         elif action.impending and card.impending is not None:
             cost = card.impending[0]
         elif action.bestowed and card.bestow is not None:
@@ -1175,7 +1180,12 @@ class Game:
             # under 601.2g. What the promise then *buys* the opponent is an
             # ordinary effect on the card, and it happens on resolution.
             gift_to=action.gift_to,
-            evoked=action.evoked,
+            # A granted evoke is evoke (702.74a): the spell is evoked for every
+            # reader of the flag, unless the card's slot is dash or blitz.
+            evoked=action.evoked
+            or (action.granted_evoke is not None and evoke_grant_reads_as_evoked(card)),
+            # And the rule owes the sacrifice the card prints no sentence for.
+            evoke_sacrifice=action.granted_evoke is not None and evoke_grant_owes_sacrifice(card),
             warped=action.warp is not None,
             blitzed=action.blitzed,
             impending=action.impending,

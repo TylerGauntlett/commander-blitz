@@ -1004,6 +1004,13 @@ class GameObject:
     #: resolution: a reanimated Overlord was not cast at all, and must not come
     #: back thinking it was cast for its impending cost.
     cast_impending: bool = False
+    #: Whether the spell this permanent resolved from was cast for a **granted**
+    #: evoke cost whose sacrifice the card does not print (702.74a, Ashling,
+    #: the Limitless). `cast_impending`'s contract: written by
+    #: `stack._resolve_spell` just before the permanent lands and cleared by
+    #: `zones._enter_battlefield` on any other arrival, so the rules'
+    #: `EVOKE_SACRIFICE` trigger hears this arrival and no later one.
+    cast_evoke_sacrifice: bool = False
     #: Whether this object **escaped** (702.138c-d): the spell it is, or the
     #: one it resolved from, was cast for the card's own escape cost -- its
     #: `graveyard_cost` slot. `cast_impending`'s contract: written by

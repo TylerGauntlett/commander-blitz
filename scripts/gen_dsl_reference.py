@@ -1119,6 +1119,8 @@ STATICS: dict[str, Entry] = {
                    "`grant_warp` — a card-level price handed to somebody else's cards"),
     "grant_blitz": ("Matching creature spells the player casts have blitz at their own mana cost.",
                     "`grant_blitz` — blitz at a spell's own mana cost"),
+    "grant_evoke": ("Matching spells the player casts from hand have evoke for a price.",
+                    "`grant_evoke` — evoke for a price handed to spells you cast from hand"),
     "grant_miracle": ("Matching cards in the player's hand have miracle for a price.",
                       "`grant_miracle` — miracle handed to cards in your hand"),
     "grant_pay_generic_with": ("Matching spells the player casts have convoke, improvise or delve.",

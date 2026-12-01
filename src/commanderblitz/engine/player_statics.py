@@ -3417,6 +3417,42 @@ def granted_warp_cost(state: GameState, pid: int, card: CardDef) -> str | None:
     return None
 
 
+def granted_evoke_cost(state: GameState, pid: int, card: CardDef) -> str | None:
+    """The evoke cost a static hands this card as ``pid`` casts it, or None.
+
+    "Elemental permanent spells you cast from your hand gain evoke {4} as you
+    cast them" -- Ashling, the Limitless. `granted_warp_cost`'s shape with
+    evoke's rider (702.74a): a second price beside the printed one, and a
+    permanent cast for it is sacrificed when it enters. The price is a fact
+    about the granter (``evoke_cost``), so it is read here and carried on the
+    action (`Action.granted_evoke`) for `Action.warp`'s reason.
+
+    Hand-only, and not through a zone key on the filter: "from your hand" is
+    the printed sentence, and the engine offers a printed evoke from the hand
+    alone too, so `casting._cast_options` asks only for a card in a hand.
+
+    **The first grant wins**, for `granted_warp_cost`'s reason.
+    """
+    for source_obj, static in _active_player_statics(state, "grant_evoke"):
+        if not _reaches_player(source_obj, static, pid):
+            continue
+        filt = static.get("affects_spells")
+        price = static.get("evoke_cost")
+        if not filt or not price:
+            # The loader requires both. Defaulting either would hand evoke to
+            # every spell in the game, or hand it over free.
+            continue
+        who = str(filt.get("controller", "you"))
+        if who == "you" and source_obj.controller != pid:
+            continue
+        if who == "opponent" and source_obj.controller == pid:
+            continue
+        resolved = resolve_chosen_colors(resolve_chosen_subtypes(filt, source_obj), source_obj)
+        if _matches_printed(card, resolved):
+            return str(price)
+    return None
+
+
 def granted_blitz(state: GameState, pid: int, card: CardDef) -> bool:
     """Whether a static gives this creature spell blitz as ``pid`` casts it.
 

@@ -6227,6 +6227,31 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             )
         if ManaCost.parse(model.warp_cost).x_count:
             raise DslError(f"{where}: a warp cost with X is not implemented")
+    elif model.effect == "grant_evoke":
+        # "Elemental permanent spells you cast from your hand gain evoke {4} as
+        # you cast them." Ashling, the Limitless. `grant_warp`'s guards for its
+        # reasons -- no filter is evoke on every spell rather than the printed
+        # "Elemental permanent spells", and no price is a free cast nobody
+        # printed. No zone key: the grant is offered from the hand alone, which
+        # is the printed "from your hand".
+        if model.affects is not None:
+            raise DslError(
+                f"{where}: grant_evoke filters spells with 'affects_spells', "
+                f"not 'affects' (which picks out permanents)"
+            )
+        if not model.affects_spells:
+            raise DslError(
+                f"{where}: grant_evoke needs 'affects_spells' naming which spells "
+                f"gain evoke -- without one every spell in the game has it"
+            )
+        _check_warp_grant_filter(model.affects_spells, f"{where}.affects_spells")
+        if not model.evoke_cost:
+            raise DslError(
+                f"{where}: grant_evoke needs an 'evoke_cost' -- evoke is a price, and "
+                f"a grant with none is a free cast the card does not print"
+            )
+        if ManaCost.parse(model.evoke_cost).x_count:
+            raise DslError(f"{where}: an evoke cost with X is not implemented")
     elif model.effect == "grant_blitz":
         # "Each creature spell you cast with mana value 4 or greater has blitz.
         # The blitz cost is equal to its mana cost." Henzie "Toolbox" Torre.
@@ -8482,6 +8507,9 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
     # `grant_miracle`'s price, whitelisted for `warp_cost`'s reason.
     if model.miracle_cost is not None:
         static["miracle_cost"] = model.miracle_cost
+    # `grant_evoke`'s price, whitelisted for `warp_cost`'s reason.
+    if model.evoke_cost is not None:
+        static["evoke_cost"] = model.evoke_cost
     # `grant_pay_generic_with`'s currency, whitelisted for `warp_cost`'s reason.
     if model.pay_generic_with is not None:
         if model.effect != "grant_pay_generic_with":

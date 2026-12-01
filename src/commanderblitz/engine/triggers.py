@@ -19,6 +19,7 @@ from .carddef import (
     CLOAK_WARD,
     DECAYED_TRIGGER,
     DETHRONE_TRIGGER,
+    EVOKE_SACRIFICE,
     EXALTED_TRIGGER,
     FLANKING_TRIGGER,
     MELEE_TRIGGER,
@@ -1658,6 +1659,11 @@ def _candidate_abilities(state: GameState, event: GameEvent):
         # granted one (Eldrazi Conscription) are two triggers.
         for n in annihilator_instances(state, oid):
             yield obj, annihilator_ability(n)
+        # A granted evoke's sacrifice (702.74a): the rules' trigger on the
+        # permanent the evoked spell became, heard on its own arrival. A
+        # face-down permanent has no abilities (707.2), evoke's included.
+        if obj.cast_evoke_sacrifice and not obj.face_down:
+            yield obj, EVOKE_SACRIFICE
         # Abilities granted by something else. Yielded with `obj` as the source,
         # so "whenever *this creature* deals combat damage" means the creature
         # that was granted the ability, not the permanent that granted it.

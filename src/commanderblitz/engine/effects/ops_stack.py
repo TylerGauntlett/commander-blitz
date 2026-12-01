@@ -313,6 +313,9 @@ def put_copy_on_stack(state, controller: int, original, targets=None, overrides=
         # A granted blitz, for the same 707.10 reason: the copy of a blitzed
         # creature spell becomes a token with haste that is sacrificed tonight.
         blitzed=original.blitzed,
+        # A granted evoke, for the same 707.10 reason: the copy of an evoked
+        # permanent spell becomes a token that is sacrificed as it enters.
+        evoke_sacrifice=original.evoke_sacrifice,
         # Impending, for the same 707.10 reason: a copy of an Overlord spell
         # cast for its impending cost enters with the time counters too.
         impending=original.impending,
