@@ -72,7 +72,8 @@ from .costs import (
     spell_purpose,
     split_amount,
 )
-from .division import divided_damage, division_amount, division_caps, fits_division
+from .division import ask_damage_division, divided_damage, division_caps, fits_division
+from .division import divide as _divide
 from .effects.context import EffectContext, ask_mode, ask_objects, ask_targets, ask_x, ask_yes_no
 from .effects.modes import (
     ask_repeated_modes,
@@ -1602,28 +1603,19 @@ class Game:
         Returns the same ``{target_id: [[oid, n], ...]}`` shape, for the stack
         item's ``bindings["distribution"]``.
         """
-        wanted = divided_damage(card)
-        if not wanted:
+        if not divided_damage(card):
             return {}
-        state = self.state
-        declared = declared_by_spec(card.specs_for_modes(modes), targets)
-        ctx = EffectContext(state=state, controller=pid, source_oid=oid, source_name=card.name)
-        out: dict[str, list[list[int]]] = {}
-        for effect in wanted:
-            target_id = str(effect["divided"])
-            oids = [r.id for r in declared.get(target_id, ()) if r.kind == "object"]
-            if not oids:
-                continue
-            total = division_amount(state, pid, oid, effect, x=x)
-            out[target_id] = yield from _divide(
-                ctx,
+        return (
+            yield from ask_damage_division(
+                self.state,
                 pid,
-                oids,
-                total,
-                lambda left: f"Divide {card.name}: 1 more damage to which target? ({left} left)",
-                "divide_damage",
+                oid,
+                card.name,
+                card.spell_effects,
+                declared_by_spec(card.specs_for_modes(modes), targets),
+                x=x,
             )
-        return out
+        )
 
     def _ask_pay_generic(
         self,
@@ -2798,15 +2790,3 @@ def _deal_deck(state: GameState, pid: int, deck: DeckList, registry: CardRegistr
     state.rng.shuffle(player.library)
 
 
-def _divide(ctx: EffectContext, pid: int, oids, total: int, prompt, purpose: str):
-    """601.2d's division: one each, then the rest one at a time.
-
-    Reaches every legal division and asks nothing when the split is forced --
-    as many targets as there is to divide, or a single target. ``prompt`` is
-    given how many are left to place. Returns ``[[oid, n], ...]``.
-    """
-    shares = dict.fromkeys(oids, 1)
-    for left in range(total - len(oids), 0, -1):
-        picked = yield from ask_objects(ctx, prompt(left), list(oids), 1, 1, pid, purpose)
-        shares[picked[0] if picked else oids[0]] += 1
-    return [[oid, n] for oid, n in shares.items()]

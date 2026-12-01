@@ -7,7 +7,7 @@ engine needing continuations or state snapshots.
 
 from __future__ import annotations
 
-from collections.abc import Generator, Sequence
+from collections.abc import Generator, Mapping, Sequence
 from dataclasses import replace
 from itertools import combinations
 from typing import TYPE_CHECKING, Any
@@ -29,6 +29,7 @@ from .characteristics import (
     granted_ability_origin,
     printed_abilities,
 )
+from .division import ability_division_caps, ask_damage_division, divided_effects
 from .effects import execute
 from .effects.conditions import evaluate
 from .effects.context import EffectContext, ask_mode, ask_targets, ask_yes_no
@@ -56,6 +57,7 @@ from .primitives import (
 )
 from .structs import DelayedTrigger, StackItem, TargetRef, TriggerInstance
 from .targeting import (
+    declared_by_spec,
     describe_ref,
     enumerate_target_tuples,
     filter_legal,
@@ -551,8 +553,34 @@ def push_triggered_ability(
         # rather than the tuple for exactly the "choose up to two" case.
         item.modes_answered = True
     specs = ability.specs_for_modes(item.modes) if ability is not None else ()
+    # 601.2d via 603.3d: "deals 4 damage divided as you choose among any number
+    # of target creatures" gives each target at least one, so the amount caps
+    # the targets as they are chosen, and is divided among them right after --
+    # before the ability is on the stack and anyone could respond to it.
+    divided = divided_effects(ability.effects) if ability is not None else []
+    caps = (
+        ability_division_caps(
+            state, trig.controller, trig.source_oid, ability, x=item.x, bindings=item.bindings
+        )
+        if divided
+        else {}
+    )
     if specs:
-        item.targets = yield from _choose_trigger_targets(state, trig, specs)
+        item.targets = yield from _choose_trigger_targets(state, trig, specs, caps)
+    if divided:
+        card = state.registry.get(def_id) if def_id in state.registry else None
+        division = yield from ask_damage_division(
+            state,
+            trig.controller,
+            trig.source_oid,
+            card.name if card is not None else trig.description,
+            divided,
+            declared_by_spec(specs, item.targets),
+            x=item.x,
+            bindings=item.bindings,
+        )
+        if division:
+            item.bindings["distribution"] = division
     state.stack.append(item)
     announce_targets(state, item)
     return item
@@ -672,7 +700,10 @@ def _choose_trigger_modes(
 
 
 def _choose_each_target(
-    state: GameState, trig: TriggerInstance, specs: Sequence[TargetSpec]
+    state: GameState,
+    trig: TriggerInstance,
+    specs: Sequence[TargetSpec],
+    caps: Mapping[str, int],
 ) -> Generator[Any, list[int], tuple[TargetRef, ...] | None]:
     """"…any number of" / "…up to two" / "…two target permanents" as a
     pick-then-done, or ``None``.
@@ -692,6 +723,10 @@ def _choose_each_target(
     sizes in between, and a min/max pick cannot say that. "For each player,
     target … that player controls" (``count: "each"``) is asked seat by seat
     instead, by `_ask_one_from_each_seat`.
+
+    ``caps`` is divided damage's ceiling on a spec (`engine.division`): each
+    target is dealt at least one, so "any number" is at most the amount, and
+    an exact count above it has no legal declaration.
     """
 
     if len(specs) != 1:
@@ -727,7 +762,11 @@ def _choose_each_target(
         if len(candidates) < count:
             return None
         floor, ceiling = count, count
-    if not candidates:
+    if spec.id in caps:
+        ceiling = min(ceiling, caps[spec.id])
+        if floor > ceiling:
+            return ()
+    if not candidates or not ceiling:
         return ()
     chooser = target_chooser(state, trig, specs)
     if chooser is None:
@@ -877,7 +916,10 @@ def _random_trigger_targets(
 
 
 def _choose_trigger_targets(
-    state: GameState, trig: TriggerInstance, specs: Sequence[TargetSpec]
+    state: GameState,
+    trig: TriggerInstance,
+    specs: Sequence[TargetSpec],
+    caps: Mapping[str, int] | None = None,
 ) -> Generator[Any, list[int], tuple[TargetRef, ...]]:
     """Ask the trigger's controller -- or the spec's ``chooser`` -- which of
     the legal target tuples it takes.
@@ -892,18 +934,32 @@ def _choose_trigger_targets(
     Nothing is asked when there is one option or none, which is most triggers:
     "when this dies, it deals damage to *its controller*" has one legal tuple
     and asking would be a decision with a single button.
+
+    ``caps`` holds divided damage's ceiling per spec: no tuple naming more
+    targets than there is damage to give them is offered (601.2d).
     """
 
-    if any(spec.selector.get("random") for spec in specs):
-        return _random_trigger_targets(state, trig, specs[0])
+    caps = caps or {}
 
-    picked = yield from _choose_each_target(state, trig, specs)
+    def fits(refs: Sequence[TargetRef]) -> bool:
+        declared = declared_by_spec(specs, refs)
+        return all(len(declared.get(spec_id, ())) <= cap for spec_id, cap in caps.items())
+
+    if any(spec.selector.get("random") for spec in specs):
+        chosen = _random_trigger_targets(state, trig, specs[0])
+        return chosen if fits(chosen) else ()
+
+    picked = yield from _choose_each_target(state, trig, specs, caps)
     if picked is not None:
         return picked
 
-    options = enumerate_target_tuples(
-        state, trig.controller, specs, trig.source_oid, bindings=trig.bindings
-    )
+    options = [
+        combo
+        for combo in enumerate_target_tuples(
+            state, trig.controller, specs, trig.source_oid, bindings=trig.bindings
+        )
+        if fits(combo)
+    ]
     if not options:
         return ()
     chooser = target_chooser(state, trig, specs)

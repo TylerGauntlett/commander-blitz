@@ -1231,16 +1231,19 @@ def _check_division_homes(model: CardModel, where: str) -> None:
     """``damage`` with ``divided`` only where its division can be announced.
 
     601.2d announces the division as the spell is cast, over the targets just
-    declared, and `game.Game._cast` is where this engine asks it -- so divided
-    damage is accepted as a **top-level** effect of a **spell**, and refused on
-    an ability or nested in a branch, where there is no announcement to read and
-    dividing at resolution would let the split follow the responses.
+    declared, and `game.Game._cast` is where this engine asks it; 603.3d applies
+    the same announcement to a triggered ability as it is put on the stack,
+    which `stack.push_triggered_ability` asks. So divided damage is accepted as
+    a **top-level** effect of a **spell** or of a **triggered ability**, and
+    refused on an activated or static ability or nested in a branch, where
+    there is no announcement to read and dividing at resolution would let the
+    split follow the responses.
 
-    The spec it names must be one the spell declares, and must target objects:
-    the division is asked one object at a time. Each target is dealt at least
-    one, so a fixed target count larger than a printed amount could be declared
-    in a way no division satisfies; "any number" is capped by the amount where
-    the targets are chosen (`engine.division`).
+    The spec it names must be one the spell or ability declares, and must
+    target objects: the division is asked one object at a time. Each target is
+    dealt at least one, so a fixed target count larger than a printed amount
+    could be declared in a way no division satisfies; "any number" is capped by
+    the amount where the targets are chosen (`engine.division`).
     """
 
     def divided(effect: Any) -> bool:
@@ -1255,61 +1258,76 @@ def _check_division_homes(model: CardModel, where: str) -> None:
             if divided(spec):
                 raise DslError(
                     f"{at}: divided damage is only supported as a top-level effect of "
-                    f"a spell, where its division is announced on casting (601.2d)"
+                    f"a spell or a triggered ability, where its division is announced "
+                    f"as it is cast or put on the stack (601.2d, 603.3d)"
+                )
+
+    def check_top_level(effects: Any, targets: Any, at: str, *, trigger: bool) -> None:
+        whose = "ability" if trigger else "spell"
+        for effect in effects:
+            if not isinstance(effect, Mapping):
+                continue
+            refuse_in(
+                [e for key in ("then", "else", "effects") for e in effect.get(key) or ()]
+                + [
+                    e
+                    for mode in effect.get("modes") or ()
+                    if isinstance(mode, Mapping)
+                    for e in mode.get("effects") or ()
+                ],
+                at,
+            )
+            if not divided(effect):
+                continue
+            target_id = effect["divided"]
+            target = next((t for t in targets if t.id == target_id), None)
+            if target is None:
+                raise DslError(
+                    f"{at}: divided damage names target {target_id!r}, which this {whose} "
+                    f"does not declare"
+                )
+            if target.kind != "permanent":
+                raise DslError(
+                    f"{at}: divided damage is divided among permanents; target "
+                    f"{target_id!r} is {target.kind!r}"
+                )
+            amount = effect.get("amount")
+            if trigger and _reads_announced_x(amount):
+                # A trigger's X is whatever its event bound, and no printed
+                # divided trigger reads one: refused rather than guessed at.
+                raise DslError(
+                    f"{at}: a triggered ability's divided amount may not read an "
+                    f"announced X"
+                )
+            life_x = model.additional_cost is not None and model.additional_cost.pay_life_x
+            if not trigger and _reads_announced_x(amount) and not life_x:
+                # A mana {X} is announced after the "any number" targets on this
+                # engine's cast line -- its ceiling reads cost reductions that read
+                # the targets -- so a division of it could be asked over more
+                # targets than X: refused rather than half-honoured. The X of a
+                # `pay_life_x` additional cost is announced before the targets
+                # (601.2b, then 601.2c) and caps them, so Fire Covenant loads.
+                raise DslError(
+                    f"{at}: a divided amount may read the announced X only when an "
+                    f"additional 'pay_life_x' cost announces it -- a mana {{X}} is "
+                    f"announced after the targets are declared"
+                )
+            if isinstance(amount, Mapping) and set(amount) == {"const"}:
+                amount = amount["const"]
+            if isinstance(amount, int) and isinstance(target.count, int) and target.count > amount:
+                raise DslError(
+                    f"{at}: divided damage deals {amount}, so its target {target_id!r} may "
+                    f"name at most {amount} objects (601.2d: each is dealt at least one); "
+                    f"got count {target.count!r}"
                 )
 
     for i, ability in enumerate(model.abilities):
-        refuse_in(ability.effects, f"{where}.abilities[{i}]")
-    at = f"{where}.spell_effects"
-    for effect in model.spell_effects:
-        if not isinstance(effect, Mapping):
-            continue
-        refuse_in(
-            [e for key in ("then", "else", "effects") for e in effect.get(key) or ()]
-            + [
-                e
-                for mode in effect.get("modes") or ()
-                if isinstance(mode, Mapping)
-                for e in mode.get("effects") or ()
-            ],
-            at,
-        )
-        if not divided(effect):
-            continue
-        target_id = effect["divided"]
-        target = next((t for t in model.targets if t.id == target_id), None)
-        if target is None:
-            raise DslError(
-                f"{at}: divided damage names target {target_id!r}, which this spell "
-                f"does not declare"
-            )
-        if target.kind != "permanent":
-            raise DslError(
-                f"{at}: divided damage is divided among permanents; target "
-                f"{target_id!r} is {target.kind!r}"
-            )
-        amount = effect.get("amount")
-        life_x = model.additional_cost is not None and model.additional_cost.pay_life_x
-        if _reads_announced_x(amount) and not life_x:
-            # A mana {X} is announced after the "any number" targets on this
-            # engine's cast line -- its ceiling reads cost reductions that read
-            # the targets -- so a division of it could be asked over more
-            # targets than X: refused rather than half-honoured. The X of a
-            # `pay_life_x` additional cost is announced before the targets
-            # (601.2b, then 601.2c) and caps them, so Fire Covenant loads.
-            raise DslError(
-                f"{at}: a divided amount may read the announced X only when an "
-                f"additional 'pay_life_x' cost announces it -- a mana {{X}} is "
-                f"announced after the targets are declared"
-            )
-        if isinstance(amount, Mapping) and set(amount) == {"const"}:
-            amount = amount["const"]
-        if isinstance(amount, int) and isinstance(target.count, int) and target.count > amount:
-            raise DslError(
-                f"{at}: divided damage deals {amount}, so its target {target_id!r} may "
-                f"name at most {amount} objects (601.2d: each is dealt at least one); "
-                f"got count {target.count!r}"
-            )
+        at = f"{where}.abilities[{i}]"
+        if ability.kind == "triggered":
+            check_top_level(ability.effects, ability.targets, at, trigger=True)
+        else:
+            refuse_in(ability.effects, at)
+    check_top_level(model.spell_effects, model.targets, f"{where}.spell_effects", trigger=False)
 
 
 def _compile_cast_window(model: CardModel) -> CastWindow | None:

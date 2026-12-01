@@ -4478,13 +4478,33 @@ X the caster could announce -- `casting.life_x_ceiling`, the life total less the
 targets' life tax -- and the announcement is then floored at that line's target
 count.
 
-The loader accepts it only as a **top-level spell effect**, over a `permanent`
-spec the spell declares, with no other recipient (`objects`, `player`, `target`)
-beside it. Refused: a fixed target count larger than a printed amount, and an
-amount reading the announced X unless an additional `pay_life_x` cost announces
-it -- a mana {X} is announced after the targets, because its ceiling reads cost
-reductions that read them. Dividing among players or "any target", and dividing
-on an ability, are not modelled.
+**On a triggered ability** -- Fury, "When this creature enters, it deals 4
+damage divided as you choose among any number of target creatures and/or
+planeswalkers":
+
+```jsonc
+{ "kind": "triggered", "trigger": { "event": "self_enters" },
+  "targets": [ { "id": "t1", "kind": "permanent", "count": "any",
+                 "selector": { "any_types": ["Creature", "Planeswalker"], "controller": "any" } } ],
+  "effects": [ { "op": "damage", "amount": { "const": 4 }, "divided": "t1" } ] }
+```
+
+603.3d makes 601.2d's announcement as the trigger is put on the stack:
+`stack.push_triggered_ability` caps the "any number" pick at the amount
+(`engine.division.ability_division_caps`), then asks the split over the targets
+just chosen with the same walk and purpose (`engine.division.ask_damage_division`)
+-- before the ability is on the stack, so no response can come between. The
+amount is read then, with the trigger's bindings, and rides on the item as
+`bindings["distribution"]`; resolution is the spell's.
+
+The loader accepts it only as a **top-level effect of a spell or a triggered
+ability**, over a `permanent` spec that spell or ability declares, with no other
+recipient (`objects`, `player`, `target`) beside it. Refused: a fixed target
+count larger than a printed amount; on a spell, an amount reading the announced
+X unless an additional `pay_life_x` cost announces it -- a mana {X} is announced
+after the targets, because its ceiling reads cost reductions that read them; on
+a trigger, an amount reading X at all. Dividing among players or "any target",
+and dividing damage on an activated ability, are not modelled.
 
 ### Doubling the counters on a permanent
 
