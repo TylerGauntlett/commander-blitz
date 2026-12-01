@@ -42612,12 +42612,12 @@
     },
     "Celestial Reunion": {
       "edhrec_rank": 9896,
-      "gate": "template",
+      "gate": null,
       "name": "Celestial Reunion",
-      "reason": "no template for: As an additional cost to cast this spell, you may choose a creature type and behold two cr",
+      "reason": "",
       "scryfall_id": "583b2863-aca1-4dab-9196-ea453b5d9454",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": true
     },
     "Celestial Sword": {

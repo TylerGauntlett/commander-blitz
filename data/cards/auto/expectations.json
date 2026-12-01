@@ -4319,6 +4319,15 @@
   "celestial_prism": {
     "zone": "battlefield"
   },
+  "celestial_reunion": {
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 40
+    },
+    "zone": "graveyard"
+  },
   "celestine_the_living_saint": {
     "battlefield_count": 33,
     "zone": "battlefield"

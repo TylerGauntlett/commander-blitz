@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**557 cards** blocked by **462** capabilities.
+**556 cards** blocked by **461** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -120,7 +120,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [battle-protector](#battle-protector) | 1 | 17299 | selector |
 | [become-copy-remove-supertypes](#become-copy-remove-supertypes) | 1 | 4458 | op |
 | [become-copy-until-your-next-turn](#become-copy-until-your-next-turn) | 1 | 13431 | op |
-| [behold-chosen-type](#behold-chosen-type) | 1 | 9896 | cost |
 | [blocked-by-source](#blocked-by-source) | 1 | 21010 | selector |
 | [blocking-equipped-creature](#blocking-equipped-creature) | 1 | 8137 | selector |
 | [bloodthirst](#bloodthirst) | 1 | 6438 | keyword |
@@ -2753,21 +2752,6 @@ Blocks **1** card.
 
 - **Volrath, the Shapestealer** (rank 13431) — `volrath_the_shapestealer`
   - {1}: Until your next turn, Volrath becomes a copy of target creature with a counter on it, except it's 7/5 and it has this ability.
-
-</details>
-
-## behold-chosen-type
-
-Blocks **1** card.
-
-- **(cost)** an additional cost that chooses a creature type while the spell is being cast (601.2) and then beholds N creatures of that chosen type (behold selector subtypes reading the cast-time choice), with the chosen type stored on the spell's stack item so spell_effects can read it back via {"chosen_type_of": "self"} at resolution
-  <br>Why the existing vocabulary won't do: The behold cost (with additional_optional / additional_paid) takes only a literal selector such as {"subtypes": ["Dragon"]}; choose_type is an op that runs only at resolution, so the type cannot be chosen before the cost is paid, and as_cast binds numeric values, not a type choice. Without the cast-time choice, the search's destination_if (revealed card is the chosen type) has nothing to compare against either
-
-<details><summary>Cards waiting on this</summary>
-
-- **Celestial Reunion** (rank 9896) — `celestial_reunion`
-  - As an additional cost to cast this spell, you may choose a creature type and behold two creatures of that type
-  - Search your library for a creature card with mana value X or less, reveal it, put it into your hand, then shuffle. If this spell's additional cost was paid and the revealed card is the chosen type, put that card onto the battlefield instead of putting it into your hand
 
 </details>
 
