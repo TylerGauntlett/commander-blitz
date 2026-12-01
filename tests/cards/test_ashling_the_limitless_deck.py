@@ -933,3 +933,352 @@ class TestReplicator:
         targets = {t.id for a in activations(game, replicator) for t in a.targets}
         assert theirs not in targets
         assert targets, "the premise: our own Food is a target"
+
+
+class TestTwinflameTravelers:
+    """"If a triggered ability of another Elemental you control triggers, it
+    triggers an additional time."
+
+    A replacement on *other* cards' triggers: the gate cast Twinflame onto a
+    board with nothing to double.
+    """
+
+    def drawn_by_casting(self, builder, card_id: str, lands) -> int:
+        game = (
+            builder(players=2)
+            .battlefield(0, ["twinflame_travelers", *lands])
+            .hand(0, [card_id, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        library = len(game.state.players[0].library)
+        line = next(a for a in casts(game, card_id) if not a.evoked)
+        game.apply(line)
+        resolve(game)
+        return library - len(game.state.players[0].library)
+
+    def test_another_elementals_trigger_triggers_twice(self, builder):
+        """Mulldrifter's "draw two cards", twice."""
+        assert self.drawn_by_casting(builder, "mulldrifter", ["island"] * 5) == 4
+
+    def test_a_non_elementals_trigger_triggers_once(self, builder):
+        """The near miss: an Elf's "draw a card" is not an Elemental's."""
+        assert self.drawn_by_casting(builder, "elvish_visionary", ["forest"] * 2) == 1
+
+    def test_ashlings_copy_triggers_twice(self, builder):
+        """The deck's reason to run it: Ashling is an Elemental too, so one
+        evoked Elemental leaves two hasty copies."""
+        ashling = TestAshlingTheLimitless()
+        game = ashling.position(
+            builder, [FLAMEBRAIDER], lands=["mountain"] * 4, board=["twinflame_travelers"]
+        )
+        ashling.evoke(game, FLAMEBRAIDER)
+        assert len(tokens(game, FLAMEBRAIDER)) == 2
+
+    def test_an_opponents_twinflame_doubles_nothing_of_yours(self, builder):
+        """"…another Elemental **you control**"."""
+        game = (
+            builder(players=2)
+            .battlefield(0, [ASHLING] + ["mountain"] * 4)
+            .battlefield(1, ["twinflame_travelers"])
+            .hand(0, [FLAMEBRAIDER, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        TestAshlingTheLimitless().evoke(game, FLAMEBRAIDER)
+        assert len(tokens(game, FLAMEBRAIDER)) == 1
+
+
+class TestCollectiveInferno:
+    """"As this enchantment enters, choose a creature type. Double all damage
+    that sources you control of the chosen type would deal."
+
+    The gate resolves it and names the first type offered; nothing then deals
+    damage.
+    """
+
+    def with_inferno(self, builder, type_name: str, hand):
+        game = (
+            builder(players=2)
+            .battlefield(0, ["mountain"] * 11)
+            .battlefield(1, [WALL])
+            .hand(0, ["collective_inferno", *hand, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        game.apply(casts(game, "collective_inferno")[0])
+        resolve(game, choose_type(type_name))
+        return game, only_oid(game, WALL, 1)
+
+    def fury_hits_the_wall(self, game, wall) -> None:
+        game.apply(next(a for a in casts(game, "fury") if not a.evoked))
+        pass_until(
+            game,
+            lambda g: (p := g.pending()) is not None
+            and p.kind is DecisionKind.CHOOSE_OBJECTS
+            and p.context.get("purpose") == "target",
+        )
+        declare_targets(game, wall)
+        resolve(game)
+
+    def tarfire_the_wall(self, game, wall) -> None:
+        game.apply(
+            next(
+                a
+                for a in casts(game, "tarfire")
+                if [t.id for t in a.targets] == [wall]
+            )
+        )
+        resolve(game)
+
+    def test_a_creature_of_the_chosen_type_deals_double(self, builder):
+        """Fury's four, doubled, kill a 0/6."""
+        game, wall = self.with_inferno(builder, "Elemental", ["fury"])
+        self.fury_hits_the_wall(game, wall)
+        assert game.state.objects[wall].zone is Zone.GRAVEYARD
+
+    def test_a_creature_of_another_type_does_not(self, builder):
+        game, wall = self.with_inferno(builder, "Goblin", ["fury"])
+        self.fury_hits_the_wall(game, wall)
+        assert game.state.objects[wall].zone is Zone.BATTLEFIELD
+        assert game.state.objects[wall].damage == 4
+
+    def test_a_kindred_spell_of_the_chosen_type_deals_double(self, builder):
+        """Tarfire is a Kindred Goblin instant: a source of the type off the battlefield."""
+        game, wall = self.with_inferno(builder, "Goblin", ["tarfire"])
+        self.tarfire_the_wall(game, wall)
+        assert game.state.objects[wall].damage == 4
+
+    def test_a_kindred_spell_of_another_type_does_not(self, builder):
+        game, wall = self.with_inferno(builder, "Elemental", ["tarfire"])
+        self.tarfire_the_wall(game, wall)
+        assert game.state.objects[wall].damage == 2
+
+
+class TestGardenize:
+    """"Whenever a creature you control dies, put a charge counter on this
+    enchantment. At the beginning of your first main phase, add {G} for each
+    charge counter on this enchantment."
+
+    Both sentences wait on something that never happens in a one-cast sandbox.
+    """
+
+    def test_your_creatures_dying_charge_it_and_theirs_do_not(self, builder):
+        from commanderblitz.engine.zones import destroy
+
+        game = (
+            builder(players=2)
+            .battlefield(0, ["gardenize", "t_bear", "t_bear"])
+            .battlefield(1, ["t_bear"])
+            .hand(0, ["forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        garden = only_oid(game, "gardenize")
+        for bear in [*oids_of(game, "t_bear", 0), only_oid(game, "t_bear", 1)]:
+            destroy(game.state, bear)
+            resolve(game)
+        assert game.state.objects[garden].counters.get("charge") == 2
+
+        # Read the events, not the pool: the pool empties as the step ends.
+        # Nobody has a land, so every mana_added from here on is Gardenize's.
+        mark = len(game.state.events)
+        finish_turn(game, turns=2)
+        pass_until(
+            game,
+            lambda g: g.state.active_player == 0 and g.state.step is Step.PRECOMBAT_MAIN,
+        )
+        resolve(game)
+        added = [e.data["mana"] for e in game.state.events[mark:] if e.type == "mana_added"]
+        assert added == ["{G}{G}"], "one {G} per charge counter, not one {G}"
+
+
+class TestJenovaAncientCalamity:
+    """"At the beginning of combat on your turn, put a number of +1/+1 counters
+    equal to Jenova's power on up to one other target creature. That creature
+    becomes a Mutant … Whenever a Mutant you control dies during your turn, you
+    draw cards equal to its power."
+    """
+
+    def position(self, builder):
+        game = (
+            builder(players=2)
+            .battlefield(0, [JENOVA, "t_bear"])
+            .hand(0, ["forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        bear = only_oid(game, "t_bear")
+
+        def the_bear(g, pending):
+            if pending.kind is DecisionKind.CHOOSE_OBJECTS:
+                return next(
+                    (
+                        a
+                        for a in g.legal_actions()
+                        if a.kind is ActionKind.CHOOSE and a.targets and a.targets[0].id == bear
+                    ),
+                    None,
+                )
+            return None
+
+        pass_until(
+            game,
+            lambda g: g.state.step is Step.BEGIN_COMBAT
+            and (g.state.stack or g.state.pending_triggers or g.pending().kind is not DecisionKind.PRIORITY),
+        )
+        resolve(game, the_bear)
+        return game, bear
+
+    def test_the_other_creature_grows_and_becomes_a_mutant(self, builder):
+        game, bear = self.position(builder)
+        c = chars(game.state, bear)
+        assert (c.power, c.toughness) == (3, 3), "Jenova's power is 1: one counter"
+        assert {"Bear", "Mutant"} <= {str(s) for s in c.subtypes}
+
+    def test_a_mutant_dying_on_your_turn_draws_its_power(self, builder):
+        from commanderblitz.engine.zones import destroy
+
+        game, bear = self.position(builder)
+        library = len(game.state.players[0].library)
+        destroy(game.state, bear)
+        resolve(game)
+        assert len(game.state.players[0].library) == library - 3
+
+    def test_on_an_opponents_turn_it_draws_nothing(self, builder):
+        """"…dies **during your turn**"."""
+        from commanderblitz.engine.zones import destroy
+
+        game, bear = self.position(builder)
+        pass_until(game, lambda g: g.state.active_player == 1 and g.pending() is not None)
+        library = len(game.state.players[0].library)
+        destroy(game.state, bear)
+        resolve(game)
+        assert len(game.state.players[0].library) == library
+
+
+class TestShinestriker:
+    """"Vivid — When this creature enters, draw cards equal to the number of
+    colors among permanents you control."""
+
+    def test_it_counts_the_colours_of_your_permanents(self, builder):
+        """Itself blue, Jenova black and green: three. The Islands are colourless,
+        and the opponent's red Ashling is not yours."""
+        game = (
+            builder(players=2)
+            .battlefield(0, ["island"] * 6 + [JENOVA])
+            .battlefield(1, [ASHLING])
+            .hand(0, [SHINESTRIKER, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        library = len(game.state.players[0].library)
+        game.apply(casts(game, SHINESTRIKER)[0])
+        resolve(game)
+        assert len(game.state.players[0].library) == library - 3
+
+
+class TestAshlingRekindled:
+    """Ashling, Rekindled // Ashling, Rimebound -- a transforming commander.
+
+    Front: "Whenever this creature enters or transforms into Ashling, Rekindled,
+    you may discard a card. If you do, draw a card. At the beginning of your
+    first main phase, you may pay {U}. If you do, transform Ashling."
+    Back: "Whenever this creature transforms into Ashling, Rimebound and at the
+    beginning of your first main phase, add two mana of any one color. Spend
+    this mana only to cast spells with mana value 4 or greater. At the beginning
+    of your first main phase, you may pay {R}. If you do, transform Ashling."
+
+    The gate cast the front face and declined the loot; it never reached a main
+    phase with Ashling already out.
+    """
+
+    CARD = "ashling_rekindled_ashling_rimebound"
+
+    def position(self, builder):
+        return (
+            builder(players=2)
+            .battlefield(0, [self.CARD, "island", "mountain"])
+            .hand(0, ["forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .step(Step.UPKEEP)
+            .build()
+        )
+
+    def face(self, game, oid: int) -> str:
+        """The face up: the front answers with the card's full two-face name."""
+        return name_of(game, oid).split(" // ")[0]
+
+    def events(self, game, mark: int, kind: str, turn: int) -> list[dict]:
+        return [e.data for e in game.state.events[mark:] if e.type == kind and e.turn == turn]
+
+    def test_paying_blue_transforms_it_and_the_back_adds_two(self, builder):
+        game = self.position(builder)
+        ashling = only_oid(game, self.CARD)
+        mark = len(game.state.events)
+        asked = []
+
+        def pay(g, pending):
+            if pending.kind is DecisionKind.MAY:
+                asked.append(pending.prompt)
+            return say(True)(g, pending)
+
+        finish_turn(game, pay)
+
+        assert asked == ["Pay {U} to transform Ashling?"], "Rimebound's own first main has passed"
+        assert self.face(game, ashling) == "Ashling, Rimebound"
+        added = [e["mana"] for e in self.events(game, mark, "mana_added", 1)]
+        assert added[0] == "{U}", "the Island, paying"
+        (two,) = added[1:]
+        assert len(two) == 6 and two[:3] == two[3:], "two mana of any one colour"
+
+    def test_declined_it_stays_rekindled(self, builder):
+        game = self.position(builder)
+        ashling = only_oid(game, self.CARD)
+        finish_turn(game, say(False))
+        assert self.face(game, ashling) == "Ashling, Rekindled"
+
+    def test_paying_red_turns_it_back_and_the_front_loots(self, builder):
+        """The next turn, as Rimebound: two first-main triggers, both its own.
+
+        The near miss is the engine's, not the card's. The {R} trigger resolves
+        first and turns the permanent over, and the mana trigger below it then
+        resolved as whatever the *front* printed at its index -- a second loot,
+        and no mana. A trigger resolves as the ability that triggered (113.7a).
+        """
+        game = self.position(builder)
+        ashling = only_oid(game, self.CARD)
+        finish_turn(game, say(True), turns=2)
+        assert self.face(game, ashling) == "Ashling, Rimebound"
+        mark = len(game.state.events)
+        asked = []
+
+        def pay(g, pending):
+            if pending.kind is DecisionKind.MAY:
+                asked.append(pending.prompt)
+            return say(True)(g, pending)
+
+        finish_turn(game, pay)
+
+        turn = game.state.turn - 1
+        assert self.face(game, ashling) == "Ashling, Rekindled"
+        assert asked == ["Pay {R} to transform Ashling?", "Discard a card to draw a card?"]
+        assert len(self.events(game, mark, "discard", turn)) == 1
+        added = [e["mana"] for e in self.events(game, mark, "mana_added", turn)]
+        assert added[0] == "{R}", "the Mountain, paying"
+        (two,) = added[1:]
+        assert len(two) == 6, "Rimebound's first-main mana, already triggered, still resolves"

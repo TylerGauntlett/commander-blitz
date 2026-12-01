@@ -482,6 +482,12 @@ def ability_of(state: GameState, item_or_trig) -> Ability | None:
             # test for. Indices are unaffected -- the substitution rewrites each
             # ability in place and adds and removes none.
             pool = printed_abilities(state, source)
+            # The face it triggered on, if the permanent has turned over since:
+            # see `TriggerInstance.face`. Only when the face differs, so a
+            # permanent still showing it keeps `printed_abilities`' answer.
+            face = getattr(item_or_trig, "face", "")
+            if face and face != state.card_of(source).id and face in state.registry:
+                pool = state.registry.get(face).abilities
         else:
             # A token that paid for its own ability by sacrificing itself is
             # *gone*: the token state-based action pops it out of
@@ -546,6 +552,7 @@ def push_triggered_ability(
         granted_by=trig.granted_by,
         granted_ability=trig.granted_ability,
         mana_spent=trig.mana_spent,
+        face=trig.face,
     )
     ability = ability_of(state, item)
     if ability is not None and ability.cast_time_modes:

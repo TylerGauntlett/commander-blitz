@@ -1881,6 +1881,8 @@ class StackItem:
     granted_ability: Ability | None = None
     #: See `TriggerInstance.mana_spent`. A copy keeps it (706.10).
     mana_spent: bool = False
+    #: See `TriggerInstance.face`.
+    face: str = ""
 
     @property
     def is_spell(self) -> bool:
@@ -1940,6 +1942,14 @@ class TriggerInstance:
     #: flag to step from one to the other. A flag beside the index rather than
     #: an index of its own, because the rider is not in any abilities list.
     mana_spent: bool = False
+    #: The id of the face the ability is printed on, snapshotted as it
+    #: triggered. A transforming permanent can turn over before its trigger
+    #: resolves -- Ashling, Rimebound's two first-main-phase triggers, where the
+    #: one that pays {R} to transform resolves first -- and its index then
+    #: names an ability of the *other* face. 113.7a: the ability resolves as
+    #: the one that triggered, so `stack.ability_of` reads this face's list
+    #: whenever the source no longer shows it.
+    face: str = ""
 
 
 @dataclass

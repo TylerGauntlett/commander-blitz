@@ -85,6 +85,10 @@ activated**, multiplying the symbols it produces:
 This does not break rule 605's "a mana ability never stops to ask": evaluating
 the amount asks nothing, it only looks at the board.
 
+The same `amount` on an `add_mana` in an ability that uses the stack is read as
+it resolves: Gardenize's "at the beginning of your first main phase, add {G} for
+each charge counter on this enchantment".
+
 Kydele is the one whose multiplier can move at instant speed — drawing a card is
 something a player can do with a payment open — which makes "read it at
 activation" load-bearing rather than merely convenient. A board count settles

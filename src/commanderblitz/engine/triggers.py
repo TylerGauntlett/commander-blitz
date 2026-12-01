@@ -1012,6 +1012,24 @@ def departed_modified(event: GameEvent) -> bool | None:
     return bool(event.data.get("was_modified"))
 
 
+def departed_subtypes(event: GameEvent) -> frozenset[str] | None:
+    """The subtypes a departure event's subject had as it left, or ``None``.
+
+    603.10a: "whenever a **Mutant** you control dies" looks back at the
+    creature as it last existed on the battlefield, and Jenova, Ancient
+    Calamity's own combat trigger is what made it a Mutant -- an `add_subtype`
+    op on the object, which the printed face never carries and which
+    `reset_permanent_state` clears on the way out. `zones.move_object`
+    snapshots the derived subtypes beside `had_keywords`; ``None`` on any event
+    that is not a departure, or one that carried no snapshot, where the face
+    answers as it always has.
+    """
+    if event.type not in LOOK_BACK_EVENTS:
+        return None
+    had = event.data.get("had_subtypes")
+    return None if had is None else frozenset(had)
+
+
 def delayed_watches_departure(delayed: DelayedTrigger) -> bool:
     """Whether a delayed ability's event is its subject leaving the battlefield.
 
@@ -1527,6 +1545,7 @@ def _cause_matches(
             source_obj,
             departed_auras(event),
             was_modified=departed_modified(event),
+            had_subtypes=departed_subtypes(event),
         ):
             return False
     return True
@@ -2173,6 +2192,7 @@ def _matches(
             obj,
             departed_auras(event),
             was_modified=departed_modified(event),
+            had_subtypes=departed_subtypes(event),
         ):
             return False
 
@@ -3026,6 +3046,7 @@ def matches_card_filter(
     had_auras: Any = None,
     *,
     was_modified: bool | None = None,
+    had_subtypes: frozenset[str] | None = None,
 ) -> bool:
     """Match a trigger filter against an object's *printed* card characteristics.
 
@@ -3038,6 +3059,8 @@ def matches_card_filter(
     given, `enchanted_by` is answered from it rather than from the board.
     ``was_modified`` is the same event's 700.9 snapshot (`departed_modified`),
     which `modified` reads in place of the board for the same reason.
+    ``had_subtypes`` is its subtypes as it left (`departed_subtypes`), read in
+    place of the face's, so a type an effect gave the permanent still counts.
     """
     obj = state.objects.get(oid)
     if obj is None:
@@ -3060,6 +3083,8 @@ def matches_card_filter(
         card = off_battlefield_face(state, obj)
         if cda := card.cda_subtypes - card.subtypes:
             card = replace(card, subtypes=card.subtypes | cda)
+    if had_subtypes is not None:
+        card = replace(card, subtypes=had_subtypes)
 
     # "…a creature spell of the chosen type." The same substitution the static
     # filters do, because Vanquisher's Banner asks the question from both.
@@ -3076,7 +3101,13 @@ def matches_card_filter(
     branches = filt.get("any_of")
     if branches is not None and not any(
         matches_card_filter(
-            state, oid, branch, ability_source, had_auras, was_modified=was_modified
+            state,
+            oid,
+            branch,
+            ability_source,
+            had_auras,
+            was_modified=was_modified,
+            had_subtypes=had_subtypes,
         )
         for branch in branches
     ):
@@ -3602,6 +3633,7 @@ def _queue(
             # `TriggerInstance.def_id`.
             def_id=obj.def_id,
             granted_by=granted_by,
+            face=card.id,
         )
     )
     state.emit(

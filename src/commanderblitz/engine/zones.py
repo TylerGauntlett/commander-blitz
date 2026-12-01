@@ -303,6 +303,11 @@ def move_object(
         # face is the trap: a creature Broodmoth returned wears a flying
         # counter, dies with flying, and must not come back again.
         had_keywords = sorted(_seen.keywords)
+        # And its subtypes, derived, for the same look-back: "whenever a
+        # **Mutant** you control dies" (Jenova, Ancient Calamity) is about a
+        # creature an `add_subtype` op made one, which the printed face never
+        # says. See `triggers.departed_subtypes`.
+        had_subtypes = sorted(str(s) for s in _seen.subtypes)
         # And for the same reason, into any record a cost made of this
         # permanent: Station reads "the tapped creature's power" at resolution,
         # as the creature last existed on the battlefield if it has gone. See
@@ -325,6 +330,7 @@ def move_object(
     else:
         had_power = had_toughness = 0
         had_keywords = []
+        had_subtypes = None
     # Who sacrificed it, snapshotted with the rest: `reset_permanent_state` puts
     # control back to the owner on the way out, and "whenever **you** sacrifice"
     # is about the player who did it -- a different answer for a stolen
@@ -583,6 +589,7 @@ def move_object(
             had_toughness=had_toughness,
             had_auras=had_auras,
             had_keywords=had_keywords,
+            had_subtypes=had_subtypes,
             # 1/0 for `was_attacking`'s reason; a trigger filter's `modified`
             # answers a departure from it (`triggers.departed_modified`).
             was_modified=1 if was_modified else 0,
@@ -606,6 +613,7 @@ def move_object(
                 card=card.id,
                 was_creature=was_creature,
                 had_auras=had_auras,
+                had_subtypes=had_subtypes,
                 was_modified=1 if was_modified else 0,
             )
         if to_zone is Zone.GRAVEYARD:
@@ -622,6 +630,7 @@ def move_object(
                 had_toughness=had_toughness,
                 had_auras=had_auras,
                 had_keywords=had_keywords,
+                had_subtypes=had_subtypes,
                 # 1/0 for `was_attacking`'s reason.
                 was_modified=1 if was_modified else 0,
             )
