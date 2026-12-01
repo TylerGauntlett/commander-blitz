@@ -18897,6 +18897,222 @@
     {
       "abilities": [
         {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "op": "draw",
+                  "player": "you"
+                }
+              ],
+              "op": "may",
+              "pay": {
+                "discard": 1
+              },
+              "player": "you",
+              "prompt": "Discard a card to draw a card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "op": "draw",
+                  "player": "you"
+                }
+              ],
+              "op": "may",
+              "pay": {
+                "discard": 1
+              },
+              "player": "you",
+              "prompt": "Discard a card to draw a card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.",
+          "trigger": {
+            "event": "transforms",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "op": "transform"
+                }
+              ],
+              "op": "may",
+              "pay": {
+                "mana": "{U}"
+              },
+              "player": "you",
+              "prompt": "Pay {U} to transform Ashling?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "At the beginning of your first main phase, you may pay {U}. If you do, transform Ashling.",
+          "trigger": {
+            "controller": "you",
+            "event": "precombat_main"
+          }
+        }
+      ],
+      "back_face": "ashling_rimebound",
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "colors": [
+        "R"
+      ],
+      "id": "ashling_rekindled_ashling_rimebound",
+      "mana_cost": "{1}{R}",
+      "name": "Ashling, Rekindled // Ashling, Rimebound",
+      "oracle_text": "Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.\nAt the beginning of your first main phase, you may pay {U}. If you do, transform Ashling.",
+      "power": 1,
+      "source": "auto",
+      "subtypes": [
+        "Elemental",
+        "Sorcerer"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 3,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 2
+              },
+              "any_one_color": true,
+              "mana_restriction": {
+                "cast": [
+                  [
+                    {
+                      "mana_value": {
+                        "op": ">=",
+                        "value": 4
+                      }
+                    }
+                  ]
+                ]
+              },
+              "op": "add_mana",
+              "player": "you"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.",
+          "trigger": {
+            "event": "transforms",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 2
+              },
+              "any_one_color": true,
+              "mana_restriction": {
+                "cast": [
+                  [
+                    {
+                      "mana_value": {
+                        "op": ">=",
+                        "value": 4
+                      }
+                    }
+                  ]
+                ]
+              },
+              "op": "add_mana",
+              "player": "you"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.",
+          "trigger": {
+            "controller": "you",
+            "event": "precombat_main"
+          }
+        },
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "op": "transform"
+                }
+              ],
+              "op": "may",
+              "pay": {
+                "mana": "{R}"
+              },
+              "player": "you",
+              "prompt": "Pay {R} to transform Ashling?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "At the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.",
+          "trigger": {
+            "controller": "you",
+            "event": "precombat_main"
+          }
+        }
+      ],
+      "color_identity": [
+        "R",
+        "U"
+      ],
+      "colors": [
+        "U"
+      ],
+      "id": "ashling_rimebound",
+      "name": "Ashling, Rimebound",
+      "oracle_text": "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.\nAt the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.",
+      "power": 1,
+      "source": "auto",
+      "subtypes": [
+        "Elemental",
+        "Wizard"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 3,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
           "affects_player": "you",
           "affects_spells": {
             "controller": "you",

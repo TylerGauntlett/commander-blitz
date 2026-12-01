@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**555 cards** blocked by **459** capabilities.
+**554 cards** blocked by **458** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -449,7 +449,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [total-mana-value-x](#total-mana-value-x) | 1 | 3066 | selector |
 | [total-toughness-cost-reduction](#total-toughness-cost-reduction) | 1 | 5188 | value |
 | [toughness-greater-than-power-filter](#toughness-greater-than-power-filter) | 1 | 3557 | selector |
-| [transforms-trigger](#transforms-trigger) | 1 | 5925 | trigger_event |
 | [treefolk-x-x-g-reach-land-count](#treefolk-x-x-g-reach-land-count) | 1 | 2396 | token |
 | [trigger-without-legal-target-removed](#trigger-without-legal-target-removed) | 1 | 11540 | engine |
 | [triggered-abilities-cant-sacrifice-or-exile](#triggered-abilities-cant-sacrifice-or-exile) | 1 | 3624 | static_effect |
@@ -7443,21 +7442,6 @@ Blocks **1** card.
 
 - **Bedrock Tortoise** (rank 3557) — `bedrock_tortoise`
   - Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.
-
-</details>
-
-## transforms-trigger
-
-Blocks **1** card.
-
-- **(trigger_event)** a trigger event 'transforms' that fires when this permanent transforms, filterable by the face it transformed INTO (front: 'transforms into Ashling, Rekindled'; back: 'transforms into Ashling, Rimebound'), usable alongside self_enters on the front and alongside precombat_main on the back
-  <br>Why the existing vocabulary won't do: trigger_events has self_enters and precombat_main but nothing for a transform; the engine's transform primitive emits EventType.TRANSFORMED, yet no trigger event in reference listens to it, so the 'or transforms into' / 'transforms into ... and' halves of both faces' first lines cannot be said. Dropping them would make the loot/mana fire only on ETB/main phase, which is an approximation
-
-<details><summary>Cards waiting on this</summary>
-
-- **Ashling, Rekindled // Ashling, Rimebound** (rank 5925) — `ashling_rekindled_ashling_rimebound`
-  - Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.
-  - Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.
 
 </details>
 

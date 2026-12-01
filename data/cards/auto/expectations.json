@@ -1619,6 +1619,19 @@
     },
     "zone": "battlefield"
   },
+  "ashling_rekindled_ashling_rimebound": {
+    "battlefield_count": 33,
+    "graveyard_size": {
+      "0": 3
+    },
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 39
+    },
+    "zone": "battlefield"
+  },
   "ashling_the_limitless": {
     "battlefield_count": 33,
     "hand_size": {
