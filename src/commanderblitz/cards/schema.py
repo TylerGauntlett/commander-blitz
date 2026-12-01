@@ -197,6 +197,14 @@ class CostModel(BaseModel):
     #: also accepts a matching permanent you control, and not
     #: ``exile_from_hand``: nothing moves.
     reveal_from_hand: dict[str, Any] | None = None
+    #: "As an additional cost to cast this spell, you may **choose a creature
+    #: type and behold two creatures of that type**" -- Celestial Reunion.
+    #: ``"creature_type"``, beside a ``behold`` whose selector's ``subtypes``
+    #: is exactly ``[{"chosen_type_of": "self"}]``. The type is chosen as the
+    #: cost is paid, among those the behold could be paid with, and the
+    #: spell's own ``{"chosen_type_of": "self"}`` reads it back as it
+    #: resolves. Only on a spell's ``additional_cost``.
+    choose_type: str | None = None
     #: "{1}{G}, **Put a card an opponent owns from exile into that player's
     #: graveyard**: ..." -- Void Attendant, the Eldrazi processors. A positive
     #: integer, how many cards: the payer chooses them among the cards in exile

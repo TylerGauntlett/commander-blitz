@@ -21,7 +21,7 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Player-wide statics](#player-wide-statics) | 55 |
 | [Grantable statics](#grantable-statics) | 52 |
 | [Cost reduction](#cost-reduction) | 9 |
-| [Ability costs](#ability-costs) | 38 |
+| [Ability costs](#ability-costs) | 39 |
 | [Card-level costs](#card-level-costs) | 36 |
 | [Keywords](#keywords) | 47 |
 | [Card types and supertypes](#card-types-and-supertypes) | 12 |
@@ -871,6 +871,7 @@ Every field an activated ability's `cost` (or a `may`'s `pay`) may carry -- the 
 |---|---|---|
 | `behold` | Behold: choose matching permanents you control or reveal matching cards from hand. | [behold — choose a permanent or reveal a card](card-dsl-cookbook.md#behold--choose-a-permanent-or-reveal-a-card) |
 | `blight` | Blight N: the payer puts N -1/-1 counters on a creature they control. | [blight — -1/-1 counters on a creature the payer chooses](card-dsl.md#blight---1-1-counters-on-a-creature-the-payer-chooses) |
+| `choose_type` | `"creature_type"`: choose a creature type as the cost is paid, then `behold` creatures of it; the spell reads it as `{"chosen_type_of": "self"}`. Spell additional costs only. | [behold — choose a permanent or reveal a card](card-dsl-cookbook.md#behold--choose-a-permanent-or-reveal-a-card) |
 | `discard` | Discard N cards. | [Costs](card-dsl.md#costs) |
 | `discard_hand` | Discard your hand: every card in it, no choice; an empty hand pays it. | [discard_hand — discard your hand as a cost](card-dsl.md#discard_hand--discard-your-hand-as-a-cost) |
 | `discard_selector` | …matching this selector. | [Costs](card-dsl.md#costs) |

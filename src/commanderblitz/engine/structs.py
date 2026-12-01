@@ -1251,6 +1251,14 @@ FLASH_PERMISSION_DURATIONS = ("this_turn", "until_your_next_turn")
 #: Progenitor's Icon killed in response still grants its flash.
 ACTIVATION_CHOSEN_TYPE = "source_chosen_type"
 
+#: The binding a spell's stack item carries the creature type its caster
+#: chose while paying a ``choose_type`` additional cost in (Celestial
+#: Reunion's "choose a creature type and behold two creatures of that type").
+#: Written by `costs.pay`, bound on the item by `Game._cast`, copied with the
+#: rest of the bindings by a spell copy (707.10), and written onto the spell's
+#: `chosen_type` by `stack._resolve_spell` before its effects run.
+CAST_CHOSEN_TYPE = "cast_chosen_type"
+
 
 #: The durations a `LifeFloor` may carry.
 LIFE_FLOOR_DURATIONS = ("this_turn",)

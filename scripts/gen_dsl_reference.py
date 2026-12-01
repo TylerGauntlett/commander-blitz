@@ -1280,6 +1280,8 @@ ABILITY_COSTS: dict[str, Entry] = {
                "behold — choose a permanent or reveal a card"),
     "reveal_from_hand": ("Reveal matching cards from your own hand; nothing moves.",
                          "behold — choose a permanent or reveal a card"),
+    "choose_type": ("`\"creature_type\"`: choose a creature type as the cost is paid, then `behold` creatures of it; the spell reads it as `{\"chosen_type_of\": \"self\"}`. Spell additional costs only.",
+                    "behold — choose a permanent or reveal a card"),
     "exile_self": ("Exile the source.", None),
     "exile_self_from_hand": ("Exile this card from your hand.", None),
     "tuck_self": ("Put the source on the bottom of its owner's library.",

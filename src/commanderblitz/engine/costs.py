@@ -24,7 +24,14 @@ from .characteristics import (
 )
 from .cost_reduction import every_target_matches, reduction_amount
 from .effects import execute
-from .effects.behold import announce_beheld, behold_count, behold_pool, reveal_pool
+from .effects.behold import (
+    announce_beheld,
+    behold_count,
+    behold_pool,
+    payable_types,
+    reveal_pool,
+    with_chosen_type,
+)
 from .effects.conditions import evaluate
 from .effects.context import EffectContext, ask_mode, ask_objects
 from .effects.counter_removal import remove_counters_one_at_a_time
@@ -77,6 +84,7 @@ from .primitives import (
     untap_permanent,
 )
 from .replacements import discard as discard_with_replacements
+from .structs import CAST_CHOSEN_TYPE
 from .temp_effects import sacrifice_forbidden
 from .triggers import fire
 from .zones import bounce as bounce_object
@@ -1491,7 +1499,12 @@ def can_pay(
             return False
     if cost.exile_from_hand is not None and not _hand_exile_pool(state, pid, cost, source_oid):
         return False
-    if cost.behold is not None and len(
+    if cost.behold is not None and cost.choose_type:
+        # "Choose a creature type and behold two creatures of that type":
+        # payable when *some* type has enough, which is what `pay` will offer.
+        if not payable_types(state, pid, cost.behold, source_oid):
+            return False
+    elif cost.behold is not None and len(
         behold_pool(state, pid, cost.behold, source_oid, exclude_source=True)
     ) < behold_count(cost.behold):
         return False
@@ -2596,7 +2609,22 @@ def pay(
         # back among the others. Choosing it, and showing the table a card from
         # hand, is the whole payment.
         count = behold_count(cost.behold)
-        pool = behold_pool(state, pid, cost.behold, source_oid, exclude_source=True)
+        selector = cost.behold
+        if cost.choose_type:
+            # "Choose a creature type and behold two creatures of that type."
+            # The type first, among those the behold can be paid with, then the
+            # creatures of it. The answer is the spell's, not the card's: it is
+            # bound for `Game._cast` to put on the stack item, and the spell
+            # takes it as it resolves (`stack._resolve_spell`).
+            types = payable_types(state, pid, selector, source_oid)
+            picked_type = yield from ask_mode(ctx, "Choose a creature type", types, pid)
+            if not picked_type:
+                return False
+            chosen = types[picked_type[0]]
+            selector = with_chosen_type(selector, chosen)
+            if bindings is not None:
+                bindings[CAST_CHOSEN_TYPE] = chosen
+        pool = behold_pool(state, pid, selector, source_oid, exclude_source=True)
         picked = yield from ask_objects(ctx, "Behold", pool, count, count, pid)
         if len(picked) < count:
             return False

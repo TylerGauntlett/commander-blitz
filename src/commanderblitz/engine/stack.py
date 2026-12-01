@@ -55,7 +55,7 @@ from .primitives import (
     merge_permanents,
     shuffle_library,
 )
-from .structs import DelayedTrigger, StackItem, TargetRef, TriggerInstance
+from .structs import CAST_CHOSEN_TYPE, DelayedTrigger, StackItem, TargetRef, TriggerInstance
 from .targeting import (
     declared_by_spec,
     describe_ref,
@@ -1237,6 +1237,14 @@ def _resolve_spell(state: GameState, item: StackItem) -> Generator[Any, list[int
     # replacement reads the same stamp, written again below before it lands.
     obj.cast_escaped = escaped(item, card)
     obj.pending_face_down = item.face_down
+    # "If this spell's additional cost was paid and the revealed card is **the
+    # chosen type**" -- Celestial Reunion. The type was chosen while the cost
+    # was paid and rode on the item (a copy's too, 707.10); written onto the
+    # spell here, at the same moment as the flags above, so the ordinary
+    # `{"chosen_type_of": "self"}` reads it inside `spell_effects`.
+    if (cast_type := item.bindings.get(CAST_CHOSEN_TYPE)) is not None:
+        obj.chosen_type = cast_type
+        state.bump_chars()
 
     ctx = EffectContext(
         state=state,

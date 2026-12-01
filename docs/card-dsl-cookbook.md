@@ -18784,6 +18784,18 @@ upkeeps later.
 // Thunderherd Migration -- "As an additional cost to cast this spell, reveal a
 // Dinosaur card from your hand or pay {1}."
 "additional_cost_options": [{ "reveal_from_hand": { "subtypes": ["Dinosaur"] } }, { "mana": "{1}" }]
+
+// Celestial Reunion -- "As an additional cost to cast this spell, you may choose
+// a creature type and behold two creatures of that type. … If this spell's
+// additional cost was paid and the revealed card is the chosen type, put that
+// card onto the battlefield instead of putting it into your hand."
+"additional_cost": { "choose_type": "creature_type",
+  "behold": { "types": ["Creature"], "subtypes": [{ "chosen_type_of": "self" }], "count": 2 } },
+"additional_optional": true,
+"spell_effects": [{ "op": "search_library", "player": "you", "count": 1, "reveal": true,
+  "selector": { "types": ["Creature"], "mana_value": { "op": "<=", "value": { "x": true } } },
+  "destination": "hand",
+  "destination_if": [{ "selector": { "subtypes": [{ "chosen_type_of": "self" }] }, "to": "battlefield" }] }]
 ```
 
 To behold is to choose a permanent you control matching the selector **or** reveal
@@ -18807,6 +18819,18 @@ nothing. The pool is built once, in `effects.behold.behold_pool`, for both forms
   permanent offered (`effects.behold.reveal_pool`). Same selector, same
   `count`, same 601.2a exclusion and the same reveal; a matching permanent you
   control does not pay it, which is why it is not `behold`.
+- **Of a type chosen while paying.** `choose_type: "creature_type"` beside a
+  `behold` whose `subtypes` is exactly `[{"chosen_type_of": "self"}]`. Paying
+  the cost asks for a creature type first, offering only the types with enough
+  creatures to behold (601.2h), then for the creatures of it; the cast line is
+  offered only while some type qualifies. The type rides on the stack item
+  (a copy keeps it) and is written onto the spell as it resolves, so every
+  `{"chosen_type_of": "self"}` in `spell_effects` reads it -- and an unpaid
+  "you may" chose nothing, so "the chosen type" matches nothing. A spell's
+  `additional_cost` or `additional_cost_options` only, never repeatable. The
+  near misses are the `choose_type` op, which chooses at resolution after the
+  behold was paid with some other type, and a literal `subtypes`, which fixes
+  the tribe when the card is written.
 
 The near miss is `may` with an `exists` condition over the battlefield and hand:
 it never asks which object and never reveals the card, so it is a cheaper card.
@@ -18815,7 +18839,10 @@ and a later line returns it, and this capability does not say it.
 
 The loader refuses, for both costs, a missing or empty selector, a `zone` or
 `controller` in it (both are fixed by the action), a `count` below 1, and an op with no `effects`,
-`else` or `as` to read the result.
+`else` or `as` to read the result. For `choose_type` it refuses an axis other
+than `creature_type`, a cost with no `behold` of the chosen type, any cost but a
+spell's additional cost, a repeatable one, and a spell's `behold` of the chosen
+type with no `choose_type` to choose it.
 
 ## Connive
 

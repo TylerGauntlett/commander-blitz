@@ -2273,6 +2273,13 @@ def compile_card(model: CardModel, *, source: str = "") -> CardDef:
             f"{where}.additional_cost.sacrifice.as: names *the* sacrificed "
             f"permanent, and a repeatable additional cost sacrifices one per payment"
         )
+    if additional_cost is not None and model.additional_repeatable and additional_cost.choose_type:
+        # One spell, one chosen type: a second payment would choose again and
+        # overwrite the first, and no card prints "any number of times" here.
+        raise DslError(
+            f"{where}.additional_cost.choose_type: the spell keeps one chosen type, "
+            f"and a repeatable additional cost would choose once per payment"
+        )
     additional_cost_options: tuple = ()
     if model.additional_cost_options:
         if model.additional_cost is not None:

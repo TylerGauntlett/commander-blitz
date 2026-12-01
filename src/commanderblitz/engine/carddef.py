@@ -485,6 +485,16 @@ class Cost:
     #: (601.2a). A matching permanent does not pay it, which is the whole
     #: difference from behold; nothing moves, and the reveal is the price.
     reveal_from_hand: Mapping[str, Any] | None = None
+    #: "As an additional cost to cast this spell, you may **choose a creature
+    #: type and behold two creatures of that type**" -- Celestial Reunion.
+    #: ``"creature_type"``, the only axis, always beside a `behold` whose
+    #: selector names the type as ``{"chosen_type_of": "self"}``. The type is
+    #: chosen as the cost is paid (601.2h), among the types that behold could
+    #: actually be paid with, and rides on the stack item (`CAST_CHOSEN_TYPE`)
+    #: to be written onto the spell as it resolves -- so ``spell_effects`` read
+    #: it back the way a permanent's abilities read a type chosen as it
+    #: entered. See `effects.behold.chosen_type_counts`.
+    choose_type: str | None = None
     #: The Eldrazi processor cost -- "Put **a card an opponent owns** from
     #: exile into that player's graveyard" (Void Attendant), "put **two cards
     #: your opponents own** from exile into their owners' graveyards" (Ulamog's
@@ -712,6 +722,7 @@ class Cost:
             reveal_from_hand=(
                 dict(spec["reveal_from_hand"]) if spec.get("reveal_from_hand") else None
             ),
+            choose_type=(str(spec["choose_type"]) if spec.get("choose_type") else None),
             process=int(spec.get("process", 0) or 0),
             mana_reduction=(
                 dict(spec["mana_reduction"]) if spec.get("mana_reduction") else None
@@ -870,6 +881,8 @@ class Cost:
             parts.append(f"Exile {count} from your hand")
         if self.behold:
             count = self.behold.get("count", 1)
+            if self.choose_type:
+                parts.append("Choose a creature type")
             parts.append("Behold" if count == 1 else f"Behold {count}")
         if self.reveal_from_hand:
             count = self.reveal_from_hand.get("count", 1)

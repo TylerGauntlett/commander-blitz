@@ -1,0 +1,120 @@
+{
+  "_comment": "Cards that exist only for the choose-a-type-and-behold cost tests (tests/unit/costs/test_behold_chosen_type.py). Never part of a deck list. `t_bct_reunion` is Celestial Reunion: an optional additional cost that chooses a creature type and beholds two creatures of it, then a search for a creature card with mana value X or less that goes onto the battlefield instead of the hand when it is the chosen type. `t_bct_rally` is the same cost with a different behold count and nothing to search, so the resolving spell's read of the chosen type can be seen on its own. The creatures beheld are the next-spell-flash test's vanilla Goblin, Bear and changeling.",
+  "cards": [
+    {
+      "id": "t_bct_reunion",
+      "name": "Test Behold Chosen Reunion",
+      "oracle_text": "As an additional cost to cast this spell, you may choose a creature type and behold two creatures of that type.\nSearch your library for a creature card with mana value X or less, reveal it, put it into your hand, then shuffle. If this spell's additional cost was paid and the revealed card is the chosen type, put that card onto the battlefield instead of putting it into your hand.",
+      "mana_cost": "{X}{G}",
+      "types": [
+        "Sorcery"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "additional_cost": {
+        "choose_type": "creature_type",
+        "behold": {
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            {
+              "chosen_type_of": "self"
+            }
+          ],
+          "count": 2
+        }
+      },
+      "additional_optional": true,
+      "spell_effects": [
+        {
+          "op": "search_library",
+          "player": "you",
+          "count": 1,
+          "reveal": true,
+          "selector": {
+            "types": [
+              "Creature"
+            ],
+            "mana_value": {
+              "op": "<=",
+              "value": {
+                "x": true
+              }
+            }
+          },
+          "destination": "hand",
+          "destination_if": [
+            {
+              "selector": {
+                "subtypes": [
+                  {
+                    "chosen_type_of": "self"
+                  }
+                ]
+              },
+              "to": "battlefield"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_bct_rally",
+      "name": "Test Behold Chosen Rally",
+      "oracle_text": "As an additional cost to cast this spell, you may choose a creature type and behold a creature of that type.\nCreatures you control of the chosen type get +1/+1 until end of turn.",
+      "mana_cost": "{G}",
+      "types": [
+        "Instant"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "additional_cost": {
+        "choose_type": "creature_type",
+        "behold": {
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            {
+              "chosen_type_of": "self"
+            }
+          ]
+        }
+      },
+      "additional_optional": true,
+      "spell_effects": [
+        {
+          "op": "pump",
+          "objects": {
+            "zone": "battlefield",
+            "controller": "you",
+            "count": "all",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen_type_of": "self"
+              }
+            ]
+          },
+          "power": {
+            "const": 1
+          },
+          "toughness": {
+            "const": 1
+          }
+        }
+      ]
+    }
+  ]
+}
