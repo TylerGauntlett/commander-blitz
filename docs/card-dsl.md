@@ -760,7 +760,7 @@ line each is [card-dsl-reference.md#selectors](card-dsl-reference.md#selectors).
   "self_only": true,              // this permanent only
   "extreme": { "of": "toughness", "pick": "least" },  // "...with the least toughness"
   "count": 1,                     // an int, or "all", or "any" -- see below
-  "optional": true,               // "you may ... a card" -- exactly N, or none
+  "optional": true,               // "you may ... a card", "up to N" -- any number from none to N
   "chooser": "controller",        // controller|owner|none
   "random": false,
   "name": "Forest",
