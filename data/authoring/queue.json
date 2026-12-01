@@ -104872,12 +104872,12 @@
     },
     "Fury": {
       "edhrec_rank": 2389,
-      "gate": "template",
+      "gate": null,
       "name": "Fury",
-      "reason": "no template for: When this creature enters, it deals 4 damage divided as you choose among any number of tar",
+      "reason": "",
       "scryfall_id": "932d0fb9-382d-464a-9427-b91fa2398cdb",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": true
     },
     "Fury Charm": {
@@ -125042,12 +125042,12 @@
     },
     "Haunting Voyage": {
       "edhrec_rank": 3713,
-      "gate": "template",
+      "gate": null,
       "name": "Haunting Voyage",
-      "reason": "no template for: Choose a creature type. Return up to two creature cards of that type from your graveyard t",
+      "reason": "",
       "scryfall_id": "203ddc5e-3824-4a97-b97d-aeda7b82c704",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": true
     },
     "Haunting Wind": {

@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**559 cards** blocked by **463** capabilities.
+**558 cards** blocked by **463** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -27,12 +27,12 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [x-in-mana-cost-trigger-filter](#x-in-mana-cost-trigger-filter) | 6 | 2672 | selector, trigger_event |
 | [self-sacrificing-permanent-gate](#self-sacrificing-permanent-gate) | 5 | 714 | engine |
 | [unlock-door](#unlock-door) | 5 | 4163 | trigger_event |
-| [divided-damage-on-trigger](#divided-damage-on-trigger) | 4 | 2389 | engine |
 | [face-down-characteristics](#face-down-characteristics) | 4 | 5733 | op |
 | [station](#station) | 4 | 1695 | engine |
 | [token-zombie-druid-2-2-b](#token-zombie-druid-2-2-b) | 4 | 1802 | token |
 | [copy-exception-ability](#copy-exception-ability) | 3 | 6346 | op |
 | [crime](#crime) | 3 | 2244 | trigger_event |
+| [divided-damage-on-trigger](#divided-damage-on-trigger) | 3 | 2982 | engine |
 | [escape](#escape) | 3 | 1514 | engine, op |
 | [excess-damage](#excess-damage) | 3 | 3919 | value |
 | [exile-permanent-cost](#exile-permanent-cost) | 3 | 6544 | cost |
@@ -259,7 +259,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [flashback-x](#flashback-x) | 1 | 5811 | cost |
 | [flip-coins-count](#flip-coins-count) | 1 | 6651 | value |
 | [foretell](#foretell) | 1 | 9914 | op |
-| [foretold](#foretold) | 1 | 3713 | value |
 | [free-cast-by-other-player](#free-cast-by-other-player) | 1 | 11704 | op |
 | [free-cast-once-per-turn](#free-cast-once-per-turn) | 1 | 1913 | static_effect |
 | [free-cast-one-per-card-type](#free-cast-one-per-card-type) | 1 | 2521 | engine |
@@ -317,6 +316,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [mana-restriction-cost-contains-x](#mana-restriction-cost-contains-x) | 1 | 5017 | engine |
 | [mana-restriction-turn-face-up](#mana-restriction-turn-face-up) | 1 | 6766 | value |
 | [mana-spent-enters-with-counters](#mana-spent-enters-with-counters) | 1 | 2904 | engine |
+| [mana-spent-of-color](#mana-spent-of-color) | 1 | 8680 | value |
 | [mana-spent-to-activate](#mana-spent-to-activate) | 1 | 5966 | value |
 | [mana-spent-trigger-on-activation](#mana-spent-trigger-on-activation) | 1 | 4444 | trigger_event |
 | [mana-tap-trigger-damage-rider](#mana-tap-trigger-damage-rider) | 1 | 7929 | static_effect |
@@ -1094,32 +1094,6 @@ Blocks **5** cards.
 
 </details>
 
-## divided-damage-on-trigger
-
-Blocks **4** cards.
-
-- **(engine)** `damage` with `divided` inside a reflexive ('When you do') triggered ability's effects, with the division announced as the reflexive trigger is put on the stack and its targets chosen (603.3d / 601.2d), over a target spec of 'up to eight targets' -- any target: creatures, planeswalkers, battles and players -- capped at one target per point of damage
-  <br>Why the existing vocabulary won't do: The first sentence is now `cost_reduction: {"energy_spent_this_turn": "you"}`, and the attack trigger, `add_energy`, the `may` with `pay: {"pay_energy": 8}` and `reflexive_trigger` all exist. But `damage.divided` is accepted only as a top-level spell effect over a `permanent` target spec: the loader refuses it on an ability, and dividing among players or 'any target' is not modelled (card-dsl.md, 'Dividing damage among targets'). Eight separate 1-damage targets or a fixed split would fix the division the printed card lets the controller choose, an approximation
-- **(engine)** `damage` with `divided` inside a triggered ability's effects, with the division announced when the trigger is put on the stack and its targets chosen (603.3d / 601.2d), over an ability-level target spec of 'any number of target creatures and/or planeswalkers your opponents control' capped at one target per point of damage
-  <br>Why the existing vocabulary won't do: `damage.divided` exists, but `loader._check_division_homes` refuses it anywhere but a top-level spell effect ('divided damage is only supported as a top-level effect of a spell'), because the division is only announced from `Game._cast` and `engine.division.divided_damage` reads only `card.spell_effects`. `distribute_counters` is the activated-ability-only analogue and divides counters, not damage; fixed per-target `damage` effects would fix the target count and the split, an approximation
-- **(engine)** damage with `divided` on a triggered ability: the division among the trigger's chosen targets announced as the trigger is put on the stack (601.2d via 603.3d), with 'any number' of targets capped at the printed amount
-  <br>Why the existing vocabulary won't do: The damage op's `divided` option is accepted only as a top-level spell_effects entry of a spell, where Game._cast announces the split; the loader's _check_division_homes refuses it inside any ability. Plain per-target damage cannot split 4 as the controller chooses. Double strike and the non-mana evoke ({"exile_from_hand": {"colors": ["R"]}}) are expressible.
-- **(engine)** `damage` with `divided` inside a triggered ability's effects (self_enters and attacks triggers), with the division announced when the trigger is put on the stack and its targets chosen (603.3d / 601.2d), over an ability-level target spec of 'one, two, or three targets' that are ANY targets -- creatures, planeswalkers, battles and players -- each dealt at least one
-  <br>Why the existing vocabulary won't do: `damage.divided` exists, but `loader._check_division_homes` refuses it anywhere but a top-level spell effect ('divided damage is only supported as a top-level effect of a spell'), because `Game._ask_damage_division` is only called from `Game._cast` and `engine.division.divided_damage` reads only `card.spell_effects`. It also requires the divided spec to have kind `permanent`, and `ops_life._damage_divided` only calls `damage_permanent`, so a player can never receive a share. `distribute_counters` is the activated-ability-only analogue and divides counters, not damage; fixed per-target `damage` effects would fix the target count and the split, an approximation
-
-<details><summary>Cards waiting on this</summary>
-
-- **Fury** (rank 2389) — `fury`
-  - When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or planeswalkers.
-- **Inferno Titan** (rank 2982) — `inferno_titan`
-  - Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.
-- **Dragonlord Atarka** (rank 4563) — `dragonlord_atarka`
-  - When Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.
-- **Blaster Hulk** (rank 7367) — `blaster_hulk`
-  - Whenever this creature attacks, you get {E}{E}, then you may pay eight {E}. When you do, this creature deals 8 damage divided as you choose among up to eight targets.
-
-</details>
-
 ## face-down-characteristics
 
 Blocks **4** cards.
@@ -1248,6 +1222,28 @@ Blocks **3** cards.
   - Whenever you commit a crime, put a loot counter on this artifact. This ability triggers only once each turn
 - **Duelist of the Mind** (rank 10244) — `duelist_of_the_mind`
   - Whenever you commit a crime, you may draw a card. If you do, discard a card. This ability triggers only once each turn
+
+</details>
+
+## divided-damage-on-trigger
+
+Blocks **3** cards.
+
+- **(engine)** `damage` with `divided` inside a reflexive ('When you do') triggered ability's effects, with the division announced as the reflexive trigger is put on the stack and its targets chosen (603.3d / 601.2d), over a target spec of 'up to eight targets' -- any target: creatures, planeswalkers, battles and players -- capped at one target per point of damage
+  <br>Why the existing vocabulary won't do: The first sentence is now `cost_reduction: {"energy_spent_this_turn": "you"}`, and the attack trigger, `add_energy`, the `may` with `pay: {"pay_energy": 8}` and `reflexive_trigger` all exist. But `damage.divided` is accepted only as a top-level spell effect over a `permanent` target spec: the loader refuses it on an ability, and dividing among players or 'any target' is not modelled (card-dsl.md, 'Dividing damage among targets'). Eight separate 1-damage targets or a fixed split would fix the division the printed card lets the controller choose, an approximation
+- **(engine)** `damage` with `divided` inside a triggered ability's effects, with the division announced when the trigger is put on the stack and its targets chosen (603.3d / 601.2d), over an ability-level target spec of 'any number of target creatures and/or planeswalkers your opponents control' capped at one target per point of damage
+  <br>Why the existing vocabulary won't do: `damage.divided` exists, but `loader._check_division_homes` refuses it anywhere but a top-level spell effect ('divided damage is only supported as a top-level effect of a spell'), because the division is only announced from `Game._cast` and `engine.division.divided_damage` reads only `card.spell_effects`. `distribute_counters` is the activated-ability-only analogue and divides counters, not damage; fixed per-target `damage` effects would fix the target count and the split, an approximation
+- **(engine)** `damage` with `divided` inside a triggered ability's effects (self_enters and attacks triggers), with the division announced when the trigger is put on the stack and its targets chosen (603.3d / 601.2d), over an ability-level target spec of 'one, two, or three targets' that are ANY targets -- creatures, planeswalkers, battles and players -- each dealt at least one
+  <br>Why the existing vocabulary won't do: `damage.divided` exists, but `loader._check_division_homes` refuses it anywhere but a top-level spell effect ('divided damage is only supported as a top-level effect of a spell'), because `Game._ask_damage_division` is only called from `Game._cast` and `engine.division.divided_damage` reads only `card.spell_effects`. It also requires the divided spec to have kind `permanent`, and `ops_life._damage_divided` only calls `damage_permanent`, so a player can never receive a share. `distribute_counters` is the activated-ability-only analogue and divides counters, not damage; fixed per-target `damage` effects would fix the target count and the split, an approximation
+
+<details><summary>Cards waiting on this</summary>
+
+- **Inferno Titan** (rank 2982) — `inferno_titan`
+  - Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.
+- **Dragonlord Atarka** (rank 4563) — `dragonlord_atarka`
+  - When Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.
+- **Blaster Hulk** (rank 7367) — `blaster_hulk`
+  - Whenever this creature attacks, you get {E}{E}, then you may pay eight {E}. When you do, this creature deals 8 damage divided as you choose among up to eight targets.
 
 </details>
 
@@ -4743,20 +4739,6 @@ Blocks **1** card.
 
 </details>
 
-## foretold
-
-Blocks **1** card.
-
-- **(value)** a condition key `foretold: true` that an `if` inside spell_effects can read, true when the resolving spell was cast from exile for its foretell cost (the CastAction's `foretold` flag carried onto the stack object)
-  <br>Why the existing vocabulary won't do: The card-level `foretell` cost key lets the card be foretold and cast, and the engine tracks `foretold` on the cast action, but condition_keys has no way to ask it: `evoked`, `kicked`, `overloaded`, `impending` and `cost_option` each read a different alternative/additional cost, and `cast_from_hand`/`zone_is` cannot tell a foretold cast from any other cast out of exile
-
-<details><summary>Cards waiting on this</summary>
-
-- **Haunting Voyage** (rank 3713) — `haunting_voyage`
-  - If this spell was foretold, return all creature cards of that type from your graveyard to the battlefield instead.
-
-</details>
-
 ## free-cast-by-other-player
 
 Blocks **1** card.
@@ -5002,8 +4984,8 @@ Blocks **1** card.
 
 Blocks **1** card.
 
-- **(static_effect)** a cast_from_graveyard permission (plus a land-play-from-graveyard permission) metered once per turn PER PERMANENT TYPE (artifact, creature, enchantment, land, planeswalker, battle) from the same granting permanent, where a card with several permanent types has its controller choose which type's use it spends as it is played
-  <br>Why the existing vocabulary won't do: cast_from_graveyard with affects_spells + static_max_per_turn is Edgar-shaped: casting._graveyard_cast_permission bills every use to one ledger slot per granting permanent (GRAVEYARD_CAST_SLOT keyed on source oid), so five per-type statics on Muldrotha share one counter -- cap 1 allows only one cast total, cap 5 allows five creatures. There is no per-type slot and no choice of which type an artifact creature spends. play_lands_from_graveyard is unmetered and not tied to that per-turn allowance either
+- **(static_effect)** a graveyard play/cast permission metered once per permanent type each turn (one land, one artifact, one creature, one enchantment, one planeswalker, one battle), where a card with several permanent types is billed against exactly one type chosen as it is played, and the land play still uses a land drop
+  <br>Why the existing vocabulary won't do: cast_from_graveyard and play_lands_from_graveyard meter their use with max_per_turn through one ledger slot per granting object (casting._permission_reaches keys turn_ledger.activations on source_obj.oid and the single GRAVEYARD_CAST_SLOT), so splitting the line into one static per type with affects_spells types and max_per_turn 1 would share a single counter and allow only one cast in total; and nothing lets a multi-typed card (an artifact creature) choose which type's allowance it consumes
 
 <details><summary>Cards waiting on this</summary>
 
@@ -5566,6 +5548,21 @@ Blocks **1** card.
 
 - **Biophagus** (rank 2904) — `biophagus`
   - If this mana is spent to cast a creature spell, that creature enters with an additional +1/+1 counter on it.
+
+</details>
+
+## mana-spent-of-color
+
+Blocks **1** card.
+
+- **(value)** a value that counts how much mana of one given color was spent to cast an object (e.g. {"mana_spent_of_color": "G"}), read off the permanent in its own enters trigger, so a condition can test 'if {G}{G} was spent to cast it' as count of green mana spent >= 2
+  <br>Why the existing vocabulary won't do: mana_spent_of is the total amount of mana spent with no color breakdown; colors_of_mana_spent counts distinct colors (obj.colors_spent is a frozenset), so it cannot tell one green from two; mana_spent_from filters by the source permanent's types/name, not the color of the mana. The engine records no per-color amounts on the cast object
+
+<details><summary>Cards waiting on this</summary>
+
+- **Wistfulness** (rank 8680) — `wistfulness`
+  - When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.
+  - When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.
 
 </details>
 

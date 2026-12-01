@@ -10238,6 +10238,15 @@
   "furtive_homunculus": {
     "zone": "battlefield"
   },
+  "fury": {
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "double_strike"
+      ]
+    },
+    "zone": "battlefield"
+  },
   "furycalm_snarl": {
     "zone": "battlefield"
   },
@@ -12143,6 +12152,9 @@
       "0": 2
     },
     "zone": "hand"
+  },
+  "haunting_voyage": {
+    "zone": "graveyard"
   },
   "haven_of_the_spirit_dragon": {
     "battlefield_count": 33,
