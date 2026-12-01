@@ -8449,6 +8449,33 @@ is a complement over card types and says something else; an `any_of` over
 every other creature type is not a finite spelling of it. Cost-reduction
 filters read it too.
 
+#### Changeling — a characteristic-defining type line, in every zone
+
+```jsonc
+// Omni-Changeling, Crib Swap: "Changeling (This card is every creature type.)"
+{ "kind": "static", "effect": "add_subtype", "affects": { "self_only": true },
+  "subtypes": [ /* every creature type: the template's CHANGELING_SUBTYPES */ ] }
+```
+
+An unconditional `add_subtype` whose `affects` is exactly `self_only` is the
+card's characteristic-defining ability (702.73a), and 604.3 has a CDA work in
+every zone, applied first in layer 4 (613.3). `CardDef.cda_subtypes` collects
+those subtypes off the face's abilities (a `chosen_type_of` entry is skipped:
+a card that is not a permanent has chosen nothing), and the readers of a card
+face union them in: `chars()` off the battlefield, a selector searching a hand,
+library, graveyard or exile (`characteristics.off_battlefield_face`, so a
+`reveal_from_hand` cost, `behold` and a search find "an Elemental card"), a
+trigger filter's subject ("whenever you cast an Elemental spell", "whenever
+another Elf enters"), `_matches_printed` (spell cost reductions, the
+`affects_spells` of `grant_evoke` and the other spell grants, cast-ledger
+counts, and another static's filter, so an Elemental lord pumps a changeling),
+restricted mana's spell purpose (Cavern of Souls) and a commander's types in
+the command zone. A Kindred changeling instant is an Elemental spell. A
+conditional `add_subtype` is an ordinary static and works on the battlefield
+only. Nothing off the battlefield removes a CDA; on it, a face that already
+holds derived types (`derived`, `derived_types`) is read without re-adding them,
+so "it becomes a Frog" still replaces the changeling's types in `chars()`.
+
 `mana_value` in `affects` is a threshold over the printed mana value — "each
 artifact you control **with mana value 4 or greater**" (Bello, Bard of the
 Brambles) — with {X} as 0 (202.3e). A literal number for equality,

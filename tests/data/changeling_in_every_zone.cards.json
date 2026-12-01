@@ -1,0 +1,110 @@
+{
+  "_comment": "Shapes for tests/unit/statics/test_changeling_in_every_zone.py. t_cez_changeling and t_cez_kindred are changelings narrowed to Elemental and Elf (a Shapeshifter creature, and a Kindred instant); t_cez_patron reads Elemental spells two ways -- a cost reduction and a cast trigger; t_cez_lord is an Elemental anthem; t_cez_elf_watcher triggers on another Elf entering.",
+  "cards": [
+    {
+      "id": "t_cez_changeling",
+      "name": "Test Changeling",
+      "oracle_text": "Changeling (This card is every creature type.)",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Creature"],
+      "subtypes": ["Shapeshifter"],
+      "power": 1,
+      "toughness": 1,
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Changeling (This card is every creature type.)",
+          "effect": "add_subtype",
+          "affects": {"self_only": true},
+          "subtypes": ["Elemental", "Elf"]
+        }
+      ]
+    },
+    {
+      "id": "t_cez_kindred",
+      "name": "Test Kindred Changeling",
+      "oracle_text": "Changeling (This card is every creature type.)\nYou gain 2 life.",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Kindred", "Instant"],
+      "subtypes": ["Shapeshifter"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Changeling (This card is every creature type.)",
+          "effect": "add_subtype",
+          "affects": {"self_only": true},
+          "subtypes": ["Elemental", "Elf"]
+        }
+      ],
+      "spell_effects": [{"op": "gain_life", "player": "you", "amount": {"const": 2}}]
+    },
+    {
+      "id": "t_cez_patron",
+      "name": "Test Elemental Patron",
+      "oracle_text": "Elemental spells you cast cost {1} less to cast.\nWhenever you cast an Elemental spell, you gain 1 life.",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Enchantment"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Elemental spells you cast cost {1} less to cast.",
+          "effect": "spell_cost_reduction",
+          "affects_spells": {"controller": "you", "subtypes": ["Elemental"]},
+          "amount": {"const": 1}
+        },
+        {
+          "kind": "triggered",
+          "text": "Whenever you cast an Elemental spell, you gain 1 life.",
+          "trigger": {"event": "spell_cast", "controller": "you", "filter": {"subtypes": ["Elemental"]}},
+          "effects": [{"op": "gain_life", "player": "you", "amount": {"const": 1}}]
+        }
+      ]
+    },
+    {
+      "id": "t_cez_lord",
+      "name": "Test Elemental Lord",
+      "oracle_text": "Other Elementals you control get +1/+1.",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Enchantment"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Other Elementals you control get +1/+1.",
+          "effect": "buff",
+          "affects": {"subtypes": ["Elemental"], "exclude_self": true},
+          "power": {"const": 1},
+          "toughness": {"const": 1}
+        }
+      ]
+    },
+    {
+      "id": "t_cez_elf_watcher",
+      "name": "Test Elf Watcher",
+      "oracle_text": "Whenever another Elf you control enters, you gain 1 life.",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Enchantment"],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "Whenever another Elf you control enters, you gain 1 life.",
+          "trigger": {
+            "event": "permanent_enters",
+            "controller": "you",
+            "filter": {"subtypes": ["Elf"], "exclude_self": true}
+          },
+          "effects": [{"op": "gain_life", "player": "you", "amount": {"const": 1}}]
+        }
+      ]
+    }
+  ]
+}

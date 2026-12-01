@@ -15,6 +15,7 @@ import json
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
 from .enums import AbilityKind, CardType, Keyword, Step, Supertype, Zone
@@ -2251,6 +2252,34 @@ class CardDef:
     @property
     def is_basic(self) -> bool:
         return Supertype.BASIC.value in self.supertypes
+
+    @cached_property
+    def cda_subtypes(self) -> frozenset[str]:
+        """The subtypes this face's own characteristic-defining abilities add.
+
+        "Changeling (This object is every creature type.)" -- 702.73a, and 604.3
+        has a CDA function in **every** zone, so the card is an Elemental in a
+        hand, a library, a graveyard and on the stack exactly as on the
+        battlefield. The DSL writes one as an unconditional `add_subtype` static
+        whose `affects` is the card alone (``self_only``); a conditional one is
+        an ordinary static that works only on the battlefield. A
+        ``{"chosen_type_of": "self"}`` entry is skipped -- a card that is not a
+        permanent has chosen nothing.
+
+        Derived from `abilities` rather than compiled beside them, so a face
+        made with `dataclasses.replace` (a copy, a printed-face reader's
+        rewrite) answers for the abilities it carries. The readers that union
+        it in say which faces must not: a face already holding derived types.
+        """
+        out: set[str] = set()
+        for ability in self.abilities:
+            static = ability.static if ability.is_static else None
+            if not static or static.get("condition") or static.get("effect") != "add_subtype":
+                continue
+            if dict(static.get("affects") or {}) != {"self_only": True}:
+                continue
+            out.update(sub for sub in static.get("subtypes", ()) if isinstance(sub, str))
+        return frozenset(out)
 
     @property
     def any_number_in_deck(self) -> bool:

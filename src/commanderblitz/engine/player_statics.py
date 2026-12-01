@@ -4218,5 +4218,6 @@ def commander_subtypes(state: GameState, pid: int) -> frozenset[str]:
         if obj.zone is Zone.BATTLEFIELD:
             out |= set(chars(state, oid).subtypes)
         else:
-            out |= set(state.card_of(obj).subtypes)
+            card = state.card_of(obj)
+            out |= card.subtypes | card.cda_subtypes  # 604.3: changeling in the command zone
     return frozenset(out)

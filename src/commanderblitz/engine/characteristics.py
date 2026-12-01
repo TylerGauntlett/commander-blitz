@@ -340,28 +340,17 @@ def printed_creature_types(card: CardDef) -> frozenset[str]:
     statics work on the battlefield only. A card being cast is asked about as a
     `CardDef` (`casting._timing_ok` never sees the object), so this is the
     printed line plus the face's own characteristic-defining abilities, which
-    604.3 says function in every zone: changeling is an unconditional
-    `add_subtype` static whose `affects` is the card alone, and it makes the
-    card every creature type in a hand exactly as on the battlefield. A
-    ``{"chosen_type_of": "self"}`` entry is skipped -- a card in a hand has
-    chosen nothing.
+    604.3 says function in every zone (`CardDef.cda_subtypes`: changeling makes
+    the card every creature type in a hand exactly as on the battlefield).
 
     Filtered through `SUBTYPE_CLASS` as `creature_types_of` is, so a Kindred
     instant's Goblin counts and an Equipment's "Equipment" does not.
     """
-    types = {sub for sub in card.subtypes if SUBTYPE_CLASS.get(sub, "Creature") == "Creature"}
-    for ability in card.abilities:
-        static = ability.static if ability.is_static else None
-        if not static or static.get("condition") or static.get("effect") != "add_subtype":
-            continue
-        if dict(static.get("affects") or {}) != {"self_only": True}:
-            continue
-        types.update(
-            sub
-            for sub in static.get("subtypes", ())
-            if isinstance(sub, str) and SUBTYPE_CLASS.get(sub, "Creature") == "Creature"
-        )
-    return frozenset(types)
+    return frozenset(
+        sub
+        for sub in card.subtypes | card.cda_subtypes
+        if SUBTYPE_CLASS.get(sub, "Creature") == "Creature"
+    )
 
 
 def card_in_exile_characteristics(
@@ -518,15 +507,21 @@ def with_granted_types(state: GameState, card: CardDef, pid: int) -> CardDef:
 
 
 def off_battlefield_face(state: GameState, obj: GameObject) -> CardDef:
-    """The face of a card off the battlefield, as the type grants leave it.
+    """The face of a card off the battlefield, as layer 4 leaves it there.
 
-    A spell is its controller's, any other card its owner's; a permanent, and
-    a face-down card (which has no characteristics to add to), is its printed
-    face unchanged.
+    Its own characteristic-defining abilities first (604.3, 613.3): a
+    changeling card is every creature type in a hand, a library, a graveyard,
+    exile and on the stack, so "reveal an Elemental card from your hand" and
+    "search your library for an Elemental card" find it. Then the type grants
+    that reach past the battlefield: a spell is its controller's, any other
+    card its owner's. A permanent, and a face-down card (which has no
+    characteristics to add to), is its printed face unchanged.
     """
     card = state.card_of(obj)
     if obj.on_battlefield or obj.face_down:
         return card
+    if cda := card.cda_subtypes - card.subtypes:
+        card = dataclasses.replace(card, subtypes=card.subtypes | cda)
     pid = obj.controller if obj.zone is Zone.STACK else obj.owner
     return with_granted_types(state, card, pid)
 
@@ -732,7 +727,12 @@ def _compute(state: GameState, oid: int) -> Characteristics:
         subtypes = {sub for sub in subtypes if subtype_survives(sub, types)}
 
     if not obj.on_battlefield and not obj.face_down:
-        # Layer 4 for a card that is not a permanent: "the same is true for
+        # Layer 4 for a card that is not a permanent. Its own CDAs first
+        # (613.3): a changeling card is every creature type wherever it is
+        # (604.3), and nothing off the battlefield takes that away. On the
+        # battlefield the same `add_subtype` static applies it below.
+        subtypes |= card.cda_subtypes
+        # Then the grants: "the same is true for
         # creature spells you control and creature cards you own that aren't
         # on the battlefield" (Maskwood Nexus). The one static that reaches
         # past the battlefield, matched on the printed face so no other
@@ -2996,6 +2996,8 @@ def _matches_printed(
     added_subtypes: tuple[str, ...] = (),
     text_changes: tuple[tuple[str, str], ...] = (),
     x: int = 0,
+    *,
+    cdas: bool = True,
 ) -> bool:
     """The half of a static filter that reads the printed card face.
 
@@ -3019,7 +3021,19 @@ def _matches_printed(
     static filter in the game would still see the old one, so New Blood would
     convert a creature that no Vampire lord could find: the card would look
     implemented and do almost nothing.
+
+    The face's own characteristic-defining subtypes (`CardDef.cda_subtypes`)
+    are read as printed, because 604.3 and 613.3 make them exactly that: a
+    changeling is every creature type in every zone, applied first in layer 4,
+    so "Elemental spells you cast cost {1} less", a grant to "Elemental spells"
+    and an Elemental lord's anthem all see one. They sit beside the printed
+    line, outside the text changes: changeling names no creature type for New
+    Blood to rewrite. ``cdas=False`` is for a face that already holds derived
+    subtypes (`_matches_wherever`'s ``derived`` and layer-4 readings), where a
+    later effect -- "it becomes a Frog" -- may have replaced them.
     """
+    if cdas and card.cda_subtypes:
+        added_subtypes = (*added_subtypes, *card.cda_subtypes)
     # "**Artifact cards and red creature cards** in your hand have warp {2}{R}"
     # -- Tannuk, Steadfast Second. A disjunction, and the only way to say one
     # here: every other key below is ANDed, so the two printed shapes written
@@ -3035,7 +3049,8 @@ def _matches_printed(
     # answers the union first, with board state, and never reaches this.
     # `SPELL_FILTER_KEYS` does not carry it.
     if (branches := selector.get("any_of")) is not None and not any(
-        _matches_printed(card, branch, added_subtypes, text_changes) for branch in branches
+        _matches_printed(card, branch, added_subtypes, text_changes, cdas=False)
+        for branch in branches
     ):
         return False
     types = selector.get("types")
@@ -3533,7 +3548,7 @@ def _matches_wherever(
             keywords=c.keywords,
             colors=c.colors,
         )
-        if not _matches_printed(face, selector):
+        if not _matches_printed(face, selector, cdas=False):
             return False
         size = (c.power, c.toughness)
     else:
@@ -3573,9 +3588,15 @@ def _matches_wherever(
                 subtypes=layer4.subtypes,
                 supertypes=layer4.supertypes,
             )
-            matched = _matches_printed(card, selector)
+            matched = _matches_printed(card, selector, cdas=False)
         else:
-            matched = _matches_printed(card, selector, recorded_subtypes(obj), obj.text_changes)
+            matched = _matches_printed(
+                card,
+                selector,
+                recorded_subtypes(obj),
+                obj.text_changes,
+                cdas=not obj.face_down,
+            )
         if not matched:
             return False
         size = None

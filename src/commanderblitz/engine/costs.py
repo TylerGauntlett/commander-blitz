@@ -166,7 +166,7 @@ def spell_purpose(
     return SpendPurpose(
         kind=CAST,
         names=frozenset(
-            t.lower() for t in (*card.types, *card.subtypes, *card.supertypes)
+            t.lower() for t in (*card.types, *card.subtypes, *card.cda_subtypes, *card.supertypes)
         ),
         mana_value=card.mana_value,
         x_in_mana_cost=card.mana_cost.x_count > 0,
@@ -208,7 +208,7 @@ def ability_purpose(state: GameState, oid: int) -> SpendPurpose:
         names = (*c.types, *c.subtypes, *c.supertypes)
         colors = c.colors
     else:
-        names = (*card.types, *card.subtypes, *card.supertypes)
+        names = (*card.types, *card.subtypes, *card.cda_subtypes, *card.supertypes)
         colors = card.colors
     # The cost predicates are answered here too, off the printed face, rather
     # than left `None`. A source has a mana value and a printed cost whether or
