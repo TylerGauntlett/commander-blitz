@@ -165549,6 +165549,56 @@
       "abilities": [
         {
           "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{W}{U}{B}{R}{G}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "mana_restriction": {
+            "generic": false
+          },
+          "text": "{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs."
+        }
+      ],
+      "color_identity": [
+        "B",
+        "G",
+        "R",
+        "U",
+        "W"
+      ],
+      "colors": [
+        "G",
+        "R"
+      ],
+      "companion": "No card in your starting deck has more than one of the same mana symbol in its mana cost.",
+      "id": "jegantha_the_wellspring",
+      "mana_cost": "{4}{R/G}",
+      "name": "Jegantha, the Wellspring",
+      "oracle_text": "Companion — No card in your starting deck has more than one of the same mana symbol in its mana cost. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\n{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.",
+      "power": 5,
+      "source": "auto",
+      "subtypes": [
+        "Elemental",
+        "Elk"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 5,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
+          "cost": {
             "mana": "{1}{W}"
           },
           "effects": [

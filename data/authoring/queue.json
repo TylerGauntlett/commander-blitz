@@ -144072,12 +144072,12 @@
     },
     "Jegantha, the Wellspring": {
       "edhrec_rank": 3861,
-      "gate": "template",
+      "gate": null,
       "name": "Jegantha, the Wellspring",
-      "reason": "no template for: Companion — No card in your starting deck has more than one of the same mana symbol in its",
+      "reason": "",
       "scryfall_id": "79ec30d9-daf7-4f1d-ac16-4d11e8160d97",
-      "source": "",
-      "status": "pending",
+      "source": "template:companion",
+      "status": "done",
       "wanted": true
     },
     "Jelenn Sphinx": {

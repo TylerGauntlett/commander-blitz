@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**556 cards** blocked by **461** capabilities.
+**555 cards** blocked by **459** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -158,7 +158,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [colored-cost-reduction](#colored-cost-reduction) | 1 | 1541 | static_effect |
 | [combat-damage-amount-binding](#combat-damage-amount-binding) | 1 | 8933 | value |
 | [combat-damage-to-own-owner](#combat-damage-to-own-owner) | 1 | 10812 | trigger_event |
-| [companion](#companion) | 1 | 3861 | engine |
 | [conditional-mana-ability](#conditional-mana-ability) | 1 | 180 | engine |
 | [conditional-play-exiled-with-source](#conditional-play-exiled-with-source) | 1 | 4225 | static_effect |
 | [conspire](#conspire) | 1 | 17639 | static_effect |
@@ -307,7 +306,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [look-at-top-attacking](#look-at-top-attacking) | 1 | 7846 | op |
 | [lose-the-game](#lose-the-game) | 1 | 1512 | op |
 | [mana-ability-leading-rider](#mana-ability-leading-rider) | 1 | 4080 | engine |
-| [mana-cant-pay-generic](#mana-cant-pay-generic) | 1 | 3861 | value |
 | [mana-doubling-replacement](#mana-doubling-replacement) | 1 | 1807 | replacement |
 | [mana-produced-color](#mana-produced-color) | 1 | 13900 | value |
 | [mana-restriction-cast-from-zone](#mana-restriction-cast-from-zone) | 1 | 9291 | engine |
@@ -3298,21 +3296,6 @@ Blocks **1** card.
 
 </details>
 
-## companion
-
-Blocks **1** card.
-
-- **(engine)** the Companion keyword ability (702.139): a deckbuilding condition checked against the starting deck (here: no card's mana cost contains the same mana symbol more than once), a chosen-companion slot outside the game, and a special action, once per game, paying {3} at sorcery speed to put the companion into its owner's hand
-  <br>Why the existing vocabulary won't do: No card_level_cost_keys, card_level_rider_keys or keyword covers it: the deck validator has no companion condition, there is no outside-the-game zone, and no special action moves a card from outside the game to hand; moxfield import explicitly ignores companions
-
-<details><summary>Cards waiting on this</summary>
-
-- **Jegantha, the Wellspring** (rank 3861) — `jegantha_the_wellspring`
-  - Companion — No card in your starting deck has more than one of the same mana symbol in its mana cost. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)
-  - {T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.
-
-</details>
-
 ## conditional-mana-ability
 
 Blocks **1** card.
@@ -5418,21 +5401,6 @@ Blocks **1** card.
 
 - **Empowered Autogenerator** (rank 4080) — `empowered_autogenerator`
   - {T}: Put a charge counter on this artifact. Add X mana of any one color, where X is the number of charge counters on this artifact.
-
-</details>
-
-## mana-cant-pay-generic
-
-Blocks **1** card.
-
-- **(value)** a mana_restriction (or add_mana rider) that forbids the produced mana from paying the generic portion of any cost while still letting it pay coloured, hybrid and other non-generic pips of spells, abilities and other payments
-  <br>Why the existing vocabulary won't do: mana_restriction (engine/mana.py compile_restriction) restricts by what is being paid for -- cast / activate / other, filtered by spell types, mana value or X -- never by which pip of the cost the mana pays, so the generic-versus-coloured split this sentence needs has no spelling; dropping it makes a strictly better card
-
-<details><summary>Cards waiting on this</summary>
-
-- **Jegantha, the Wellspring** (rank 3861) — `jegantha_the_wellspring`
-  - Companion — No card in your starting deck has more than one of the same mana symbol in its mana cost. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)
-  - {T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.
 
 </details>
 
