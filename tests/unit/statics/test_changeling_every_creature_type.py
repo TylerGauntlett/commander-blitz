@@ -225,6 +225,24 @@ class TestTheTemplates:
         [effect] = produced[1]["effects"]
         assert effect["subtypes"] == ALL_CREATURE_TYPES
 
+    @staticmethod
+    def _animated(subtype: str) -> str:
+        return (
+            f"{{1}}: This land becomes a 2/2 {subtype} creature with all creature types "
+            "until end of turn. It's still a land."
+        )
+
+    def test_a_named_creature_type_is_already_among_them(self):
+        produced = _translate_line(self._animated("Elf"), is_spell=False)
+
+        assert produced is not None
+        [effect] = produced[1]["effects"]
+        assert effect["subtypes"] == ALL_CREATURE_TYPES
+
+    def test_a_named_subtype_that_is_no_creature_type_is_refused(self):
+        """Every creature type has no room for Forest, so the template declines."""
+        assert _translate_line(self._animated("Forest"), is_spell=False) is None
+
 
 class TestChooseACreatureType:
     """`choose_type`'s options are the pool's creature types, and only those."""
