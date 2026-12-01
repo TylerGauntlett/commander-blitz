@@ -14972,12 +14972,12 @@
     },
     "Ashling, the Limitless": {
       "edhrec_rank": 5749,
-      "gate": "template",
+      "gate": null,
       "name": "Ashling, the Limitless",
-      "reason": "no template for: Elemental permanent spells you cast from your hand gain evoke {4} as you cast them",
+      "reason": "",
       "scryfall_id": "5924c01f-2815-4e37-b700-3ba6cc81e0e4",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": true
     },
     "Ashmouth Hound": {

@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**558 cards** blocked by **463** capabilities.
+**557 cards** blocked by **462** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -267,7 +267,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [fully-unlock-room](#fully-unlock-room) | 1 | 3452 | trigger_event |
 | [goad-while-source-on-battlefield](#goad-while-source-on-battlefield) | 1 | 13656 | op |
 | [gold-token](#gold-token) | 1 | 705 | token |
-| [grant-evoke](#grant-evoke) | 1 | 5749 | static_effect |
 | [grant-exiled-abilities-by-counter](#grant-exiled-abilities-by-counter) | 1 | 9571 | static_effect |
 | [grant-exiled-triggered-abilities](#grant-exiled-triggered-abilities) | 1 | 20131 | static_effect |
 | [grantable-player-statics](#grantable-player-statics) | 1 | 3589 | static_effect |
@@ -4851,20 +4850,6 @@ Blocks **1** card.
 
 - **Curse of Opulence** (rank 705) — `curse_of_opulence`
   - Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same.
-
-</details>
-
-## grant-evoke
-
-Blocks **1** card.
-
-- **(static_effect)** a static that grants evoke with a fixed mana price ({4}) to permanent spells you cast from your hand matching a spell filter (subtypes Elemental): an extra alternative cast line paying that mana, after which the permanent is sacrificed when it enters (702.74a), the same rider the card-level 'evoke' key gives a printed evoke card
-  <br>Why the existing vocabulary won't do: The card-level 'evoke' key only covers a card's own printed evoke. 'granted_alternative_cost' is the closest static but the loader allows only pay_energy/pay_life prices and it carries no sacrifice-on-enter rider; 'grant_blitz' and 'grant_warp' are the analogous granted-cost statics for other mechanics, but there is no grant_evoke
-
-<details><summary>Cards waiting on this</summary>
-
-- **Ashling, the Limitless** (rank 5749) — `ashling_the_limitless`
-  - Elemental permanent spells you cast from your hand gain evoke {4} as you cast them. (If you cast a spell for its evoke cost, it's sacrificed when it enters.)
 
 </details>
 

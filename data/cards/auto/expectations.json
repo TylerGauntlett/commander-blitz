@@ -1619,6 +1619,13 @@
     },
     "zone": "battlefield"
   },
+  "ashling_the_limitless": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "ashling_the_pilgrim": {
     "battlefield_count": 33,
     "zone": "battlefield"

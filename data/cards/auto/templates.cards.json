@@ -18897,6 +18897,127 @@
     {
       "abilities": [
         {
+          "affects_player": "you",
+          "affects_spells": {
+            "controller": "you",
+            "not_types": [
+              "Instant",
+              "Sorcery"
+            ],
+            "subtypes": [
+              "Elemental"
+            ]
+          },
+          "effect": "grant_evoke",
+          "evoke_cost": "{4}",
+          "kind": "static",
+          "text": "Elemental permanent spells you cast from your hand gain evoke {4} as you cast them."
+        },
+        {
+          "effects": [
+            {
+              "as": "ashling_token",
+              "controller": "you",
+              "objects": {
+                "binding": "subject"
+              },
+              "op": "copy_permanent"
+            },
+            {
+              "duration": "until_end_of_turn",
+              "keywords": [
+                "haste"
+              ],
+              "objects": {
+                "binding": "ashling_token",
+                "count": "all"
+              },
+              "op": "grant_keyword"
+            },
+            {
+              "effects": [
+                {
+                  "condition": {
+                    "exists": {
+                      "binding": "ashling_token",
+                      "zone": "battlefield"
+                    }
+                  },
+                  "op": "if",
+                  "then": [
+                    {
+                      "effects": [],
+                      "else": [
+                        {
+                          "objects": {
+                            "binding": "ashling_token",
+                            "count": "all",
+                            "zone": "battlefield"
+                          },
+                          "op": "sacrifice"
+                        }
+                      ],
+                      "op": "may",
+                      "pay": {
+                        "mana": "{W}{U}{B}{R}{G}"
+                      },
+                      "player": "you",
+                      "prompt": "Pay {W}{U}{B}{R}{G} to keep the token?"
+                    }
+                  ]
+                }
+              ],
+              "op": "delay",
+              "step": "end_step",
+              "text": "At the beginning of your next end step, sacrifice it unless you pay {W}{U}{B}{R}{G}.",
+              "your_turn": true
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever you sacrifice a nontoken Elemental, create a token that's a copy of it. The token gains haste until end of turn. At the beginning of your next end step, sacrifice it unless you pay {W}{U}{B}{R}{G}.",
+          "trigger": {
+            "controller": "you",
+            "event": "sacrificed",
+            "filter": {
+              "is_token": false,
+              "subtypes": [
+                "Elemental"
+              ]
+            }
+          }
+        }
+      ],
+      "color_identity": [
+        "B",
+        "G",
+        "R",
+        "U",
+        "W"
+      ],
+      "colors": [
+        "R"
+      ],
+      "id": "ashling_the_limitless",
+      "mana_cost": "{2}{R}",
+      "name": "Ashling, the Limitless",
+      "oracle_text": "Elemental permanent spells you cast from your hand gain evoke {4} as you cast them. (If you cast a spell for its evoke cost, it's sacrificed when it enters.)\nWhenever you sacrifice a nontoken Elemental, create a token that's a copy of it. The token gains haste until end of turn. At the beginning of your next end step, sacrifice it unless you pay {W}{U}{B}{R}{G}.",
+      "power": 2,
+      "source": "auto",
+      "subtypes": [
+        "Elemental",
+        "Sorcerer"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 3,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
           "cost": {
             "mana": "{1}{R}"
           },
