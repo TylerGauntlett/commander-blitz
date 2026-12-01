@@ -321092,12 +321092,12 @@
     },
     "Wistfulness": {
       "edhrec_rank": 8680,
-      "gate": "template",
+      "gate": null,
       "name": "Wistfulness",
-      "reason": "no template for: When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchan",
+      "reason": "",
       "scryfall_id": "280eb666-e918-4640-9c43-19bc71af06b6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": true
     },
     "Wit's End": {

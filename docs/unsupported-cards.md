@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**555 cards** blocked by **460** capabilities.
+**554 cards** blocked by **459** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -313,7 +313,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [mana-restriction-cost-contains-x](#mana-restriction-cost-contains-x) | 1 | 5017 | engine |
 | [mana-restriction-turn-face-up](#mana-restriction-turn-face-up) | 1 | 6766 | value |
 | [mana-spent-enters-with-counters](#mana-spent-enters-with-counters) | 1 | 2904 | engine |
-| [mana-spent-of-color](#mana-spent-of-color) | 1 | 8680 | value |
 | [mana-spent-to-activate](#mana-spent-to-activate) | 1 | 5966 | value |
 | [mana-spent-trigger-on-activation](#mana-spent-trigger-on-activation) | 1 | 4444 | trigger_event |
 | [mana-tap-trigger-damage-rider](#mana-tap-trigger-damage-rider) | 1 | 7929 | static_effect |
@@ -5502,21 +5501,6 @@ Blocks **1** card.
 
 - **Biophagus** (rank 2904) — `biophagus`
   - If this mana is spent to cast a creature spell, that creature enters with an additional +1/+1 counter on it.
-
-</details>
-
-## mana-spent-of-color
-
-Blocks **1** card.
-
-- **(value)** a value that counts how much mana of one given color was spent to cast an object (e.g. {"mana_spent_of_color": "G"}), read off the permanent in its own enters trigger, so a condition can test 'if {G}{G} was spent to cast it' as count of green mana spent >= 2
-  <br>Why the existing vocabulary won't do: mana_spent_of is the total amount of mana spent with no color breakdown; colors_of_mana_spent counts distinct colors (obj.colors_spent is a frozenset), so it cannot tell one green from two; mana_spent_from filters by the source permanent's types/name, not the color of the mana. The engine records no per-color amounts on the cast object
-
-<details><summary>Cards waiting on this</summary>
-
-- **Wistfulness** (rank 8680) — `wistfulness`
-  - When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.
-  - When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.
 
 </details>
 
