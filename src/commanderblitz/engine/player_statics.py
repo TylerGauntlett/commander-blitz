@@ -24,6 +24,7 @@ from .characteristics import (
     chars,
     compare_pt,
     is_chosen_player_spec,
+    off_battlefield_face,
     prevention_reaches,
     resolve_chosen_color_list,
     resolve_chosen_colors,
@@ -3887,63 +3888,114 @@ def player_counter_replacements(
     return out
 
 
+#: The keys a ``damage_source`` with ``any_zone`` may name beside
+#: ``controller`` and ``exclude_self``: the face `_matches_printed` reads, and
+#: nothing that only a permanent has. "A **Giant** source you control"
+#: (Calamity Bearer), "a **red** source you control" (Torbran), "sources you
+#: control **of the chosen type**" (Collective Inferno) -- each a quality the
+#: instant on the stack has as readily as the creature on the battlefield,
+#: where "tapped", "attached" or "entered this turn" would describe a
+#: permanent and nothing else. The loader refuses any other key beside it.
+DAMAGE_SOURCE_FACE_KEYS = frozenset(
+    {
+        "types",
+        "any_types",
+        "not_types",
+        "subtypes",
+        "not_subtypes",
+        "supertypes",
+        "not_supertypes",
+        "colors",
+        "min_colors",
+        "colorless",
+        "keywords",
+        "not_keywords",
+        "name",
+        "mana_cost",
+        "mana_value",
+    }
+)
+
+
+def _dealer_controlled(obj: GameObject, source_obj: GameObject, dealer: Mapping[str, Any]) -> bool:
+    """The ``controller`` and ``exclude_self`` half of an any-zone ``damage_source``.
+
+    Off the dealer's controller wherever it stands: a spell's is whoever cast
+    it, a permanent's whoever holds it now, an emblem's the player who has it
+    (114.2). "**Another** source you control" (Thor, Asgard's Avenger) leaves
+    the static's own permanent out: its abilities' damage is dealt by it, and
+    a burn spell never is.
+    """
+    if dealer.get("exclude_self") and obj.oid == source_obj.oid:
+        return False
+    if is_chosen_player_spec(dealer.get("controller")):
+        return source_obj.chosen_player is not None and obj.controller == source_obj.chosen_player
+    who = str(dealer.get("controller") or "you")
+    if who == "you":
+        return obj.controller == source_obj.controller
+    if who == "opponent":
+        return obj.controller != source_obj.controller
+    return True
+
+
 def _matches_damage_source(
     state: GameState,
     obj: GameObject,
     source_obj: GameObject,
     dealer: Mapping[str, Any],
-    *,
-    derived: bool = False,
 ) -> bool:
     """Does ``obj`` answer a damage static's ``damage_source``?
 
-    `_matches` everywhere else, with one widening: a filter naming **only**
-    ``controller`` is "a source you control" and is answered off the dealer's
-    controller in whatever zone it is standing.
+    Two readings, and the printed noun picks between them (109.2, 109.5).
 
-    That distinction is the printed one. 109.5's "a source you control" covers
-    the instant on the stack, the token, the ability -- anything that can deal
-    damage -- while "equipped creature", "another creature", "a creature you
-    control that entered this turn" all name characteristics, and only a
-    permanent has those. `_matches` refuses anything off the battlefield by
-    construction, so it answers the second kind exactly and the first kind not
-    at all: Twinflame Tyrant and Fiery Emancipation are about burn spells
-    first and creatures second, and `op_damage`'s dealer for a burn spell is
-    the resolving *spell* object.
+    **A source**, in any zone. "A source you control" covers the instant on
+    the stack, the token, the ability -- anything that can deal damage -- and
+    `op_damage`'s dealer for a burn spell is the resolving *spell* object.
+    Twinflame Tyrant and Fiery Emancipation are about burn spells first and
+    creatures second. A filter naming **only** ``controller`` (and
+    ``exclude_self``) says it by its shape; a filter that also names a quality
+    of the source -- "a **Giant** source", "a **red** source", "sources ...
+    **of the chosen type**" -- says it with ``any_zone``, and its quality is
+    read off the source's current characteristics wherever it stands: `chars`
+    for a permanent, so a changeling and a creature granted the type (Arcane
+    Adaptation, Maskwood Nexus, "it becomes a Dragon") count, and
+    `off_battlefield_face` for anything else, so a Kindred instant of the
+    chosen type doubles from the stack, changeling CDA and off-battlefield
+    type grants included. A face-down spell shows no name, colour or
+    creature type, so it matches no quality.
 
-    Keyed on the filter's shape rather than a new key, because the shape
-    already says it: the moment a card names a type, a zone, an attachment or
-    any other characteristic it is describing a permanent and wants the
-    permanent reading. ``exclude_self`` beside ``controller`` keeps the
-    any-zone reading: "another source you control" is still "a source".
+    **A permanent**, everywhere else: "equipped creature", "another
+    creature", "a Lizard you control" all name a permanent (109.2), and
+    `_matches` refuses anything off the battlefield by construction, so it
+    answers them exactly. Read with ``derived`` -- the characteristics the
+    dealer has *now*, after every layer -- because no layer reads damage,
+    so asking `chars` here is no loop: "if a creature would deal damage"
+    asks about a creature-land that is animated and not about one that is
+    not.
 
-    An **empty** filter is not this -- ``{}`` falls through to `_matches`,
-    where the default ``controller: "you"`` makes it "a permanent you control".
-
-    ``derived`` is `_matches`' own: the characteristics the dealer has *now*,
-    after every layer. `replace_damage` reads the printed face;
-    `prevented_player_damage` reads the derived one, because "if a creature
-    would deal damage to you" asks about a creature-land that is animated and
-    not about one that is not.
+    An **empty** filter is neither widened shape -- ``{}`` falls through to
+    `_matches`, where the default ``controller: "you"`` makes it "a permanent
+    you control".
     """
-    if "controller" in dealer and set(dealer) <= {"controller", "exclude_self"}:
-        # "**Another** source you control" (Thor, Asgard's Avenger) is the same
-        # any-zone reading with the static's own permanent left out: its
-        # abilities' damage is dealt by it, and a burn spell never is.
-        if dealer.get("exclude_self") and obj.oid == source_obj.oid:
+    if dealer.get("any_zone") or (
+        "controller" in dealer and set(dealer) <= {"controller", "exclude_self"}
+    ):
+        if not _dealer_controlled(obj, source_obj, dealer):
             return False
-        if is_chosen_player_spec(dealer.get("controller")):
-            return (
-                source_obj.chosen_player is not None
-                and obj.controller == source_obj.chosen_player
+        face_filter = {k: v for k, v in dealer.items() if k in DAMAGE_SOURCE_FACE_KEYS}
+        if not face_filter:
+            return True
+        if obj.on_battlefield:
+            return _matches(
+                state, obj, source_obj, {**face_filter, "controller": "any"}, derived=True
             )
-        who = str(dealer.get("controller") or "you")
-        if who == "you":
-            return obj.controller == source_obj.controller
-        if who == "opponent":
-            return obj.controller != source_obj.controller
-        return True
-    return _matches(state, obj, source_obj, dealer, derived=derived)
+        if obj.face_down:
+            return False
+        face_filter = resolve_chosen_colors(
+            resolve_chosen_subtypes(face_filter, source_obj), source_obj
+        )
+        return _matches_printed(off_battlefield_face(state, obj), face_filter, cdas=False)
+    return _matches(state, obj, source_obj, dealer, derived=True)
 
 
 def _damage_replacements(
@@ -4168,9 +4220,7 @@ def prevented_player_damage(
         dealer = static.get("damage_source")
         if dealer is not None:
             obj = state.objects.get(source_oid) if source_oid is not None else None
-            if obj is None or not _matches_damage_source(
-                state, obj, source_obj, dealer, derived=True
-            ):
+            if obj is None or not _matches_damage_source(state, obj, source_obj, dealer):
                 continue
         total += max(0, _static_value(state, static.get("amount"), source_obj))
     return total

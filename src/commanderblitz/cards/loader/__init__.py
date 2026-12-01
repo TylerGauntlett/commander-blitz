@@ -77,6 +77,7 @@ from commanderblitz.engine.mana import (
     parse_mana_production,
 )
 from commanderblitz.engine.objects import TIME_COUNTER
+from commanderblitz.engine.player_statics import DAMAGE_SOURCE_FACE_KEYS
 from commanderblitz.engine.sagas import LORE, SAGA
 from commanderblitz.engine.structs import CONVOKED_BINDING
 from commanderblitz.engine.triggers import (
@@ -5319,6 +5320,48 @@ def _validate_add_mana_on_tap(model: AbilityModel, where: str) -> None:
         raise DslError(f"{where}.add_mana: {model.add_mana!r} adds no mana")
 
 
+def _validate_damage_source(dealer: Mapping[str, Any], where: str) -> None:
+    """A damage static's ``damage_source``: a permanent's filter, or a source's.
+
+    Without ``any_zone`` it is the static filter language and describes a
+    permanent (109.2) -- "equipped creature", "a creature you control" --
+    unless it names only ``controller`` and ``exclude_self``, which is "a
+    source you control" in any zone (`player_statics._matches_damage_source`).
+
+    ``any_zone: true`` is the printed word **source** beside a quality: "a
+    **Giant** source you control" (Calamity Bearer), "a **red** source you
+    control" (Torbran), "sources you control **of the chosen type**"
+    (Collective Inferno). The quality is read off the source's current
+    characteristics in whatever zone it deals damage from, so only the keys a
+    card face has may stand beside it (`DAMAGE_SOURCE_FACE_KEYS`); "tapped",
+    "attached" or "entered this turn" describe a permanent, and on a spell
+    they would be a filter that silently matched nothing or everything.
+    """
+    unknown = set(dealer) - STATIC_FILTER_KEYS - {"any_zone"}
+    if unknown:
+        raise DslError(
+            f"{where}.damage_source: static filters may only read printed "
+            f"characteristics; unsupported keys {sorted(unknown)}"
+        )
+    if "any_zone" not in dealer:
+        return
+    if dealer["any_zone"] is not True:
+        raise DslError(
+            f"{where}.damage_source.any_zone: only true -- \"a source\" in any "
+            f"zone; leave it out for a permanent"
+        )
+    permanent_only = set(dealer) - DAMAGE_SOURCE_FACE_KEYS - {
+        "any_zone",
+        "controller",
+        "exclude_self",
+    }
+    if permanent_only:
+        raise DslError(
+            f"{where}.damage_source: 'any_zone' reads a source's face in any "
+            f"zone, and {sorted(permanent_only)} describe only a permanent"
+        )
+
+
 def _validate_static_subtypes(model: AbilityModel, where: str) -> None:
     """A static's ``subtypes`` list: literal names, plus the one dynamic leaf.
 
@@ -5574,12 +5617,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
                     f"damage to a player -- it needs 'affects_player' and no "
                     f"'affects'"
                 )
-            unknown = set(model.damage_source) - STATIC_FILTER_KEYS
-            if unknown:
-                raise DslError(
-                    f"{where}.damage_source: static filters may only read printed "
-                    f"characteristics; unsupported keys {sorted(unknown)}"
-                )
+            _validate_damage_source(model.damage_source, where)
         if model.counter is not None:
             # "Prevent that damage and put that many +1/+1 counters on it"
             # (Panther Habit). Only on the total shield: absorb N prevents part
@@ -6972,12 +7010,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
         # damage event is dealt to a player and a permanent, so ANDing them
         # would double nothing at all.
         if model.damage_source is not None:
-            unknown = set(model.damage_source) - STATIC_FILTER_KEYS
-            if unknown:
-                raise DslError(
-                    f"{where}.damage_source: static filters may only read printed "
-                    f"characteristics; unsupported keys {sorted(unknown)}"
-                )
+            _validate_damage_source(model.damage_source, where)
     elif (
         model.damage_multiplier is not None
         or model.damage_addend is not None

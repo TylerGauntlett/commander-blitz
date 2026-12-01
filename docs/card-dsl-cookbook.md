@@ -7584,8 +7584,9 @@ Per event and never a pool, exactly as absorb is: every hit to the seat loses
 N, a hit of N or less is gone, and two shields add. `damage_source` is
 `replace_damage`'s dealer filter, read on the dealer's **current**
 characteristics (a crewed Vehicle is a creature, an uncrewed one is not), and a
-filter naming only `controller` reaches a spell on the stack, which is the
-Herb's "a source". Omitted, every source. `player_statics.prevented_player_damage`
+filter naming only `controller`, or one with `any_zone`, reaches a spell on the
+stack, which is the Herb's "a source" (see
+[card-dsl.md](card-dsl.md#damage-multiplied-on-the-way-out)). Omitted, every source. `player_statics.prevented_player_damage`
 answers it and `primitives.damage_player` reads it after the all-or-nothing
 preventions and before the damage multiplier — the order the protected player
 would choose.

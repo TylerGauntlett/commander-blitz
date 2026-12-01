@@ -4317,6 +4317,12 @@ card's own owner's copy of that zone.
   "damage_source": { "controller": "you", "exclude_self": true },
   "affects_player": "opponent",
   "affects": { "controller": "opponent" } }
+
+// Collective Inferno: "double all damage that sources you control of the
+//  chosen type would deal" -- a source, with a quality, in any zone
+{ "effect": "replace_damage", "damage_multiplier": 2,
+  "damage_source": { "any_zone": true, "controller": "you",
+                     "subtypes": [{ "chosen_type_of": "self" }] } }
 ```
 
 **Two axes, one per static.** `damage_multiplier` is "double that damage" (2 or
@@ -4379,20 +4385,35 @@ Dropping the pair instead is the loud version of the same mistake: Twinflame
 Tyrant without them is Furnace of Rath restricted to your sources, doubling your
 own sweeper onto your own board and your own painland's ping onto you.
 
-**"A source you control" is not "a permanent you control."** 109.5's source of
-damage is the instant on the stack as readily as the creature on the
-battlefield, and for a burn spell the dealer `op_damage` passes down *is* the
-resolving spell object. The static filter language refuses anything off the
-battlefield by construction, so the widening is keyed on the filter's shape
-rather than a new key: a `damage_source` naming **only** `controller` is
-answered off the dealer's controller in whatever zone it stands, and the moment
-a card names a type, an attachment or any other characteristic it is describing
-a permanent and gets the permanent reading. `exclude_self` beside `controller`
-keeps the widened reading — Thor's "**another** source you control" is still a
-source in any zone, and only the static's own permanent is left out. The Flail's
-"another **creature**" and the Tyrant's "a **source** you control" are different
-sentences, and the filters say so. An *empty* `damage_source` is not the widened shape — `{}` keeps
-the default `controller: "you"` and so means "a permanent you control".
+**"A source" is not "a permanent."** 109.5's source of damage is the instant
+on the stack as readily as the creature on the battlefield, and for a burn
+spell the dealer `op_damage` passes down *is* the resolving spell object; while
+109.2 makes "a creature", "a Goblin", "equipped creature" with no "source",
+"spell" or "card" a permanent. `damage_source` has two readings, and the
+printed noun picks:
+
+| `damage_source` | reads | the sentence | witness |
+| --- | --- | --- | --- |
+| only `controller` (and `exclude_self`) | the dealer's controller, any zone | "a source you control", "**another** source you control" | Twinflame Tyrant, Thor |
+| `any_zone: true` beside a quality | the controller and the dealer's current face, any zone | "a **Giant** source", "a **red** source", "sources … **of the chosen type**" | Calamity Bearer, Torbran, Collective Inferno |
+| anything else | a permanent, after every layer | "equipped creature", "another creature", "a Lizard you control" | Inquisitor's Flail, Valley Flamecaller |
+
+A source's quality is read off its **current** characteristics wherever it
+deals from: `chars` for a permanent, so a changeling and a creature granted the
+type (Arcane Adaptation, Maskwood Nexus, "it becomes a Dragon") count; and the
+card's off-battlefield face for anything else — its changeling CDA (604.3) and
+the type grants that reach past the battlefield — so a Kindred instant of the
+chosen type doubles from the stack. A face-down spell shows no quality and
+matches none. "You control" is the spell's controller on the stack and the
+player who has an emblem. Beside `any_zone` the loader takes only the keys a
+card face has (`player_statics.DAMAGE_SOURCE_FACE_KEYS`) plus `controller` and
+`exclude_self`, and refuses `tapped`, `attached` and the rest that describe only
+a permanent; `any_zone` is only ever `true`. The near miss is the same filter
+without it: "a Goblin you control" adds to the Goblin creature and not to the
+Kindred Goblin instant, which is not a Goblin permanent.
+
+An *empty* `damage_source` is neither widened shape — `{}` keeps the default
+`controller: "you"` and so means "a permanent you control".
 
 Read in `primitives.damage_permanent` and `primitives.damage_player`, the two
 points every damage passes through, so deathtouch marks the doubled number,

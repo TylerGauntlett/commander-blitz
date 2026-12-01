@@ -1,0 +1,117 @@
+{
+  "_comment": "Shapes for tests/unit/damage/test_damage_source_creature_type.py. t_dsct_inferno is Collective Inferno's three lines; t_dsct_goblin a Goblin creature; t_dsct_goblin_bolt a Kindred Goblin instant and t_dsct_changeling_bolt a Kindred changeling instant (narrowed to Goblin and Elf), each burning a player from the stack; t_dsct_flamecaller names a Goblin *permanent* (no any_zone), the near miss; t_dsct_torbran is the colour witness, a red source in any zone.",
+  "cards": [
+    {
+      "id": "t_dsct_inferno",
+      "name": "Test Collective Inferno",
+      "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAs this enchantment enters, choose a creature type.\nDouble all damage that sources you control of the chosen type would deal.",
+      "mana_cost": "{3}{R}{R}",
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "types": ["Enchantment"],
+      "pay_generic_with": "tap_creatures",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "As this enchantment enters, choose a creature type.",
+          "trigger": {"event": "self_enters", "source": "self"},
+          "effects": [{"op": "choose_type", "prompt": "Choose a creature type"}]
+        },
+        {
+          "kind": "static",
+          "text": "Double all damage that sources you control of the chosen type would deal.",
+          "effect": "replace_damage",
+          "damage_multiplier": 2,
+          "damage_source": {
+            "any_zone": true,
+            "controller": "you",
+            "subtypes": [{"chosen_type_of": "self"}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "t_dsct_goblin",
+      "name": "Test Inferno Goblin",
+      "oracle_text": "",
+      "mana_cost": "{1}{R}",
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "types": ["Creature"],
+      "subtypes": ["Goblin"],
+      "power": 2,
+      "toughness": 2
+    },
+    {
+      "id": "t_dsct_goblin_bolt",
+      "name": "Test Goblin Bolt",
+      "oracle_text": "Test Goblin Bolt deals 3 damage to target player.",
+      "mana_cost": "{R}",
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "types": ["Kindred", "Instant"],
+      "subtypes": ["Goblin"],
+      "targets": [{"id": "t1", "kind": "player", "count": 1, "selector": {}}],
+      "spell_effects": [{"op": "damage", "target": "t1", "amount": {"const": 3}}]
+    },
+    {
+      "id": "t_dsct_changeling_bolt",
+      "name": "Test Changeling Bolt",
+      "oracle_text": "Changeling (This card is every creature type.)\nTest Changeling Bolt deals 2 damage to target player.",
+      "mana_cost": "{R}",
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "types": ["Kindred", "Instant"],
+      "subtypes": ["Shapeshifter"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Changeling (This card is every creature type.)",
+          "effect": "add_subtype",
+          "affects": {"self_only": true},
+          "subtypes": ["Goblin", "Elf"]
+        }
+      ],
+      "targets": [{"id": "t1", "kind": "player", "count": 1, "selector": {}}],
+      "spell_effects": [{"op": "damage", "target": "t1", "amount": {"const": 2}}]
+    },
+    {
+      "id": "t_dsct_flamecaller",
+      "name": "Test Goblin Flamecaller",
+      "oracle_text": "If a Goblin you control would deal damage to a permanent or player, it deals that much damage plus 1 instead.",
+      "mana_cost": "{2}{R}",
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "types": ["Enchantment"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "If a Goblin you control would deal damage to a permanent or player, it deals that much damage plus 1 instead.",
+          "effect": "replace_damage",
+          "damage_addend": 1,
+          "damage_source": {"controller": "you", "subtypes": ["Goblin"]}
+        }
+      ]
+    },
+    {
+      "id": "t_dsct_torbran",
+      "name": "Test Red Thane",
+      "oracle_text": "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
+      "mana_cost": "{1}{R}{R}{R}",
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "types": ["Enchantment"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
+          "effect": "replace_damage",
+          "damage_addend": 2,
+          "damage_source": {"any_zone": true, "controller": "you", "colors": ["R"]},
+          "affects_player": "opponent",
+          "affects": {"controller": "opponent"}
+        }
+      ]
+    }
+  ]
+}
