@@ -19,6 +19,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
+from ..characteristics import chars, off_battlefield_face
+from ..enums import SUBTYPE_CLASS
 from ..errors import DslError
 from .context import EffectContext
 from .selectors import matches, resolve_pool, validate_selector
@@ -30,6 +32,82 @@ if TYPE_CHECKING:  # pragma: no cover
 #: battlefield half is always "you control", and the hand half is always the
 #: beholder's own hand. ``count`` is how many are beheld, not a filter.
 IMPLIED_KEYS = frozenset({"zone", "controller", "count"})
+
+#: The one axis a ``choose_type`` cost chooses on. "Choose a creature type
+#: and behold two creatures of that type" is the only printing.
+CHOOSE_TYPE_AXES = ("creature_type",)
+
+#: The selector entry a ``choose_type`` cost's behold names its type with --
+#: the same spelling every other "of the chosen type" reader uses.
+CHOSEN_TYPE_ENTRY = {"chosen_type_of": "self"}
+
+
+def names_chosen_type(selector: Mapping[str, Any]) -> bool:
+    """Is this behold selector's ``subtypes`` exactly "the chosen type"?"""
+    entries = selector.get("subtypes")
+    return (
+        isinstance(entries, list | tuple)
+        and len(entries) == 1
+        and isinstance(entries[0], Mapping)
+        and dict(entries[0]) == CHOSEN_TYPE_ENTRY
+    )
+
+
+def with_chosen_type(selector: Mapping[str, Any], creature_type: str) -> dict[str, Any]:
+    """The behold selector with the type chosen while paying written in.
+
+    Substituted literally rather than left for `resolve_chosen_subtypes`,
+    because that reads the *source's* `chosen_type`, and while the cost is
+    being paid the source is a spell that has chosen nothing yet -- the choice
+    lives on the stack item until the spell resolves.
+    """
+    return {**selector, "subtypes": [creature_type]}
+
+
+def _subtypes(state: GameState, oid: int) -> frozenset[str]:
+    """The subtypes `selectors.matches` tests a behold candidate's against:
+    derived on the battlefield, the face the type grants leave in a hand."""
+    obj = state.objects[oid]
+    if obj.on_battlefield:
+        return chars(state, oid).subtypes
+    return frozenset(off_battlefield_face(state, obj).subtypes)
+
+
+def chosen_type_counts(
+    state: GameState, pid: int, selector: Mapping[str, Any], source_oid: int | None
+) -> dict[str, int]:
+    """For each creature type, how many objects a ``choose_type`` behold of
+    that type could take: `behold_pool` with the chosen-type entry left out,
+    counted by each candidate's creature types.
+
+    One walk of the pool rather than one `behold_pool` per type in the game:
+    legality asks this on every cast line, and a changeling alone is a
+    candidate for every creature type there is. Exact, because the selector
+    with a type written in is the selector without one plus that type as an
+    any-of, and the subtypes counted are the ones `matches` reads.
+    """
+    base = {k: v for k, v in selector.items() if k != "subtypes"}
+    counts: dict[str, int] = {}
+    for oid in behold_pool(state, pid, base, source_oid, exclude_source=True):
+        for sub in _subtypes(state, oid):
+            if SUBTYPE_CLASS.get(sub, "Creature") == "Creature":
+                counts[sub] = counts.get(sub, 0) + 1
+    return counts
+
+
+def payable_types(
+    state: GameState, pid: int, selector: Mapping[str, Any], source_oid: int | None
+) -> list[str]:
+    """The creature types a ``choose_type`` behold could be paid with, sorted.
+
+    Only these are offered: 601.2h lets a player begin paying only a cost they
+    can pay, and a type with too few creatures would be a choice that leaves
+    the cast unpayable halfway through.
+    """
+    need = behold_count(selector)
+    return sorted(
+        t for t, n in chosen_type_counts(state, pid, selector, source_oid).items() if n >= need
+    )
 
 
 def behold_pool(

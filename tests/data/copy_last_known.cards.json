@@ -1,0 +1,50 @@
+{
+  "_comment": "Shapes for tests/unit/copies/test_copy_last_known.py. t_clk_changeling is Omni-Changeling: a 0/0 that may enter as a copy of any creature, except it has changeling; changeling is reduced here to the Elemental type the trigger reads, printed and in the exception, as the real card is every creature type on both. t_clk_ashling is Ashling, the Limitless's second ability: whenever you sacrifice a nontoken Elemental, create a token that's a copy of it.",
+  "cards": [
+    {
+      "id": "t_clk_changeling",
+      "name": "Test Changeling",
+      "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it's an Elemental in addition to its other types.",
+      "mana_cost": "{3}",
+      "types": ["Creature"],
+      "subtypes": ["Shapeshifter", "Elemental"],
+      "power": 0,
+      "toughness": 0,
+      "colors": [],
+      "color_identity": [],
+      "replacements": [
+        {
+          "event": "self_enters_as_copy",
+          "copying": {"zone": "battlefield", "types": ["Creature"]},
+          "except_": {"add_subtypes": ["Elemental"]}
+        }
+      ]
+    },
+    {
+      "id": "t_clk_ashling",
+      "name": "Test Ashling",
+      "oracle_text": "Whenever you sacrifice a nontoken Elemental, create a token that's a copy of it.",
+      "mana_cost": "{2}{R}",
+      "types": ["Creature"],
+      "subtypes": ["Elemental", "Sorcerer"],
+      "power": 2,
+      "toughness": 3,
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "Whenever you sacrifice a nontoken Elemental, create a token that's a copy of it.",
+          "trigger": {
+            "event": "sacrificed",
+            "controller": "you",
+            "filter": {"is_token": false, "subtypes": ["Elemental"]}
+          },
+          "effects": [
+            {"op": "copy_permanent", "objects": {"binding": "subject"}, "controller": "you"}
+          ]
+        }
+      ]
+    }
+  ]
+}

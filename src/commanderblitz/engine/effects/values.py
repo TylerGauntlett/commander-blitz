@@ -68,7 +68,7 @@ from ..characteristics import (
     min_count,
     min_life,
 )
-from ..enums import KEYWORD_COUNTERS, Keyword, Zone
+from ..enums import COLOR_ORDER, KEYWORD_COUNTERS, Keyword, Zone
 from ..errors import DslError
 from ..mana import origin_matches
 from ..objects import ANY_COUNTER_KIND, FINALITY, PLUS_ONE, SHIELD, STUN
@@ -84,6 +84,10 @@ from .selectors import (
     validate_players_with_poison,
     validate_selector,
 )
+
+#: A colour letter's place in `GameObject.mana_spent_by_color`, which is in
+#: `COLOR_ORDER`. Its keys are what `mana_spent_of_color` accepts.
+COLOR_INDEX: dict[str, int] = {color.value: i for i, color in enumerate(COLOR_ORDER)}
 
 #: Every key that may appear at the top level of a value expression.
 VALUE_KEYS = frozenset(
@@ -442,6 +446,12 @@ VALUE_KEYS = frozenset(
         # matching a `paid_by`-style filter: `paid_by` itself only says whether
         # any did, over a set that holds one entry per source.
         "mana_spent_from",
+        # "When this creature enters, **if {G}{G} was spent to cast it**, …" --
+        # Wistfulness, and Shadowmoor's "if {R}{R} was spent" cards. How many
+        # units of one colour the cast's payment held, generic part included.
+        # `colors_of_mana_spent` reads a set and cannot tell one green from
+        # two; `mana_spent_of` is the total of every colour.
+        "mana_spent_of_color",
         #: "…the number of colors in your commanders' color identity". A deck
         #: fact rather than a board one, so it is the same number wherever the
         #: commander currently is.
@@ -626,6 +636,14 @@ def evaluate_value(ctx: EffectContext, expr: Any) -> int:
             1 for origin in obj.mana_spent_origins
             if origin_matches(origin, filt, obj.controller)
         )
+    if "mana_spent_of_color" in expr:
+        # Off the object that was cast, as the two leaves above are -- and
+        # through the permanent's departure, for an evoked creature whose
+        # sacrifice resolved first. See `GameObject.mana_spent_by_color`.
+        obj = ctx.state.objects.get(ctx.source_oid) if ctx.source_oid is not None else None
+        if obj is None:
+            return 0
+        return obj.mana_spent_by_color[COLOR_INDEX[expr["mana_spent_of_color"]]]
     if "mana_symbols" in expr:
         # Chroma. Read off the **printed** cost, which is what the keyword says
         # and also what makes it safe inside a static: a mana cost is a pipeline
@@ -2156,6 +2174,14 @@ def validate_value(expr: Any, where: str) -> None:
         validate_fraction(expr["fraction"], f"{where}.fraction")
     if "mana_spent_from" in expr:
         validate_mana_spent_from(expr["mana_spent_from"], f"{where}.mana_spent_from")
+    if "mana_spent_of_color" in expr and not (
+        isinstance(expr["mana_spent_of_color"], str) and expr["mana_spent_of_color"] in COLOR_INDEX
+    ):
+        raise DslError(
+            f"{where}.mana_spent_of_color: one colour letter of {sorted(COLOR_INDEX)}, "
+            f"got {expr['mana_spent_of_color']!r}; colorless is not a colour, and "
+            f"the total of every colour is mana_spent_of"
+        )
     for key in CHARACTERISTIC_OF_KEYS:
         if key in expr:
             validate_characteristic_ref(expr[key], f"{where}.{key}")

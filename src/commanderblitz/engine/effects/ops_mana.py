@@ -111,6 +111,18 @@ def op_add_mana(ctx: EffectContext, spec: Mapping[str, Any]):
     if not symbols:
         return None
     produced = parse_mana_production(symbols)
+    # "At the beginning of your first main phase, add {G} for each charge
+    # counter on this enchantment" -- Gardenize, Black Market. The `amount` a
+    # mana ability's solver scales by (`costs.mana_amount`), here on an ability
+    # that uses the stack and read as it resolves. Unread, the trigger added
+    # one {G} whatever the count, and none was the right answer at zero.
+    amount = spec.get("amount")
+    if amount is not None:
+        times = max(0, int(evaluate_value(ctx, amount)))
+        if times == 0:
+            return None
+        produced = tuple(n * times for n in produced)
+        symbols *= times
     for pid in select_players(ctx, spec.get("player", "you")):
         _give_mana(ctx, spec, pid, produced)
         ctx.state.emit(EventType.MANA_ADDED, player=pid, source=ctx.source_oid, mana=symbols)

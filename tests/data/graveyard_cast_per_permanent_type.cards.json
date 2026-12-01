@@ -1,0 +1,116 @@
+{
+  "_comment": "Shapes for tests/unit/casting/test_graveyard_cast_per_permanent_type.py. t_gpt_muldrotha is Muldrotha, the Gravetide's static pair: a land play and a permanent spell of each permanent type from your graveyard during your turn, each metered per_permanent_type. t_gpt_golem is an artifact creature (two types, one use), t_gpt_bear a creature, t_gpt_relic an artifact, t_gpt_charm an enchantment, t_gpt_shock an instant no permanent type covers, t_gpt_vault an artifact land that is played rather than cast. t_gpt_explorer plays an additional land each turn.",
+  "cards": [
+    {
+      "id": "t_gpt_muldrotha",
+      "name": "Test Gravetide",
+      "oracle_text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)",
+      "mana_cost": "{3}{B}{G}{U}",
+      "types": ["Creature"],
+      "supertypes": ["Legendary"],
+      "subtypes": ["Elemental", "Avatar"],
+      "power": 6,
+      "toughness": 6,
+      "colors": ["B", "G", "U"],
+      "color_identity": ["B", "G", "U"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard.",
+          "effect": "play_lands_from_graveyard",
+          "affects_player": "you",
+          "condition": { "is_your_turn": true },
+          "per_permanent_type": true
+        },
+        {
+          "kind": "static",
+          "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard.",
+          "effect": "cast_from_graveyard",
+          "affects_player": "you",
+          "affects_spells": { "any_types": ["Artifact", "Creature", "Enchantment", "Planeswalker", "Battle"] },
+          "condition": { "is_your_turn": true },
+          "per_permanent_type": true
+        }
+      ]
+    },
+    {
+      "id": "t_gpt_golem",
+      "name": "Test Gravetide Golem",
+      "oracle_text": "",
+      "mana_cost": "{2}",
+      "types": ["Artifact", "Creature"],
+      "subtypes": ["Golem"],
+      "power": 2,
+      "toughness": 2,
+      "colors": [],
+      "color_identity": []
+    },
+    {
+      "id": "t_gpt_bear",
+      "name": "Test Gravetide Bear",
+      "oracle_text": "",
+      "mana_cost": "{1}{G}",
+      "types": ["Creature"],
+      "subtypes": ["Bear"],
+      "power": 2,
+      "toughness": 2,
+      "colors": ["G"],
+      "color_identity": ["G"]
+    },
+    {
+      "id": "t_gpt_relic",
+      "name": "Test Gravetide Relic",
+      "oracle_text": "",
+      "mana_cost": "{1}",
+      "types": ["Artifact"],
+      "colors": [],
+      "color_identity": []
+    },
+    {
+      "id": "t_gpt_charm",
+      "name": "Test Gravetide Charm",
+      "oracle_text": "",
+      "mana_cost": "{1}",
+      "types": ["Enchantment"],
+      "colors": [],
+      "color_identity": []
+    },
+    {
+      "id": "t_gpt_shock",
+      "name": "Test Gravetide Shock",
+      "oracle_text": "You gain 2 life.",
+      "mana_cost": "{G}",
+      "types": ["Instant"],
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "spell_effects": [{ "op": "gain_life", "amount": { "const": 2 }, "player": "you" }]
+    },
+    {
+      "id": "t_gpt_vault",
+      "name": "Test Gravetide Vault",
+      "oracle_text": "",
+      "mana_cost": "",
+      "types": ["Artifact", "Land"],
+      "colors": [],
+      "color_identity": []
+    },
+    {
+      "id": "t_gpt_explorer",
+      "name": "Test Gravetide Explorer",
+      "oracle_text": "You may play an additional land on each of your turns.",
+      "mana_cost": "{G}",
+      "types": ["Enchantment"],
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "You may play an additional land on each of your turns.",
+          "effect": "extra_land_drops",
+          "affects_player": "you",
+          "amount": { "const": 1 }
+        }
+      ]
+    }
+  ]
+}

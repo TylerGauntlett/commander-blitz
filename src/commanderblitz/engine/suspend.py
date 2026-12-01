@@ -35,7 +35,7 @@ from .costs import pay, zone_of
 from .enums import Zone
 from .events import EventType
 from .mana import OTHER_PAYMENT, ManaCost
-from .objects import TIME_COUNTER
+from .objects import NO_MANA_BY_COLOR, TIME_COUNTER
 from .player_statics import player_cant_cast_while_resolving, plot_cost_reduction
 from .primitives import cast_locked_zones, remove_counters
 from .targeting import additional_sized_targets, enumerate_target_tuples
@@ -396,6 +396,9 @@ def cast_for_free(
     # simplification, same reason: there is no seat to ask here.
     modes, mode_refs = stack.free_cast_modes(state, pid, card, oid)
     obj.suspended_by = None
+    # Nothing is spent on this cast, so "if {G}{G} was spent to cast it" reads
+    # none -- not what the card was paid with the last time it was cast.
+    obj.mana_spent_by_color = NO_MANA_BY_COLOR
     # Haste belongs to **suspend** and to nothing else that casts for free.
     # Cascade and ripple both put a creature onto the battlefield the ordinary
     # way, and one that could attack immediately would be a strictly better

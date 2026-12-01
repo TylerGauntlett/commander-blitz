@@ -759,6 +759,13 @@ class GameState:
                         for k, ability in enumerate(quoted)
                     ),
                 )
+            if obj.copy_overrides_with_copy and (
+                named := (obj.copy_overrides or {}).get("name")
+            ):
+                # A token copy of a permanent that was copying something, with
+                # an "except its name is…" of its own: the one effect made both,
+                # so the exception sits on the inherited copy (707.9b).
+                copied = replace(copied, name=named)
             if obj.renamed_to is not None:
                 copied = replace(copied, name=obj.renamed_to)
             return copied

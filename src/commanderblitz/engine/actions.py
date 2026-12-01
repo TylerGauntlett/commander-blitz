@@ -67,6 +67,17 @@ class Action:
     #: costs exactly what the printed cast costs, so the flag is the only field
     #: separating a creature that stays from one sacrificed tonight.
     blitzed: bool = False
+    #: The **granted evoke** price this cast pays (702.74a) -- "Elemental
+    #: permanent spells you cast from your hand gain evoke {4} as you cast
+    #: them" (Ashling, the Limitless). `warp`'s kind of field, a price string,
+    #: for `warp`'s reason: the price is on the granter, which may leave before
+    #: `Game._cast` charges it. A *printed* evoke is the `evoked` line; this is
+    #: the other one, and the spell it puts on the stack is evoked all the same
+    #: (`casting.evoke_grant_reads_as_evoked`).
+    #:
+    #: Part of the identity for `evoked`'s reason: only one of the two lines
+    #: is sacrificed on arrival.
+    granted_evoke: str | None = None
     #: Cast for the card's **impending** cost (702.176a). Part of the identity
     #: for `evoked`'s reason: the impending line and the printed one share every
     #: other field, and only one of them arrives as a non-creature with time
@@ -148,6 +159,15 @@ class Action:
     #: ``False`` for every other cast, including a card's own printed retrace,
     #: which `CardDef.retrace` already prices.
     retrace: bool = False
+    #: Cast from a graveyard under a ``per_permanent_type`` permission, billed
+    #: as this permanent type -- Muldrotha's "a permanent spell of each
+    #: permanent type … (If a card has multiple permanent types, choose one as
+    #: you play it.)". The choice *is* the line, as an alternative cost's is:
+    #: an artifact creature offers an "as creature" and an "as artifact" line,
+    #: which share every other field, so the type is part of the identity.
+    #: ``None`` for every other cast, including one under an Edgar-shaped
+    #: permission metered as a whole.
+    graveyard_type: str | None = None
     #: Cast out of the exile it was foretold to, for the foretell cost. Part of
     #: the identity like `flashback`: the same card can be nowhere else, but the
     #: price is not the printed one and the action must not compare equal to a
@@ -269,6 +289,7 @@ class Action:
             gift_to=self.gift_to,
             evoked=self.evoked,
             warp=self.warp,
+            granted_evoke=self.granted_evoke,
             flashback=self.flashback,
             alternative=self.alternative,
             pay_generic=self.pay_generic,
@@ -296,6 +317,7 @@ class Action:
             self.evoked,
             "" if self.warp is None else self.warp,
             self.blitzed,
+            "" if self.granted_evoke is None else self.granted_evoke,
             self.impending,
             self.flashback,
             self.alternative,
@@ -321,6 +343,9 @@ class Action:
             # A granted retrace line and the printed-price line under an Edgar
             # share everything else.
             self.retrace,
+            # A Muldrotha line's "as creature" and "as artifact" share
+            # everything else.
+            "" if self.graveyard_type is None else self.graveyard_type,
             # A shock land's two drops share everything else.
             -1 if self.enters_paid is None else int(self.enters_paid),
         )
@@ -338,6 +363,7 @@ class Action:
             "evoked": self.evoked,
             "warp": self.warp,
             "blitzed": self.blitzed,
+            "granted_evoke": self.granted_evoke,
             "impending": self.impending,
             "cast_free": self.cast_free,
             "alternative": self.alternative,

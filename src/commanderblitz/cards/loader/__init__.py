@@ -77,6 +77,7 @@ from commanderblitz.engine.mana import (
     parse_mana_production,
 )
 from commanderblitz.engine.objects import TIME_COUNTER
+from commanderblitz.engine.player_statics import DAMAGE_SOURCE_FACE_KEYS
 from commanderblitz.engine.sagas import LORE, SAGA
 from commanderblitz.engine.structs import CONVOKED_BINDING
 from commanderblitz.engine.triggers import (
@@ -921,6 +922,36 @@ def _compile_vanishing(model: CardModel, where: str) -> int:
     return n
 
 
+def _compile_companion(model: CardModel, where: str) -> str | None:
+    """A card's ``companion`` condition, or None for a card without it.
+
+    The text is what gate 3 compares the printed line against, so the
+    refusals are the ways it could be written and never match: the keyword
+    or the dash written into it, the reminder text (that is the rule's, not
+    the card's), or nothing at all.
+    """
+    text = model.companion
+    if text is None:
+        return None
+    if not isinstance(text, str) or not text.strip():
+        raise DslError(
+            f"{where}: 'companion' is the printed deckbuilding condition after "
+            f"\"Companion —\", got {text!r}"
+        )
+    if "\n" in text or "(" in text or ")" in text:
+        raise DslError(
+            f"{where}: 'companion' is the condition alone, on one line -- the "
+            f"reminder text in parentheses is the rule's, not the card's"
+        )
+    head = text.lstrip()
+    if head.casefold().startswith("companion") or head.startswith(("—", "-")):
+        raise DslError(
+            f"{where}: 'companion' is the condition after \"Companion —\", "
+            f"without the keyword or the dash"
+        )
+    return " ".join(text.split())
+
+
 def _vanishing_abilities(index: int, where: str) -> tuple[Ability, Ability]:
     """Vanishing's second and third abilities (702.63a), which no card prints as lines.
 
@@ -1231,16 +1262,19 @@ def _check_division_homes(model: CardModel, where: str) -> None:
     """``damage`` with ``divided`` only where its division can be announced.
 
     601.2d announces the division as the spell is cast, over the targets just
-    declared, and `game.Game._cast` is where this engine asks it -- so divided
-    damage is accepted as a **top-level** effect of a **spell**, and refused on
-    an ability or nested in a branch, where there is no announcement to read and
-    dividing at resolution would let the split follow the responses.
+    declared, and `game.Game._cast` is where this engine asks it; 603.3d applies
+    the same announcement to a triggered ability as it is put on the stack,
+    which `stack.push_triggered_ability` asks. So divided damage is accepted as
+    a **top-level** effect of a **spell** or of a **triggered ability**, and
+    refused on an activated or static ability or nested in a branch, where
+    there is no announcement to read and dividing at resolution would let the
+    split follow the responses.
 
-    The spec it names must be one the spell declares, and must target objects:
-    the division is asked one object at a time. Each target is dealt at least
-    one, so a fixed target count larger than a printed amount could be declared
-    in a way no division satisfies; "any number" is capped by the amount where
-    the targets are chosen (`engine.division`).
+    The spec it names must be one the spell or ability declares, and must
+    target objects: the division is asked one object at a time. Each target is
+    dealt at least one, so a fixed target count larger than a printed amount
+    could be declared in a way no division satisfies; "any number" is capped by
+    the amount where the targets are chosen (`engine.division`).
     """
 
     def divided(effect: Any) -> bool:
@@ -1255,61 +1289,76 @@ def _check_division_homes(model: CardModel, where: str) -> None:
             if divided(spec):
                 raise DslError(
                     f"{at}: divided damage is only supported as a top-level effect of "
-                    f"a spell, where its division is announced on casting (601.2d)"
+                    f"a spell or a triggered ability, where its division is announced "
+                    f"as it is cast or put on the stack (601.2d, 603.3d)"
+                )
+
+    def check_top_level(effects: Any, targets: Any, at: str, *, trigger: bool) -> None:
+        whose = "ability" if trigger else "spell"
+        for effect in effects:
+            if not isinstance(effect, Mapping):
+                continue
+            refuse_in(
+                [e for key in ("then", "else", "effects") for e in effect.get(key) or ()]
+                + [
+                    e
+                    for mode in effect.get("modes") or ()
+                    if isinstance(mode, Mapping)
+                    for e in mode.get("effects") or ()
+                ],
+                at,
+            )
+            if not divided(effect):
+                continue
+            target_id = effect["divided"]
+            target = next((t for t in targets if t.id == target_id), None)
+            if target is None:
+                raise DslError(
+                    f"{at}: divided damage names target {target_id!r}, which this {whose} "
+                    f"does not declare"
+                )
+            if target.kind != "permanent":
+                raise DslError(
+                    f"{at}: divided damage is divided among permanents; target "
+                    f"{target_id!r} is {target.kind!r}"
+                )
+            amount = effect.get("amount")
+            if trigger and _reads_announced_x(amount):
+                # A trigger's X is whatever its event bound, and no printed
+                # divided trigger reads one: refused rather than guessed at.
+                raise DslError(
+                    f"{at}: a triggered ability's divided amount may not read an "
+                    f"announced X"
+                )
+            life_x = model.additional_cost is not None and model.additional_cost.pay_life_x
+            if not trigger and _reads_announced_x(amount) and not life_x:
+                # A mana {X} is announced after the "any number" targets on this
+                # engine's cast line -- its ceiling reads cost reductions that read
+                # the targets -- so a division of it could be asked over more
+                # targets than X: refused rather than half-honoured. The X of a
+                # `pay_life_x` additional cost is announced before the targets
+                # (601.2b, then 601.2c) and caps them, so Fire Covenant loads.
+                raise DslError(
+                    f"{at}: a divided amount may read the announced X only when an "
+                    f"additional 'pay_life_x' cost announces it -- a mana {{X}} is "
+                    f"announced after the targets are declared"
+                )
+            if isinstance(amount, Mapping) and set(amount) == {"const"}:
+                amount = amount["const"]
+            if isinstance(amount, int) and isinstance(target.count, int) and target.count > amount:
+                raise DslError(
+                    f"{at}: divided damage deals {amount}, so its target {target_id!r} may "
+                    f"name at most {amount} objects (601.2d: each is dealt at least one); "
+                    f"got count {target.count!r}"
                 )
 
     for i, ability in enumerate(model.abilities):
-        refuse_in(ability.effects, f"{where}.abilities[{i}]")
-    at = f"{where}.spell_effects"
-    for effect in model.spell_effects:
-        if not isinstance(effect, Mapping):
-            continue
-        refuse_in(
-            [e for key in ("then", "else", "effects") for e in effect.get(key) or ()]
-            + [
-                e
-                for mode in effect.get("modes") or ()
-                if isinstance(mode, Mapping)
-                for e in mode.get("effects") or ()
-            ],
-            at,
-        )
-        if not divided(effect):
-            continue
-        target_id = effect["divided"]
-        target = next((t for t in model.targets if t.id == target_id), None)
-        if target is None:
-            raise DslError(
-                f"{at}: divided damage names target {target_id!r}, which this spell "
-                f"does not declare"
-            )
-        if target.kind != "permanent":
-            raise DslError(
-                f"{at}: divided damage is divided among permanents; target "
-                f"{target_id!r} is {target.kind!r}"
-            )
-        amount = effect.get("amount")
-        life_x = model.additional_cost is not None and model.additional_cost.pay_life_x
-        if _reads_announced_x(amount) and not life_x:
-            # A mana {X} is announced after the "any number" targets on this
-            # engine's cast line -- its ceiling reads cost reductions that read
-            # the targets -- so a division of it could be asked over more
-            # targets than X: refused rather than half-honoured. The X of a
-            # `pay_life_x` additional cost is announced before the targets
-            # (601.2b, then 601.2c) and caps them, so Fire Covenant loads.
-            raise DslError(
-                f"{at}: a divided amount may read the announced X only when an "
-                f"additional 'pay_life_x' cost announces it -- a mana {{X}} is "
-                f"announced after the targets are declared"
-            )
-        if isinstance(amount, Mapping) and set(amount) == {"const"}:
-            amount = amount["const"]
-        if isinstance(amount, int) and isinstance(target.count, int) and target.count > amount:
-            raise DslError(
-                f"{at}: divided damage deals {amount}, so its target {target_id!r} may "
-                f"name at most {amount} objects (601.2d: each is dealt at least one); "
-                f"got count {target.count!r}"
-            )
+        at = f"{where}.abilities[{i}]"
+        if ability.kind == "triggered":
+            check_top_level(ability.effects, ability.targets, at, trigger=True)
+        else:
+            refuse_in(ability.effects, at)
+    check_top_level(model.spell_effects, model.targets, f"{where}.spell_effects", trigger=False)
 
 
 def _compile_cast_window(model: CardModel) -> CastWindow | None:
@@ -1767,6 +1816,7 @@ def compile_card(model: CardModel, *, source: str = "") -> CardDef:
 
     impending = _compile_impending(model, mana_cost, where)
     vanishing = _compile_vanishing(model, where)
+    companion = _compile_companion(model, where)
     abilities = tuple(_compile_ability(a, i, where) for i, a in enumerate(model.abilities))
     _check_threshold_order(abilities, where)
     if impending is not None:
@@ -2254,6 +2304,13 @@ def compile_card(model: CardModel, *, source: str = "") -> CardDef:
         raise DslError(
             f"{where}.additional_cost.sacrifice.as: names *the* sacrificed "
             f"permanent, and a repeatable additional cost sacrifices one per payment"
+        )
+    if additional_cost is not None and model.additional_repeatable and additional_cost.choose_type:
+        # One spell, one chosen type: a second payment would choose again and
+        # overwrite the first, and no card prints "any number of times" here.
+        raise DslError(
+            f"{where}.additional_cost.choose_type: the spell keeps one chosen type, "
+            f"and a repeatable additional cost would choose once per payment"
         )
     additional_cost_options: tuple = ()
     if model.additional_cost_options:
@@ -3025,6 +3082,7 @@ def compile_card(model: CardModel, *, source: str = "") -> CardDef:
         toxic=model.toxic,
         annihilator=model.annihilator,
         vanishing=vanishing,
+        companion=companion,
         madness=ManaCost.parse(model.madness) if model.madness else None,
         miracle=ManaCost.parse(model.miracle) if model.miracle else None,
         foretell=ManaCost.parse(model.foretell) if model.foretell else None,
@@ -5262,6 +5320,48 @@ def _validate_add_mana_on_tap(model: AbilityModel, where: str) -> None:
         raise DslError(f"{where}.add_mana: {model.add_mana!r} adds no mana")
 
 
+def _validate_damage_source(dealer: Mapping[str, Any], where: str) -> None:
+    """A damage static's ``damage_source``: a permanent's filter, or a source's.
+
+    Without ``any_zone`` it is the static filter language and describes a
+    permanent (109.2) -- "equipped creature", "a creature you control" --
+    unless it names only ``controller`` and ``exclude_self``, which is "a
+    source you control" in any zone (`player_statics._matches_damage_source`).
+
+    ``any_zone: true`` is the printed word **source** beside a quality: "a
+    **Giant** source you control" (Calamity Bearer), "a **red** source you
+    control" (Torbran), "sources you control **of the chosen type**"
+    (Collective Inferno). The quality is read off the source's current
+    characteristics in whatever zone it deals damage from, so only the keys a
+    card face has may stand beside it (`DAMAGE_SOURCE_FACE_KEYS`); "tapped",
+    "attached" or "entered this turn" describe a permanent, and on a spell
+    they would be a filter that silently matched nothing or everything.
+    """
+    unknown = set(dealer) - STATIC_FILTER_KEYS - {"any_zone"}
+    if unknown:
+        raise DslError(
+            f"{where}.damage_source: static filters may only read printed "
+            f"characteristics; unsupported keys {sorted(unknown)}"
+        )
+    if "any_zone" not in dealer:
+        return
+    if dealer["any_zone"] is not True:
+        raise DslError(
+            f"{where}.damage_source.any_zone: only true -- \"a source\" in any "
+            f"zone; leave it out for a permanent"
+        )
+    permanent_only = set(dealer) - DAMAGE_SOURCE_FACE_KEYS - {
+        "any_zone",
+        "controller",
+        "exclude_self",
+    }
+    if permanent_only:
+        raise DslError(
+            f"{where}.damage_source: 'any_zone' reads a source's face in any "
+            f"zone, and {sorted(permanent_only)} describe only a permanent"
+        )
+
+
 def _validate_static_subtypes(model: AbilityModel, where: str) -> None:
     """A static's ``subtypes`` list: literal names, plus the one dynamic leaf.
 
@@ -5517,12 +5617,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
                     f"damage to a player -- it needs 'affects_player' and no "
                     f"'affects'"
                 )
-            unknown = set(model.damage_source) - STATIC_FILTER_KEYS
-            if unknown:
-                raise DslError(
-                    f"{where}.damage_source: static filters may only read printed "
-                    f"characteristics; unsupported keys {sorted(unknown)}"
-                )
+            _validate_damage_source(model.damage_source, where)
         if model.counter is not None:
             # "Prevent that damage and put that many +1/+1 counters on it"
             # (Panther Habit). Only on the total shield: absorb N prevents part
@@ -5938,6 +6033,27 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             f"{where}: 'grants_retrace' makes a cast_from_graveyard permission "
             f"retrace; nothing reads it on {model.effect!r}"
         )
+    if model.per_permanent_type:
+        # Muldrotha, the Gravetide. Read by the two graveyard permissions'
+        # meters and by nothing else.
+        if model.effect not in ("cast_from_graveyard", "play_lands_from_graveyard"):
+            raise DslError(
+                f"{where}: 'per_permanent_type' meters a cast_from_graveyard or "
+                f"play_lands_from_graveyard permission; nothing reads it on "
+                f"{model.effect!r}"
+            )
+        for key, present in (
+            ("max_per_turn", model.static_max_per_turn is not None),
+            ("grants_flashback", model.grants_flashback),
+            ("escape", model.escape is not None),
+            ("grants_retrace", model.grants_retrace),
+            ("pay_life_instead", model.pay_life_instead),
+        ):
+            if present:
+                raise DslError(
+                    f"{where}: 'per_permanent_type' beside '{key}' -- the meter is "
+                    f"one use of each permanent type a turn, at the printed price"
+                )
     if model.max_mana_value is not None and model.effect != "spells_have_cascade":
         raise DslError(
             f"{where}: 'max_mana_value' is the ceiling on a spells_have_cascade "
@@ -5984,6 +6100,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
                 ("pay_life_instead", model.pay_life_instead),
                 ("escape", model.escape is not None),
                 ("grants_retrace", model.grants_retrace),
+                ("per_permanent_type", model.per_permanent_type),
             )
             if present
         ]
@@ -6053,6 +6170,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             not model.static_max_per_turn
             and not model.grants_flashback
             and not model.surveilled_this_turn
+            and not model.per_permanent_type
         ):
             # `grants_flashback` IS the rate limit, and a different one: each
             # card is exiled as it resolves, so the permission spends itself
@@ -6209,6 +6327,31 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             )
         if ManaCost.parse(model.warp_cost).x_count:
             raise DslError(f"{where}: a warp cost with X is not implemented")
+    elif model.effect == "grant_evoke":
+        # "Elemental permanent spells you cast from your hand gain evoke {4} as
+        # you cast them." Ashling, the Limitless. `grant_warp`'s guards for its
+        # reasons -- no filter is evoke on every spell rather than the printed
+        # "Elemental permanent spells", and no price is a free cast nobody
+        # printed. No zone key: the grant is offered from the hand alone, which
+        # is the printed "from your hand".
+        if model.affects is not None:
+            raise DslError(
+                f"{where}: grant_evoke filters spells with 'affects_spells', "
+                f"not 'affects' (which picks out permanents)"
+            )
+        if not model.affects_spells:
+            raise DslError(
+                f"{where}: grant_evoke needs 'affects_spells' naming which spells "
+                f"gain evoke -- without one every spell in the game has it"
+            )
+        _check_warp_grant_filter(model.affects_spells, f"{where}.affects_spells")
+        if not model.evoke_cost:
+            raise DslError(
+                f"{where}: grant_evoke needs an 'evoke_cost' -- evoke is a price, and "
+                f"a grant with none is a free cast the card does not print"
+            )
+        if ManaCost.parse(model.evoke_cost).x_count:
+            raise DslError(f"{where}: an evoke cost with X is not implemented")
     elif model.effect == "grant_blitz":
         # "Each creature spell you cast with mana value 4 or greater has blitz.
         # The blitz cost is equal to its mana cost." Henzie "Toolbox" Torre.
@@ -6867,12 +7010,7 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
         # damage event is dealt to a player and a permanent, so ANDing them
         # would double nothing at all.
         if model.damage_source is not None:
-            unknown = set(model.damage_source) - STATIC_FILTER_KEYS
-            if unknown:
-                raise DslError(
-                    f"{where}.damage_source: static filters may only read printed "
-                    f"characteristics; unsupported keys {sorted(unknown)}"
-                )
+            _validate_damage_source(model.damage_source, where)
     elif (
         model.damage_multiplier is not None
         or model.damage_addend is not None
@@ -8464,6 +8602,9 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
     # `grant_miracle`'s price, whitelisted for `warp_cost`'s reason.
     if model.miracle_cost is not None:
         static["miracle_cost"] = model.miracle_cost
+    # `grant_evoke`'s price, whitelisted for `warp_cost`'s reason.
+    if model.evoke_cost is not None:
+        static["evoke_cost"] = model.evoke_cost
     # `grant_pay_generic_with`'s currency, whitelisted for `warp_cost`'s reason.
     if model.pay_generic_with is not None:
         if model.effect != "grant_pay_generic_with":
@@ -8609,6 +8750,11 @@ def _compile_static(model: AbilityModel, index: int, where: str) -> Ability:
             if known:
                 raise DslError(f"{where}.arrived_this_turn_from: unknown zone(s) {sorted(known)}")
             static["arrived_this_turn_from"] = zones
+    if model.per_permanent_type:
+        # Read by `casting._permission_reaches` and
+        # `player_statics.graveyard_land_permission`, which bill each use to
+        # its type's slot on the granting permanent.
+        static["per_permanent_type"] = True
     if model.graveyard_arrival_this_turn is not None:
         # Read where `surveilled_this_turn` is read, and refused elsewhere for
         # its reason below.

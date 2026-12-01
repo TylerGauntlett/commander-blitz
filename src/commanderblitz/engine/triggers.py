@@ -19,6 +19,7 @@ from .carddef import (
     CLOAK_WARD,
     DECAYED_TRIGGER,
     DETHRONE_TRIGGER,
+    EVOKE_SACRIFICE,
     EXALTED_TRIGGER,
     FLANKING_TRIGGER,
     MELEE_TRIGGER,
@@ -245,6 +246,25 @@ TRIGGER_EVENTS: dict[str, str] = {
     #: wrong moment: the permanent entered face down, long before, and turning
     #: it up is not entering (708.8). `counter_placed` catches megamorph alone.
     "turned_face_up": EventType.TURNED_FACE_UP,
+    #: "Whenever this creature transforms into Ashling, Rimebound, …" with
+    #: `source: "self"`, printed on the face it names; "whenever a permanent
+    #: you control transforms into a non-Human creature" (Cult of the Waxing
+    #: Moon) with `controller: "you"` and a `filter`. One event per permanent
+    #: turned over in place (701.28), fired by `primitives.transform`, the one
+    #: place that happens, after the new face is showing.
+    #:
+    #: "Into" needs no key. Triggers look at the game after the event (603.2),
+    #: so the abilities live then are the new face's: a self trigger printed on
+    #: Ashling, Rimebound is only there to hear a transformation into Ashling,
+    #: Rimebound, and the front's line is gone by the time the back shows. For
+    #: the same reason the subject (see `OBJECT_SUBJECT_TRIGGERS`) is the
+    #: permanent as it now is, so a `filter` asks the face it transformed into.
+    #:
+    #: Entering transformed is not transforming: `exile_and_return` and a
+    #: disturb cast put the permanent onto the battlefield back face up without
+    #: going through `transform`, and fire nothing here. "Enters or transforms
+    #: into" is two abilities claiming one printed line, `self_enters` and this.
+    "transforms": EventType.TRANSFORMED,
     #: "When this Class becomes level 2" (716.4). Always `source: "self"` --
     #: the loader supplies it -- and always with the `level` it waits for, which
     #: is compared against the event exactly as `chapter` is.
@@ -764,6 +784,9 @@ OBJECT_SUBJECT_TRIGGERS = frozenset(
         # The permanent turned face up, so `source: "self"` is "when *this*
         # creature is turned face up" and a filter asks about the face-up card.
         "turned_face_up",
+        # The permanent that turned over, showing the face it turned to, so
+        # `source: "self"` is "this creature" and a filter asks what it became.
+        "transforms",
         # The Class whose level changed, so the supplied `source: "self"` means
         # *this* Class and not every Class on the table.
         "becomes_level",
@@ -987,6 +1010,24 @@ def departed_modified(event: GameEvent) -> bool | None:
     if event.type not in LOOK_BACK_EVENTS:
         return None
     return bool(event.data.get("was_modified"))
+
+
+def departed_subtypes(event: GameEvent) -> frozenset[str] | None:
+    """The subtypes a departure event's subject had as it left, or ``None``.
+
+    603.10a: "whenever a **Mutant** you control dies" looks back at the
+    creature as it last existed on the battlefield, and Jenova, Ancient
+    Calamity's own combat trigger is what made it a Mutant -- an `add_subtype`
+    op on the object, which the printed face never carries and which
+    `reset_permanent_state` clears on the way out. `zones.move_object`
+    snapshots the derived subtypes beside `had_keywords`; ``None`` on any event
+    that is not a departure, or one that carried no snapshot, where the face
+    answers as it always has.
+    """
+    if event.type not in LOOK_BACK_EVENTS:
+        return None
+    had = event.data.get("had_subtypes")
+    return None if had is None else frozenset(had)
 
 
 def delayed_watches_departure(delayed: DelayedTrigger) -> bool:
@@ -1504,6 +1545,7 @@ def _cause_matches(
             source_obj,
             departed_auras(event),
             was_modified=departed_modified(event),
+            had_subtypes=departed_subtypes(event),
         ):
             return False
     return True
@@ -1658,6 +1700,11 @@ def _candidate_abilities(state: GameState, event: GameEvent):
         # granted one (Eldrazi Conscription) are two triggers.
         for n in annihilator_instances(state, oid):
             yield obj, annihilator_ability(n)
+        # A granted evoke's sacrifice (702.74a): the rules' trigger on the
+        # permanent the evoked spell became, heard on its own arrival. A
+        # face-down permanent has no abilities (707.2), evoke's included.
+        if obj.cast_evoke_sacrifice and not obj.face_down:
+            yield obj, EVOKE_SACRIFICE
         # Abilities granted by something else. Yielded with `obj` as the source,
         # so "whenever *this creature* deals combat damage" means the creature
         # that was granted the ability, not the permanent that granted it.
@@ -2145,6 +2192,7 @@ def _matches(
             obj,
             departed_auras(event),
             was_modified=departed_modified(event),
+            had_subtypes=departed_subtypes(event),
         ):
             return False
 
@@ -2998,6 +3046,7 @@ def matches_card_filter(
     had_auras: Any = None,
     *,
     was_modified: bool | None = None,
+    had_subtypes: frozenset[str] | None = None,
 ) -> bool:
     """Match a trigger filter against an object's *printed* card characteristics.
 
@@ -3010,6 +3059,8 @@ def matches_card_filter(
     given, `enchanted_by` is answered from it rather than from the board.
     ``was_modified`` is the same event's 700.9 snapshot (`departed_modified`),
     which `modified` reads in place of the board for the same reason.
+    ``had_subtypes`` is its subtypes as it left (`departed_subtypes`), read in
+    place of the face's, so a type an effect gave the permanent still counts.
     """
     obj = state.objects.get(oid)
     if obj is None:
@@ -3026,8 +3077,14 @@ def matches_card_filter(
         # A spell on the stack or a card in another zone, with what an
         # `off_battlefield` `add_subtype` grants it: "whenever you cast a
         # Squirrel spell" sees a creature spell Maskwood Nexus made every
-        # creature type. A permanent's own face is unchanged.
+        # creature type. A permanent's own face is unchanged but for its CDAs,
+        # which the face is in every zone (604.3): "whenever another Elf
+        # enters" sees a changeling enter, as "an Elf spell" sees it cast.
         card = off_battlefield_face(state, obj)
+        if cda := card.cda_subtypes - card.subtypes:
+            card = replace(card, subtypes=card.subtypes | cda)
+    if had_subtypes is not None:
+        card = replace(card, subtypes=had_subtypes)
 
     # "…a creature spell of the chosen type." The same substitution the static
     # filters do, because Vanquisher's Banner asks the question from both.
@@ -3044,7 +3101,13 @@ def matches_card_filter(
     branches = filt.get("any_of")
     if branches is not None and not any(
         matches_card_filter(
-            state, oid, branch, ability_source, had_auras, was_modified=was_modified
+            state,
+            oid,
+            branch,
+            ability_source,
+            had_auras,
+            was_modified=was_modified,
+            had_subtypes=had_subtypes,
         )
         for branch in branches
     ):
@@ -3570,6 +3633,7 @@ def _queue(
             # `TriggerInstance.def_id`.
             def_id=obj.def_id,
             granted_by=granted_by,
+            face=card.id,
         )
     )
     state.emit(

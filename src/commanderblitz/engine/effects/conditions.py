@@ -10,6 +10,7 @@ clauses on triggers, and static ability conditions.
     {"evoked": true}
     {"impending": true}
     {"escaped": true}
+    {"foretold": true}
     {"cast_during": "your_main"}
     {"was_cast": true}
     {"cast_at_sorcery_timing": false}
@@ -98,6 +99,10 @@ CONDITION_KEYS = frozenset(
         #: `cast_from_hand`. Broader than foretell on purpose: plot, an
         #: Adventure's exile cast and any exile play permission all count.
         "cast_from_exile",
+        #: "If this spell was foretold" (Haunting Voyage, 702.143). Narrower
+        #: than `cast_from_exile`: true only of a card cast out of exile while
+        #: it was a foretold card, read off `cast_foretold`.
+        "foretold",
         # Overload (702.96a): "change its text by replacing all instances of
         # 'target' with 'each'". There is no rewriting a printed sentence, and
         # the two halves really are two effects, so the card branches on this.
@@ -357,6 +362,23 @@ def evaluate(ctx: EffectContext, cond: Any) -> bool:
         obj = ctx.state.objects.get(target) if isinstance(target, int) else None
         from_exile = obj is not None and obj.cast_from_zone == Zone.EXILE.value
         return from_exile == bool(cond["cast_from_exile"])
+    if "foretold" in cond:
+        # "If this spell was foretold, return all creature cards of that type
+        # from your graveyard to the battlefield instead." (Haunting Voyage)
+        #
+        # Read off the stamp `stack.push_spell` writes as the card leaves exile:
+        # the foretelling itself is cleared the moment the card moves (400.7),
+        # and by resolution the spell is on the stack like any other. It asks
+        # whether the card *was foretold* -- exiled by its foretell ability --
+        # and not which cost was paid, so a foretold card cast out of exile
+        # another way still answers true, and a plotted card or an impulse draw
+        # cast from exile answers false (that is `cast_from_exile`). A copy was
+        # never cast (707.10) and is never foretold. Stamped once and not
+        # cleared, like `cast_from_hand`, so a permanent spell's own enters
+        # trigger can ask it too.
+        obj = ctx.state.objects.get(ctx.source_oid) if ctx.source_oid else None
+        was = obj is not None and obj.cast_foretold
+        return was == bool(cond["foretold"])
     if "cast_during" in cond:
         # Addendum. Asked of the ability's own source: while the spell resolves
         # that is the spell itself, and once it has become a permanent it is
@@ -636,6 +658,8 @@ def validate_condition(cond: Any, where: str) -> None:
         raise DslError(f"{where}.embalmed: must be true or false")
     if "cast_from_exile" in cond and not isinstance(cond["cast_from_exile"], bool):
         raise DslError(f"{where}.cast_from_exile: must be true or false")
+    if "foretold" in cond and not isinstance(cond["foretold"], bool):
+        raise DslError(f"{where}.foretold: must be true or false")
     if "no_monarch" in cond and not isinstance(cond["no_monarch"], bool):
         raise DslError(f"{where}.no_monarch: must be true or false")
     if "is_monarch" in cond:

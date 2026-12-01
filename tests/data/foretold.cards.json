@@ -1,0 +1,54 @@
+{
+  "_comment": "Cards that exist only for the foretold condition test (tests/unit/casting/test_foretold.py). Never part of a deck list; loaded by the test registry fixture alongside data/cards/. `t_haunting_passage` is Haunting Voyage's shape at a lower price: choose a creature type, return up to two creature cards of that type from your graveyard to the battlefield, or all of them if this spell was foretold. `t_ftd_zombie` is the type it returns.",
+  "cards": [
+    {
+      "id": "t_haunting_passage",
+      "name": "Test Haunting Passage",
+      "oracle_text": "Choose a creature type. Return up to two creature cards of that type from your graveyard to the battlefield. If this spell was foretold, return all creature cards of that type from your graveyard to the battlefield instead.\nForetell {B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+      "mana_cost": "{1}{B}",
+      "types": ["Sorcery"],
+      "colors": ["B"],
+      "color_identity": ["B"],
+      "foretell": "{B}",
+      "spell_effects": [
+        { "op": "choose_type", "prompt": "Choose a creature type" },
+        {
+          "op": "if",
+          "condition": { "foretold": true },
+          "then": [
+            {
+              "op": "return_from_graveyard",
+              "destination": "battlefield",
+              "objects": {
+                "zone": "graveyard", "owner": "you", "types": ["Creature"],
+                "subtypes": [ { "chosen_type_of": "self" } ], "count": "all"
+              }
+            }
+          ],
+          "else": [
+            {
+              "op": "return_from_graveyard",
+              "destination": "battlefield",
+              "objects": {
+                "zone": "graveyard", "owner": "you", "types": ["Creature"],
+                "subtypes": [ { "chosen_type_of": "self" } ], "count": 2, "optional": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_ftd_zombie",
+      "name": "Test Foretold Zombie",
+      "oracle_text": "",
+      "mana_cost": "{1}{B}",
+      "types": ["Creature"],
+      "subtypes": ["Zombie"],
+      "colors": ["B"],
+      "color_identity": ["B"],
+      "power": 2,
+      "toughness": 2
+    }
+  ]
+}

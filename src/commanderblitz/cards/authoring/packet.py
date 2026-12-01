@@ -227,6 +227,10 @@ CARD_LEVEL_RIDER_KEYS = (
     # int; "Vanishing N" -- the N. The time counters, the upkeep tick and the
     # sacrifice are the rule's, lowered by the loader; write no ability for them.
     "vanishing",
+    # str; "Companion — <condition>" -- the condition after the dash, verbatim,
+    # without its reminder text. No in-game effect: companion works only
+    # outside the game (702.139a), and the engine models no companion choice.
+    "companion",
     "morph_counter",  # bool; megamorph -- turns face up with a +1/+1 counter, beside `morph`
     # {name: value}; "…where X is … as you cast this spell" -- each value fixed
     # as the spell goes on the stack, read back by spell_effects as {"binding": name}
@@ -683,7 +687,9 @@ def reference() -> dict:
             "A **mana ability may say things about the mana it makes** without"
             " writing an effect for them, which is the only way to say them: a"
             " mana ability may contain nothing but `add_mana`. `mana_restriction`"
-            " narrows what the mana may be spent on; `mana_uncounterable` is"
+            " narrows what the mana may be spent on, and `{\"generic\": false}`"
+            " in it is \"this mana can't be spent to pay generic mana costs\";"
+            " `mana_uncounterable` is"
             " \"...and that spell can't be countered\"; and `mana_grant` is"
             " \"...it gains haste until end of turn\" --"
             " `{\"keywords\": [\"haste\"], \"spell_types\": [\"Creature\"]}`,"

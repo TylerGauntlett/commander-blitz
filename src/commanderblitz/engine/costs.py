@@ -24,7 +24,14 @@ from .characteristics import (
 )
 from .cost_reduction import every_target_matches, reduction_amount
 from .effects import execute
-from .effects.behold import announce_beheld, behold_count, behold_pool, reveal_pool
+from .effects.behold import (
+    announce_beheld,
+    behold_count,
+    behold_pool,
+    payable_types,
+    reveal_pool,
+    with_chosen_type,
+)
 from .effects.conditions import evaluate
 from .effects.context import EffectContext, ask_mode, ask_objects
 from .effects.counter_removal import remove_counters_one_at_a_time
@@ -50,7 +57,7 @@ from .mana import (
     format_symbols,
     solve_payment,
 )
-from .objects import MINUS_ONE
+from .objects import MINUS_ONE, NO_MANA_BY_COLOR
 from .player_statics import (
     ability_cost_floored_reductions,
     ability_cost_reduction,
@@ -77,6 +84,7 @@ from .primitives import (
     untap_permanent,
 )
 from .replacements import discard as discard_with_replacements
+from .structs import CAST_CHOSEN_TYPE
 from .temp_effects import sacrifice_forbidden
 from .triggers import fire
 from .zones import bounce as bounce_object
@@ -158,7 +166,7 @@ def spell_purpose(
     return SpendPurpose(
         kind=CAST,
         names=frozenset(
-            t.lower() for t in (*card.types, *card.subtypes, *card.supertypes)
+            t.lower() for t in (*card.types, *card.subtypes, *card.cda_subtypes, *card.supertypes)
         ),
         mana_value=card.mana_value,
         x_in_mana_cost=card.mana_cost.x_count > 0,
@@ -200,7 +208,7 @@ def ability_purpose(state: GameState, oid: int) -> SpendPurpose:
         names = (*c.types, *c.subtypes, *c.supertypes)
         colors = c.colors
     else:
-        names = (*card.types, *card.subtypes, *card.supertypes)
+        names = (*card.types, *card.subtypes, *card.cda_subtypes, *card.supertypes)
         colors = card.colors
     # The cost predicates are answered here too, off the printed face, rather
     # than left `None`. A source has a mana value and a printed cost whether or
@@ -243,6 +251,7 @@ def resolve_mana_restriction(ability: Ability, obj: Any) -> ManaRestriction | No
         cast=_resolve_groups(restriction.cast, chosen),
         activate=_resolve_groups(restriction.activate, chosen),
         other=restriction.other,
+        generic=restriction.generic,
     )
 
 
@@ -1491,7 +1500,12 @@ def can_pay(
             return False
     if cost.exile_from_hand is not None and not _hand_exile_pool(state, pid, cost, source_oid):
         return False
-    if cost.behold is not None and len(
+    if cost.behold is not None and cost.choose_type:
+        # "Choose a creature type and behold two creatures of that type":
+        # payable when *some* type has enough, which is what `pay` will offer.
+        if not payable_types(state, pid, cost.behold, source_oid):
+            return False
+    elif cost.behold is not None and len(
         behold_pool(state, pid, cost.behold, source_oid, exclude_source=True)
     ) < behold_count(cost.behold):
         return False
@@ -2398,6 +2412,11 @@ def pay(
     # `exile_from_graveyard` cost that takes three cards takes them at
     # once. See `triggers._queue`.
     state.event_batch += 1
+    if record_colors_on is not None and (cast := state.objects.get(record_colors_on)):
+        # A cast's payment starts here, and "if {G}{G} was spent to cast it"
+        # asks about this cast alone -- not one the card had before it was
+        # bounced and cast again. See `GameObject.mana_spent_by_color`.
+        cast.mana_spent_by_color = NO_MANA_BY_COLOR
     if cost is None and not extra_generic:
         return True
     cost = cost or Cost()
@@ -2596,7 +2615,22 @@ def pay(
         # back among the others. Choosing it, and showing the table a card from
         # hand, is the whole payment.
         count = behold_count(cost.behold)
-        pool = behold_pool(state, pid, cost.behold, source_oid, exclude_source=True)
+        selector = cost.behold
+        if cost.choose_type:
+            # "Choose a creature type and behold two creatures of that type."
+            # The type first, among those the behold can be paid with, then the
+            # creatures of it. The answer is the spell's, not the card's: it is
+            # bound for `Game._cast` to put on the stack item, and the spell
+            # takes it as it resolves (`stack._resolve_spell`).
+            types = payable_types(state, pid, selector, source_oid)
+            picked_type = yield from ask_mode(ctx, "Choose a creature type", types, pid)
+            if not picked_type:
+                return False
+            chosen = types[picked_type[0]]
+            selector = with_chosen_type(selector, chosen)
+            if bindings is not None:
+                bindings[CAST_CHOSEN_TYPE] = chosen
+        pool = behold_pool(state, pid, selector, source_oid, exclude_source=True)
         picked = yield from ask_objects(ctx, "Behold", pool, count, count, pid)
         if len(picked) < count:
             return False
@@ -2972,6 +3006,11 @@ def pay_mana(
     state.bump_chars()
     if record_colors_on is not None and (obj := state.objects.get(record_colors_on)):
         obj.colors_spent = spent.colors
+        # "If {G}{G} was spent to cast it." Summed, not assigned, for
+        # `mana_spent`'s reason below: a cast can pay in more than one call.
+        obj.mana_spent_by_color = tuple(
+            a + b for a, b in zip(obj.mana_spent_by_color, spent.color_amounts, strict=True)
+        )
         obj.mana_sources_spent = spent.sources
         # "…if mana from a Treasure was spent to cast it." Unioned, not
         # assigned, for `uncounterable_mana_spent`'s reason one line down: a

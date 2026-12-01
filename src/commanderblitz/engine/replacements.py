@@ -41,6 +41,7 @@ from .effects.context import EffectContext, ask_objects, ask_yes_no
 from .enums import Zone
 from .events import EventType
 from .mana import ManaCost
+from .objects import NO_MANA_BY_COLOR
 from .player_statics import (
     draw_cap,
     draw_replacements,
@@ -410,6 +411,9 @@ def _offer_cast(
     paid = yield from pay(state, pid, price, oid)
     if not paid:  # pragma: no cover - `can_pay` said yes a moment ago
         return False
+    # This payment records no colours (`record_colors_on` is not passed), so
+    # "if {G}{G} was spent to cast it" must at least not read an earlier cast's.
+    obj.mana_spent_by_color = NO_MANA_BY_COLOR
 
     item = stack.push_spell(state, oid, pid, options[0] + mode_refs, modes=modes)
     triggers.fire(

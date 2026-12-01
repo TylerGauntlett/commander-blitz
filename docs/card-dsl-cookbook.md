@@ -85,6 +85,10 @@ activated**, multiplying the symbols it produces:
 This does not break rule 605's "a mana ability never stops to ask": evaluating
 the amount asks nothing, it only looks at the board.
 
+The same `amount` on an `add_mana` in an ability that uses the stack is read as
+it resolves: Gardenize's "at the beginning of your first main phase, add {G} for
+each charge counter on this enchantment".
+
 Kydele is the one whose multiplier can move at instant speed — drawing a card is
 something a player can do with a payment open — which makes "read it at
 activation" load-bearing rather than merely convenient. A board count settles
@@ -509,6 +513,50 @@ granted and printed discounts, the clamp, and the full-price printed line.
 `tests/unit/keywords/test_grant_blitz.py` pins the price, each rider, the
 scope at the mana value boundary, and the printed-and-granted pair.
 
+### `grant_evoke` — evoke for a price handed to spells you cast from hand
+
+```jsonc
+{ "kind": "static", "effect": "grant_evoke", "affects_player": "you",
+  "evoke_cost": "{4}",
+  "affects_spells": { "controller": "you", "subtypes": ["Elemental"],
+                      "not_types": ["Instant", "Sorcery"] } }
+```
+
+Ashling, the Limitless: *"Elemental permanent spells you cast from your hand
+gain evoke {4} as you cast them."* `grant_warp`'s shape with evoke's rider
+(702.74a): `evoke_cost` is the price and `affects_spells` the spells, read by
+`player_statics.granted_evoke_cost` through `casting.evoke_granted` every time
+`casting._cast_options` builds the lines, and offered as an extra line beside
+the printed one (`Action.granted_evoke`, the price string, labelled
+"(evoke {4})"). "Permanent spells" is `not_types: ["Instant", "Sorcery"]`.
+
+**Hand-only**, which is the printed "from your hand" and the gate a printed
+evoke has too, so the filter takes no zone key. Never beside a free cast or
+airbend's price, which already replace the mana cost.
+
+**The spell is evoked.** `Game._cast` sets the stack item's `evoked`, so
+`cast_evoked` and the `evoked` condition cannot tell a granted evoke from a
+printed one — except on a card whose evoke slot is dash or blitz
+(`evoke_label`), where `evoked` means "the dash cost was paid" and stays false.
+
+**The sacrifice is the rule's**: the Elemental prints no "it's sacrificed when
+it enters", so the cast stamps `cast_evoke_sacrifice` on the permanent as it
+lands and `triggers._candidate_abilities` yields the rules-supplied
+`carddef.EVOKE_SACRIFICE` enters trigger for it. Its own enters triggers fire
+beside it, which is the point of evoking. A card that prints a true evoke
+writes that sacrifice itself on `{"evoked": true}`, so it gets no second one
+(`casting.evoke_grant_owes_sacrifice`), and keeps its printed evoke line: the
+granted line is offered beside it only when the prices differ. A copy of the
+spell is evoked too (707.10); a later arrival of the same card is a new object
+and is not sacrificed.
+
+`affects_spells` and `evoke_cost` are required, the filter takes
+`WARP_GRANT_FILTER_KEYS`, and an X price is refused. The near miss is
+`grant_warp`, which exiles at the next end step rather than sacrificing on
+arrival. `tests/unit/keywords/test_grant_evoke.py` pins the price, the
+sacrifice beside the enters trigger, the printed-and-granted pair, the dash
+card, and the scope.
+
 ### `grant_miracle` — miracle handed to cards in your hand
 
 ```jsonc
@@ -753,6 +801,46 @@ the printed one. A cast-time payment made apart from the main one (splice, a
 madness cast) still passes no purpose, which withholds restricted mana: right
 for this token whenever that spell is not an artifact, and an under-permit, never
 an over-permit, when it is.
+
+#### A restriction on which pip the mana pays — `generic`
+
+```jsonc
+// Jegantha, the Wellspring — "{T}: Add {W}{U}{B}{R}{G}. This mana can't be
+// spent to pay generic mana costs."
+"mana_restriction": { "generic": false }
+```
+
+Every other key narrows *what the mana pays for*; `generic` narrows *which pip
+it pays*, and takes only `false` (`true` is ordinary mana and is refused, as is
+anything else). Alone it is the whole restriction: the three halves are all
+`"any"`, so it pays for any spell, any ability and any other payment, and
+`costs.mana_sources` offers it even with no purpose in mind
+(`ManaRestriction.purpose_free`). Beside `cast` or `activate` the halves mean
+what they always mean, omitted ones included, and the pip rule applies on top.
+It is the same on a mana ability and on an `add_mana` effect.
+
+What the mana pays, by 107.4e: a coloured pip, `{C}`, either half of a
+two-colour hybrid pip, a Phyrexian pip paid with mana, and a `{2/W}` pip the
+`{W}` way. What it never pays: generic mana, including a `{2/W}` pip's `{2}`
+half, and any tax, X or commander tax, which all land in the generic part.
+
+This one is enforced in the solver rather than by withholding a source, because
+the question is per pip. `ManaPool.spendable` answers a `mana.Spendable` — the
+six counts plus `locked`, how many of each can't pay generic — and
+`solve_payment` counts the same of every source whose restriction says so.
+`satisfies` and `assign_hybrid` give the locked mana to coloured and hybrid pips
+first and meet the generic part from the rest; `ManaPool.spend` takes it first
+for every non-generic pip and skips it for generic, so the payment cannot
+disagree with the offer. On a board with no such mana both run exactly as
+before. The restriction rides the pip, so it survives everything else that keeps
+a pip: `mana_doesnt_empty`, `mana_retention`, and `mana_becomes_colorless`, after
+which it pays a `{C}` pip and still no generic.
+
+The near miss is the restriction left off, which is five mana that casts
+anything — a strictly better card than Jegantha. Spending it "as though it were
+mana of any color" (Chromatic Orrery) folds the pips into generic first
+(`Requirement.as_any_color`), so the locked mana then pays nothing there: an
+under-permit, recorded in `docs/rules-coverage.md`.
 
 ### Restricted mana an *effect* made
 
@@ -2030,6 +2118,8 @@ they take `affects_player` instead of `affects` — the full list is
   "warp_cost": "{2}{R}", "affects_spells": { "types": ["Artifact"] } }
 { "kind": "static", "effect": "grant_blitz", "affects_player": "you",
   "affects_spells": { "types": ["Creature"], "mana_value": { "op": ">=", "value": 4 } } }
+{ "kind": "static", "effect": "grant_evoke", "affects_player": "you",
+  "evoke_cost": "{4}", "affects_spells": { "subtypes": ["Elemental"] } }
 { "kind": "static", "effect": "blitz_cost_reduction", "affects_player": "you",
   "amount": { "commander_casts_this_game": "you" } }
 { "kind": "static", "effect": "reveal_library_top", "affects_player": "you" }
@@ -5680,6 +5770,41 @@ would be a rule with nowhere to apply. `INERT_KEYWORDS` is subtracted for that
 reason, and a keyword added to it must genuinely do nothing during a game;
 anything that does belongs in the engine instead.
 
+## Companion — a keyword that works outside the game
+
+```jsonc
+// Jegantha, the Wellspring
+"companion": "No card in your starting deck has more than one of the same mana symbol in its mana cost."
+```
+
+> Companion — No card in your starting deck has more than one of the same mana
+> symbol in its mana cost. *(If this card is your chosen companion, you may put
+> it into your hand from outside the game for {3} as a sorcery.)*
+
+`companion` is the condition after the dash, verbatim, without the reminder
+text. It does nothing in a game, and that is the rule rather than a
+simplification: companion functions outside the game and does nothing while
+the card is in any game zone (702.139a). The engine has no outside-the-game
+zone, so a companion card it sees came from the deck, where the printed line is
+exactly inert. Choosing a companion — the deck condition and the {3} special
+action that puts it into hand — is not modelled
+([rules-coverage.md](rules-coverage.md#not-implemented)).
+
+The field exists for the **residual gate**. The line is not a bare keyword, so
+`lift_keywords` cannot consume it, and nothing else on a card can carry it.
+`verify._covered` claims it strictly: the printed condition must be the declared
+one word for word (case, spacing and the closing full stop aside), so one
+companion's condition cannot claim another's line, and a card without the field
+leaves the line residual.
+
+The loader refuses an empty condition, one with the keyword or the dash written
+into it, and one carrying the reminder text — each a string gate 3 would never
+match. The template tier reads the printed line into the field.
+
+The near miss is the inert keyword family above. *Doctor's companion* is a
+partner variant, a bare `Keyword` with nothing to record; this one has a
+condition, and a `Keyword` is a bare string.
+
 ## Landwalk, and global attack prohibitions
 
     Stormtide Leviathan — "Islandwalk. All lands are Islands in addition to
@@ -7463,8 +7588,9 @@ Per event and never a pool, exactly as absorb is: every hit to the seat loses
 N, a hit of N or less is gone, and two shields add. `damage_source` is
 `replace_damage`'s dealer filter, read on the dealer's **current**
 characteristics (a crewed Vehicle is a creature, an uncrewed one is not), and a
-filter naming only `controller` reaches a spell on the stack, which is the
-Herb's "a source". Omitted, every source. `player_statics.prevented_player_damage`
+filter naming only `controller`, or one with `any_zone`, reaches a spell on the
+stack, which is the Herb's "a source" (see
+[card-dsl.md](card-dsl.md#damage-multiplied-on-the-way-out)). Omitted, every source. `player_statics.prevented_player_damage`
 answers it and `primitives.damage_player` reads it after the all-or-nothing
 preventions and before the damage multiplier — the order the protected player
 would choose.
@@ -8172,6 +8298,50 @@ own `active_zones: ["graveyard"]` permission, and on any other static.
 The near misses are the card-level `retrace: true`, which is retrace printed on
 the card being cast, and the same permission without `grants_retrace`, which
 casts at the printed cost and is the Edgar line, a much stronger card.
+
+#### One of each permanent type
+
+```jsonc
+// Muldrotha, the Gravetide -- "During each of your turns, you may play a land
+//  and cast a permanent spell of each permanent type from your graveyard. (If a
+//  card has multiple permanent types, choose one as you play it.)"
+{ "kind": "static", "effect": "play_lands_from_graveyard", "affects_player": "you",
+  "condition": { "is_your_turn": true }, "per_permanent_type": true },
+{ "kind": "static", "effect": "cast_from_graveyard", "affects_player": "you",
+  "affects_spells": { "any_types": ["Artifact", "Creature", "Enchantment",
+                                    "Planeswalker", "Battle"] },
+  "condition": { "is_your_turn": true }, "per_permanent_type": true }
+```
+
+`per_permanent_type` meters a graveyard permission once per permanent type
+(110.4a) each turn, each type in its own slot on the granting permanent
+(`player_statics.PERMANENT_TYPE_SLOTS`). The two statics of one card share the
+table: the land play is the land type's use, and each cast spends the use of
+the type its line names. Both are needed, because a land is played and never
+cast (305.9). The land play is still the turn's land drop (305.2), so an extra
+land drop does not buy a second land from the graveyard, and an unmetered
+`play_lands_from_graveyard` beside it (Crucible of Worlds) is used first and
+spends nothing.
+
+The choice a multi-type card makes "as you play it" is the choice of cast line.
+`casting.per_type_graveyard_casts` offers the printed-price lines once per type
+whose use is still open, each carrying `Action.graveyard_type`, so an artifact
+creature has an "(as creature)" and an "(as artifact)" line while both are
+open, and `Game._cast` bills the type the line named. The type is spelled in
+the label only where a second line for the card would otherwise read the same.
+An artifact land is played, never cast, and spends the land use. A card with no
+permanent type is not covered, whatever `affects_spells` says. Cost and timing
+are the card's own, and the permission is gone when the permanent granting it
+leaves.
+
+The loader refuses `per_permanent_type` beside `max_per_turn` (the cap is one
+per type), `grants_flashback`, `escape`, `grants_retrace` and
+`pay_life_instead`, on a card's own `active_zones: ["graveyard"]` permission,
+and on any other static.
+
+The near miss is one Edgar-shaped `cast_from_graveyard` static per type with
+`max_per_turn: 1`. Those share one counter on the granting permanent, so they
+allow one cast a turn in all rather than one of each type.
 
 #### Mayhem
 
@@ -13536,11 +13706,30 @@ battlefield for free.
 
 The object model already *is* a copy model: identity is `def_id` pointing at a
 `CardDef`, and `is_token` is a separate flag — so a token copy is a token whose
-`def_id` is the original's. That is not a shortcut. A copy copies the **printed
-card**, so the counters, damage and Auras piled onto the original are exactly
-what must not come with it. A token's copiable values also include what its
-creating effect set (707.2) — an X/X Shark's size, an eternalized token's 4/4 —
-so a copy of one carries those, with its own `except` on top.
+`def_id` is the original's. That is not a shortcut. A copy copies the
+**copiable values** (707.2), so the counters, damage and Auras piled onto the
+original are exactly what must not come with it. Those values are the printed
+card plus two things that are part of what the permanent *is*:
+
+- what a token's creating effect set — an X/X Shark's size, an eternalized
+  token's 4/4 — so a copy of one carries those, with its own `except_` on top;
+- the copy effect the permanent is under, with its exceptions (707.9b): a copy
+  of a Phyrexian Metamorph that entered as a copy of a Bear is an artifact
+  Bear. The token is made as that copy (`GameObject.enters_copy_effect`), so it
+  arrives as the Bear, its own `except_` sits on top of the inherited copy, and
+  it is never asked the Metamorph's "you may have this enter as a copy": the
+  card it copies does not print it.
+
+A permanent that has left the battlefield by the time the copy is made is
+copied as it last existed there (608.2h): Ashling, the Limitless's "create a
+token that's a copy of **it**" over `{"binding": "subject"}` of a sacrificed
+permanent, Saw in Half's `destroyed`, Jace, Cunning Castaway's `self_only`
+after his last loyalty. `zones.move_object` snapshots the copiable values as it
+leaves (`GameObject.left_copiable`), and `copy_permanent` reads the snapshot for
+a source off the battlefield. The snapshot answers only for that departure: a
+card that has moved since — embalm's exile cost, Mimic Vat's exile — and a card
+chosen as a **target** where it lies (Feldon of the Third Path's "target
+creature card in your graveyard") are copied as the cards they are.
 
 Unlike `create_token` it names no token id, so nothing has to be pre-declared and
 `validate_token_references` does not apply: what is being copied is only known
@@ -17140,10 +17329,12 @@ of these labels" and returns the index, so legality, `game.apply` and the
 authoring verifier's auto-answer table all work unchanged. Reach for an existing
 `ask_*` before adding a kind; this is the same lesson `two_piles` teaches.
 
-The prompt offers every creature subtype the **card pool** contains, sorted. The
-rules say any creature type; a type no card in the game has is a choice with no
-consequence, and the full Comprehensive Rules list would make the prompt
-unusable without making any card play differently.
+The prompt offers every creature type the **card pool** prints on a Creature or
+Kindred card (`CardRegistry.creature_types`), sorted and kept inside
+`enums.CREATURE_TYPES`, so Dryad Arbor's Forest is not offered. The rules say
+any creature type; a type no card in the game prints is a choice no card plays
+differently from another unprinted one (a changeling is all of them alike), and
+the full Comprehensive Rules list would make the prompt unusable.
 
 *Divergence*: the printed line is "**as** this artifact enters", a replacement
 that cannot be responded to. `zones._enter_battlefield` applies enter-
@@ -17208,7 +17399,7 @@ into every zone with `off_battlefield`.
 // aren't on the battlefield."
 { "kind": "static", "effect": "add_subtype",
   "affects":  { "types": ["Creature"] },
-  "subtypes": [ /* every creature type: the template's CHANGELING_SUBTYPES */ ],
+  "subtypes": "all_creature_types",
   "off_battlefield": true }
 ```
 
@@ -18738,6 +18929,18 @@ upkeeps later.
 // Thunderherd Migration -- "As an additional cost to cast this spell, reveal a
 // Dinosaur card from your hand or pay {1}."
 "additional_cost_options": [{ "reveal_from_hand": { "subtypes": ["Dinosaur"] } }, { "mana": "{1}" }]
+
+// Celestial Reunion -- "As an additional cost to cast this spell, you may choose
+// a creature type and behold two creatures of that type. … If this spell's
+// additional cost was paid and the revealed card is the chosen type, put that
+// card onto the battlefield instead of putting it into your hand."
+"additional_cost": { "choose_type": "creature_type",
+  "behold": { "types": ["Creature"], "subtypes": [{ "chosen_type_of": "self" }], "count": 2 } },
+"additional_optional": true,
+"spell_effects": [{ "op": "search_library", "player": "you", "count": 1, "reveal": true,
+  "selector": { "types": ["Creature"], "mana_value": { "op": "<=", "value": { "x": true } } },
+  "destination": "hand",
+  "destination_if": [{ "selector": { "subtypes": [{ "chosen_type_of": "self" }] }, "to": "battlefield" }] }]
 ```
 
 To behold is to choose a permanent you control matching the selector **or** reveal
@@ -18761,6 +18964,18 @@ nothing. The pool is built once, in `effects.behold.behold_pool`, for both forms
   permanent offered (`effects.behold.reveal_pool`). Same selector, same
   `count`, same 601.2a exclusion and the same reveal; a matching permanent you
   control does not pay it, which is why it is not `behold`.
+- **Of a type chosen while paying.** `choose_type: "creature_type"` beside a
+  `behold` whose `subtypes` is exactly `[{"chosen_type_of": "self"}]`. Paying
+  the cost asks for a creature type first, offering only the types with enough
+  creatures to behold (601.2h), then for the creatures of it; the cast line is
+  offered only while some type qualifies. The type rides on the stack item
+  (a copy keeps it) and is written onto the spell as it resolves, so every
+  `{"chosen_type_of": "self"}` in `spell_effects` reads it -- and an unpaid
+  "you may" chose nothing, so "the chosen type" matches nothing. A spell's
+  `additional_cost` or `additional_cost_options` only, never repeatable. The
+  near misses are the `choose_type` op, which chooses at resolution after the
+  behold was paid with some other type, and a literal `subtypes`, which fixes
+  the tribe when the card is written.
 
 The near miss is `may` with an `exists` condition over the battlefield and hand:
 it never asks which object and never reveals the card, so it is a cheaper card.
@@ -18769,7 +18984,10 @@ and a later line returns it, and this capability does not say it.
 
 The loader refuses, for both costs, a missing or empty selector, a `zone` or
 `controller` in it (both are fixed by the action), a `count` below 1, and an op with no `effects`,
-`else` or `as` to read the result.
+`else` or `as` to read the result. For `choose_type` it refuses an axis other
+than `creature_type`, a cost with no `behold` of the chosen type, any cost but a
+spell's additional cost, a repeatable one, and a spell's `behold` of the chosen
+type with no `choose_type` to choose it.
 
 ## Connive
 

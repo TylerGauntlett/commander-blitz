@@ -10,6 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from commanderblitz.engine.carddef import CardDef
+from commanderblitz.engine.enums import CREATURE_TYPES
 from commanderblitz.engine.errors import DeckError, DslError
 
 from .loader import load_card_file, load_deck_file
@@ -137,12 +138,18 @@ class CardRegistry:
         a choice with no consequence. Cached on first use because both askers --
         `choose_type`'s prompt and `text_change`'s candidate list -- walk the
         whole registry to build it, and the registry is immutable.
+
+        Kindred cards count (308.3: their subtypes are creature types), and the
+        survey is kept inside `CREATURE_TYPES`: a Dryad Arbor's Forest or an
+        artifact creature's Equipment is printed on a Creature but is no
+        creature type, and "choose a creature type" must not offer it.
         """
         if self._creature_types is None:
+            creature_types = frozenset(CREATURE_TYPES)
             found: set[str] = set()
             for card in self._cards.values():
-                if "Creature" in card.types:
-                    found.update(card.subtypes)
+                if "Creature" in card.types or "Kindred" in card.types:
+                    found.update(s for s in card.subtypes if s in creature_types)
             self._creature_types = frozenset(found)
         return self._creature_types
 

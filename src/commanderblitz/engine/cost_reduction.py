@@ -428,7 +428,8 @@ def _object_matches(
         power, toughness = c.power, c.toughness
     else:
         card = state.card_of(obj)
-        types, subtypes, supertypes = card.types, card.subtypes, card.supertypes
+        types, supertypes = card.types, card.supertypes
+        subtypes = card.subtypes | card.cda_subtypes  # 604.3: changeling everywhere
         keywords, colors = card.keywords, card.colors
         power, toughness = card.power or 0, card.toughness or 0
     if (want := filt.get("types")) and not set(want).issubset(types):

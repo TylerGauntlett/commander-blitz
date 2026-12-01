@@ -760,7 +760,7 @@ line each is [card-dsl-reference.md#selectors](card-dsl-reference.md#selectors).
   "self_only": true,              // this permanent only
   "extreme": { "of": "toughness", "pick": "least" },  // "...with the least toughness"
   "count": 1,                     // an int, or "all", or "any" -- see below
-  "optional": true,               // "you may ... a card" -- exactly N, or none
+  "optional": true,               // "you may ... a card", "up to N" -- any number from none to N
   "chooser": "controller",        // controller|owner|none
   "random": false,
   "name": "Forest",
@@ -2437,6 +2437,7 @@ Anywhere a number is expected -- the leaf list is
 { "mana_symbols": { "of": ["W", "B"],           // devotion to white and black
                     "objects": { "controller": "you" } } }
 { "colors_of_mana_spent": true }                // sunburst, converge
+{ "mana_spent_of_color": "G" }                  // how much green paid for it ("if {G}{G} was spent")
 { "rolled": { "binding": "roll" } }             // how many dice a roll_dice threw
 { "rolled": { "binding": "roll",                // …how many came up even
               "parity": "even" } }              //    ("odd" is the other half)
@@ -4123,7 +4124,8 @@ A copy applied as a permanent enters overwrites every copiable value the object
 had (613.2a, 707.2), so a token's own creating exception (`copy_overrides`) does
 not apply while it is copying: only this exception does. A token copy of a card
 with this replacement is asked the question too, by `copy_permanent` before the
-token is made, unless what it copied was itself copying something.
+token is made, unless what it copied was itself copying something: that token is
+a copy of the copy (707.2), and the card it copies does not print the clause.
 
 `copying` is required on the event; `copying`, `except_` and a non-default
 `duration` are refused on the other four. Always an
@@ -4204,8 +4206,10 @@ supertype, and a position the card does not print.
 
 The near miss is a `grant_keyword` or `grant_ability` after the copy: a layer-6
 grant, not part of what the copy is; likewise `animate` or `add_subtype` for a
-type, a layer-4 effect rather than a copiable value. A copy of a copy still takes only the
-copied card's printed face ([rules coverage](rules-coverage.md)).
+type, a layer-4 effect rather than a copiable value. A `become_copy` of a permanent that is
+itself copying still takes only the copied card's printed face, without the first copy's
+exception ([rules coverage](rules-coverage.md)); a token copy (`copy_permanent`) takes the
+whole copy ([cookbook](card-dsl-cookbook.md#token-copies)).
 
 ### A permanent whose arrival is itself replaced
 
@@ -4313,6 +4317,12 @@ card's own owner's copy of that zone.
   "damage_source": { "controller": "you", "exclude_self": true },
   "affects_player": "opponent",
   "affects": { "controller": "opponent" } }
+
+// Collective Inferno: "double all damage that sources you control of the
+//  chosen type would deal" -- a source, with a quality, in any zone
+{ "effect": "replace_damage", "damage_multiplier": 2,
+  "damage_source": { "any_zone": true, "controller": "you",
+                     "subtypes": [{ "chosen_type_of": "self" }] } }
 ```
 
 **Two axes, one per static.** `damage_multiplier` is "double that damage" (2 or
@@ -4375,20 +4385,35 @@ Dropping the pair instead is the loud version of the same mistake: Twinflame
 Tyrant without them is Furnace of Rath restricted to your sources, doubling your
 own sweeper onto your own board and your own painland's ping onto you.
 
-**"A source you control" is not "a permanent you control."** 109.5's source of
-damage is the instant on the stack as readily as the creature on the
-battlefield, and for a burn spell the dealer `op_damage` passes down *is* the
-resolving spell object. The static filter language refuses anything off the
-battlefield by construction, so the widening is keyed on the filter's shape
-rather than a new key: a `damage_source` naming **only** `controller` is
-answered off the dealer's controller in whatever zone it stands, and the moment
-a card names a type, an attachment or any other characteristic it is describing
-a permanent and gets the permanent reading. `exclude_self` beside `controller`
-keeps the widened reading — Thor's "**another** source you control" is still a
-source in any zone, and only the static's own permanent is left out. The Flail's
-"another **creature**" and the Tyrant's "a **source** you control" are different
-sentences, and the filters say so. An *empty* `damage_source` is not the widened shape — `{}` keeps
-the default `controller: "you"` and so means "a permanent you control".
+**"A source" is not "a permanent."** 109.5's source of damage is the instant
+on the stack as readily as the creature on the battlefield, and for a burn
+spell the dealer `op_damage` passes down *is* the resolving spell object; while
+109.2 makes "a creature", "a Goblin", "equipped creature" with no "source",
+"spell" or "card" a permanent. `damage_source` has two readings, and the
+printed noun picks:
+
+| `damage_source` | reads | the sentence | witness |
+| --- | --- | --- | --- |
+| only `controller` (and `exclude_self`) | the dealer's controller, any zone | "a source you control", "**another** source you control" | Twinflame Tyrant, Thor |
+| `any_zone: true` beside a quality | the controller and the dealer's current face, any zone | "a **Giant** source", "a **red** source", "sources … **of the chosen type**" | Calamity Bearer, Torbran, Collective Inferno |
+| anything else | a permanent, after every layer | "equipped creature", "another creature", "a Lizard you control" | Inquisitor's Flail, Valley Flamecaller |
+
+A source's quality is read off its **current** characteristics wherever it
+deals from: `chars` for a permanent, so a changeling and a creature granted the
+type (Arcane Adaptation, Maskwood Nexus, "it becomes a Dragon") count; and the
+card's off-battlefield face for anything else — its changeling CDA (604.3) and
+the type grants that reach past the battlefield — so a Kindred instant of the
+chosen type doubles from the stack. A face-down spell shows no quality and
+matches none. "You control" is the spell's controller on the stack and the
+player who has an emblem. Beside `any_zone` the loader takes only the keys a
+card face has (`player_statics.DAMAGE_SOURCE_FACE_KEYS`) plus `controller` and
+`exclude_self`, and refuses `tapped`, `attached` and the rest that describe only
+a permanent; `any_zone` is only ever `true`. The near miss is the same filter
+without it: "a Goblin you control" adds to the Goblin creature and not to the
+Kindred Goblin instant, which is not a Goblin permanent.
+
+An *empty* `damage_source` is neither widened shape — `{}` keeps the default
+`controller: "you"` and so means "a permanent you control".
 
 Read in `primitives.damage_permanent` and `primitives.damage_player`, the two
 points every damage passes through, so deathtouch marks the doubled number,
@@ -4478,13 +4503,33 @@ X the caster could announce -- `casting.life_x_ceiling`, the life total less the
 targets' life tax -- and the announcement is then floored at that line's target
 count.
 
-The loader accepts it only as a **top-level spell effect**, over a `permanent`
-spec the spell declares, with no other recipient (`objects`, `player`, `target`)
-beside it. Refused: a fixed target count larger than a printed amount, and an
-amount reading the announced X unless an additional `pay_life_x` cost announces
-it -- a mana {X} is announced after the targets, because its ceiling reads cost
-reductions that read them. Dividing among players or "any target", and dividing
-on an ability, are not modelled.
+**On a triggered ability** -- Fury, "When this creature enters, it deals 4
+damage divided as you choose among any number of target creatures and/or
+planeswalkers":
+
+```jsonc
+{ "kind": "triggered", "trigger": { "event": "self_enters" },
+  "targets": [ { "id": "t1", "kind": "permanent", "count": "any",
+                 "selector": { "any_types": ["Creature", "Planeswalker"], "controller": "any" } } ],
+  "effects": [ { "op": "damage", "amount": { "const": 4 }, "divided": "t1" } ] }
+```
+
+603.3d makes 601.2d's announcement as the trigger is put on the stack:
+`stack.push_triggered_ability` caps the "any number" pick at the amount
+(`engine.division.ability_division_caps`), then asks the split over the targets
+just chosen with the same walk and purpose (`engine.division.ask_damage_division`)
+-- before the ability is on the stack, so no response can come between. The
+amount is read then, with the trigger's bindings, and rides on the item as
+`bindings["distribution"]`; resolution is the spell's.
+
+The loader accepts it only as a **top-level effect of a spell or a triggered
+ability**, over a `permanent` spec that spell or ability declares, with no other
+recipient (`objects`, `player`, `target`) beside it. Refused: a fixed target
+count larger than a printed amount; on a spell, an amount reading the announced
+X unless an additional `pay_life_x` cost announces it -- a mana {X} is announced
+after the targets, because its ceiling reads cost reductions that read them; on
+a trigger, an amount reading X at all. Dividing among players or "any target",
+and dividing damage on an activated ability, are not modelled.
 
 ### Doubling the counters on a permanent
 
@@ -6922,6 +6967,39 @@ reselection must not reach.
 the ability's own controller, so that key can only ever ask about you. See
 ["During their turn"](card-dsl-cookbook.md#during-their-turn--whose-turn-a-trigger-means) in the cookbook.
 
+### "If this spell was foretold"
+
+```jsonc
+// Haunting Voyage — "Return up to two creature cards of that type from your
+// graveyard to the battlefield. If this spell was foretold, return all creature
+// cards of that type from your graveyard to the battlefield instead."
+{ "op": "choose_type", "prompt": "Choose a creature type" },
+{ "op": "if", "condition": { "foretold": true },
+  "then": [ { "op": "return_from_graveyard", "destination": "battlefield",
+              "objects": { "zone": "graveyard", "owner": "you", "types": ["Creature"],
+                           "subtypes": [ { "chosen_type_of": "self" } ], "count": "all" } } ],
+  "else": [ { "op": "return_from_graveyard", "destination": "battlefield",
+              "objects": { "zone": "graveyard", "owner": "you", "types": ["Creature"],
+                           "subtypes": [ { "chosen_type_of": "self" } ],
+                           "count": 2, "optional": true } } ] }
+```
+
+`foretold` is true of a spell that was a **foretold card** as it was cast out of
+exile: one its foretell ability exiled (702.143a). `stack.push_spell` stamps it
+on the object as the card leaves exile, because the foretelling is forgotten the
+moment the card moves (400.7), and it is never cleared, so a permanent spell's
+own enters trigger can ask it as well. It is a literal `true` or `false`; the
+loader refuses anything else.
+
+It asks about the card's history, not the price: a foretold card cast out of
+exile for some other cost — free, under a play permission — was still foretold.
+A copy was never cast (707.10) and is never foretold.
+
+The near miss is `cast_from_exile`, which is wider on purpose: a plotted card,
+an Adventure's creature half and an impulse-drawn card were cast from exile
+without being foretold, and a card that branched on it would take its "instead"
+half for all of them. `zone_is` answers "stack" for every resolving spell.
+
 ## Triggers
 
 The event list is
@@ -7322,7 +7400,43 @@ Events: `self_enters` · `permanent_enters` · `dies` · `creature_dies` ·
 `becomes_monarch` ·
 `counter_placed` · `sacrificed` · `leaves_graveyard` · `put_into_graveyard` · `token_created` · `draw` · `discard` · `cycle` ·
 `ability_activated` · `damage_prevented` · `deals_damage_to_player` ·
-`searches_library` · `wins_coin_flip` · `wins_clash` · `gives_gift` · `turned_face_up` · `state`
+`searches_library` · `wins_coin_flip` · `wins_clash` · `gives_gift` · `turned_face_up` · `transforms` · `state`
+
+### `transforms` — "Whenever this creature transforms into …"
+
+A permanent turned over in place (701.28) by `transform` — the op, a daybound
+or nightbound permanent as day and night change, or anything else that calls
+`primitives.transform` — fires `transforms` once the new face is showing. The
+subject is the permanent as it now is, so `source: "self"` is "this creature",
+`controller` asks who controls it and a `filter` asks the face it turned to.
+
+"Into <this face>" is not a key. Triggers look at the game after the event
+(603.2), and after a transformation the abilities that exist are the new
+face's, so a self trigger printed on a face hears only transformations *into*
+that face. Write it on the face the printed line names:
+
+```jsonc
+// Ashling, Rimebound (the back face)
+{ "kind": "triggered",
+  "text": "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.",
+  "trigger": { "event": "transforms", "source": "self" },
+  "effects": [ { "op": "add_mana", "any_one_color": true, "amount": { "const": 2 },
+                 "mana_restriction": { "cast": [[{ "mana_value": { "op": ">=", "value": 4 } }]] } } ] }
+```
+
+"Enters or transforms into" and "transforms into … and at the beginning of your
+first main phase" are two triggered abilities claiming one printed line, the
+same `text` on each: one `transforms`, the other `self_enters` or
+`precombat_main` with `controller: "you"`. Another permanent transforming is
+`controller` plus a `filter` without `source` — "whenever a permanent you
+control transforms into a Phyrexian" is `{ "event": "transforms", "controller":
+"you", "filter": { "subtypes": ["Phyrexian"] } }`.
+
+Entering transformed is not transforming: `exile_and_return` with `face:
+"back"` and a disturb cast put the permanent onto the battlefield back face up
+and fire `self_enters` on the back face, never `transforms`. A permanent already
+showing the face a forced `to_back` asks for does not transform and fires
+nothing.
 
 ### `state` — "When there are four or more page counters on this artifact"
 
@@ -7556,6 +7670,42 @@ source was spent: it reads a set with one entry per source, so a Desert that
 taps for two is one entry there and two here. `mana_spent_of` is the total
 with no filter. The loader refuses an empty filter and any key a remembered
 source cannot answer.
+
+### `mana_spent_of_color` — how much of one color was spent
+
+"When this creature enters, **if {G}{G} was spent to cast it**, exile target
+artifact or enchantment an opponent controls" — Wistfulness, and Shadowmoor's
+"if {R}{R} was spent" cards.
+
+```jsonc
+"trigger": { "event": "self_enters", "source": "self",
+             "condition": { "cmp": ">=", "left": { "mana_spent_of_color": "G" },
+                            "right": { "const": 2 } } }
+```
+
+The number of **units** of one color spent to cast the source object. The
+argument is one color letter, `W`, `U`, `B`, `R` or `G`; the loader refuses
+anything else, colorless included, because `{C}` is not a color. Mana spent on
+the **generic** part counts, as it does for sunburst: a {2}{G} spell paid off
+three Forests had three green spent. A **hybrid** pip counts as the half that
+was actually paid, so Wistfulness's evoke cost {G/U}{G/U} paid with two Forests
+fires the green trigger, with two Islands the blue one, and with one of each
+neither.
+
+`ManaPool.spend` counts each color as it takes the pips and `pay_mana`
+accumulates the counts onto the cast object (`GameObject.mana_spent_by_color`).
+Read off the source object like `colors_of_mana_spent`: a spell's own
+`spell_effects`, or the permanent it became. The record belongs to one cast. It
+is zeroed where a cast begins, so a card cast again starts over, and on any
+arrival onto the battlefield other than its own resolution, so a reanimated or
+flickered permanent reads 0. It is **not** cleared as the permanent leaves: an
+evoked creature's sacrifice resolves before its enters triggers, and each one
+re-asks its intervening-if (603.4) of the card in the graveyard.
+
+The near misses: `colors_of_mana_spent` is how many **distinct** colors were
+spent, a set that cannot tell one green from two; `mana_spent_of` is the total
+of every color; `mana_symbols` counts printed pips, which a hybrid cost has of
+both colors whatever was paid.
 
 ### Discarding a whole hand, and reading the greatest that went
 
@@ -8319,6 +8469,46 @@ object, so a creature made a Human is spared like a printed one. `not_types`
 is a complement over card types and says something else; an `any_of` over
 every other creature type is not a finite spelling of it. Cost-reduction
 filters read it too.
+
+#### Changeling — a characteristic-defining type line, in every zone
+
+```jsonc
+// Omni-Changeling, Crib Swap: "Changeling (This card is every creature type.)"
+{ "kind": "static", "effect": "add_subtype", "affects": { "self_only": true },
+  "subtypes": "all_creature_types" }
+```
+
+`"all_creature_types"` is every creature type (205.3m): the loader writes
+`enums.CREATURE_TYPES` in its place before validation
+(`schema.expand_all_creature_types`), so the compiled card holds plain names
+and every reader of a subtype set is unchanged. It is the whole value of
+`subtypes` on an `add_subtype` static or op or an `animate` ("with all creature
+types", Mutavault), or of a copy exception's `add_subtypes`; anywhere else —
+a selector's or a lord's `subtypes`, `set_creature_types`, a printed type line —
+it is refused at load. A literal list of types is the near miss: a changeling
+missing one type is no Elk to Jegantha and no Sorcerer to a Sorcerer lord.
+`CREATURE_TYPES` is the catalog's creature types plus the 205.3m types it has
+no card of, pinned by a test that re-derives it, so a catalog refresh that
+prints a new type fails until the list has it.
+
+An unconditional `add_subtype` whose `affects` is exactly `self_only` is the
+card's characteristic-defining ability (702.73a), and 604.3 has a CDA work in
+every zone, applied first in layer 4 (613.3). `CardDef.cda_subtypes` collects
+those subtypes off the face's abilities (a `chosen_type_of` entry is skipped:
+a card that is not a permanent has chosen nothing), and the readers of a card
+face union them in: `chars()` off the battlefield, a selector searching a hand,
+library, graveyard or exile (`characteristics.off_battlefield_face`, so a
+`reveal_from_hand` cost, `behold` and a search find "an Elemental card"), a
+trigger filter's subject ("whenever you cast an Elemental spell", "whenever
+another Elf enters"), `_matches_printed` (spell cost reductions, the
+`affects_spells` of `grant_evoke` and the other spell grants, cast-ledger
+counts, and another static's filter, so an Elemental lord pumps a changeling),
+restricted mana's spell purpose (Cavern of Souls) and a commander's types in
+the command zone. A Kindred changeling instant is an Elemental spell. A
+conditional `add_subtype` is an ordinary static and works on the battlefield
+only. Nothing off the battlefield removes a CDA; on it, a face that already
+holds derived types (`derived`, `derived_types`) is read without re-adding them,
+so "it becomes a Frog" still replaces the changeling's types in `chars()`.
 
 `mana_value` in `affects` is a threshold over the printed mana value — "each
 artifact you control **with mana value 4 or greater**" (Bello, Bard of the
@@ -9220,6 +9410,7 @@ The cookbook's subsystem chapters, one line each:
 - [Surveil — the `surveil` op and the `surveils` trigger](card-dsl-cookbook.md#surveil--the-surveil-op-and-the-surveils-trigger)
 - [Which mechanism a printed keyword lands on](card-dsl-cookbook.md#which-mechanism-a-printed-keyword-lands-on)
 - [The inert keywords — partner, choose a Background and Doctor's companion](card-dsl-cookbook.md#the-inert-keywords--partner-choose-a-background-and-doctors-companion)
+- [Companion — a keyword that works outside the game](card-dsl-cookbook.md#companion--a-keyword-that-works-outside-the-game)
 - [Landwalk, and global attack prohibitions](card-dsl-cookbook.md#landwalk-and-global-attack-prohibitions)
 - [Attack requirements](card-dsl-cookbook.md#attack-requirements)
 - ["That player can't attack you"](card-dsl-cookbook.md#that-player-cant-attack-you)
