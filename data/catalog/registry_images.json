@@ -1279,6 +1279,19 @@
     "artist": "Karla Ortiz",
     "scryfall_id": "599c3c9f-dfb7-4357-9d9c-9a1a4616b103"
   },
+  "ashling_rekindled_ashling_rimebound": {
+    "artist": "Chuck Lukacs",
+    "scryfall_id": "7110cae6-b0ed-4495-9f36-751ce25c9538"
+  },
+  "ashling_rimebound": {
+    "artist": "Chuck Lukacs",
+    "back": true,
+    "scryfall_id": "7110cae6-b0ed-4495-9f36-751ce25c9538"
+  },
+  "ashling_the_limitless": {
+    "artist": "Kai Carpenter",
+    "scryfall_id": "5924c01f-2815-4e37-b700-3ba6cc81e0e4"
+  },
   "ashling_the_pilgrim": {
     "artist": "Wayne Reynolds",
     "scryfall_id": "4c687123-6c34-4aef-8350-70a72b5fb58f"
@@ -3583,6 +3596,10 @@
     "artist": "Amy Weber",
     "scryfall_id": "e7ca1534-0049-4672-9677-99f1ba00fb78"
   },
+  "celestial_reunion": {
+    "artist": "Justin Gerard",
+    "scryfall_id": "583b2863-aca1-4dab-9196-ea453b5d9454"
+  },
   "celestine_the_living_saint": {
     "artist": "Irina Nordsol",
     "scryfall_id": "6a5bd8cd-8f5c-4a92-bdfc-9798c1731c2d"
@@ -4114,6 +4131,10 @@
   "collective_effort": {
     "artist": "Toni Infante",
     "scryfall_id": "124c1b71-6489-4611-a2f5-31c0edd8639d"
+  },
+  "collective_inferno": {
+    "artist": "Jason A. Engle",
+    "scryfall_id": "1ec084cc-997d-4079-b445-8f701ec3c277"
   },
   "collective_resistance": {
     "artist": "Raoul Vitale",
@@ -8428,6 +8449,10 @@
     "artist": "Wayne Reynolds",
     "scryfall_id": "f376ec9b-48ac-4ed7-bfa2-60e9dca32dd7"
   },
+  "fury": {
+    "artist": "Victor Adame Minguez",
+    "scryfall_id": "932d0fb9-382d-464a-9427-b91fa2398cdb"
+  },
   "furycalm_snarl": {
     "artist": "Bastien Grivet",
     "scryfall_id": "7ea812d3-af71-4667-ab70-4814a54246f7"
@@ -10056,6 +10081,10 @@
     "artist": "Liiga Smilshkalne",
     "scryfall_id": "8418fd80-2c92-40d4-87de-0c149f6815bc"
   },
+  "haunting_voyage": {
+    "artist": "Ryan Yee",
+    "scryfall_id": "203ddc5e-3824-4a97-b97d-aeda7b82c704"
+  },
   "haven_of_the_spirit_dragon": {
     "artist": "Raymond Swanland",
     "scryfall_id": "3ef1e028-2c7a-4bd3-8859-1aa5fd26abbc"
@@ -11552,6 +11581,10 @@
   "jedit_s_dragoons": {
     "artist": "John Matson",
     "scryfall_id": "3f190c65-f939-4453-95d7-9acb36cf97c2"
+  },
+  "jegantha_the_wellspring": {
+    "artist": "Chris Rahn",
+    "scryfall_id": "79ec30d9-daf7-4f1d-ac16-4d11e8160d97"
   },
   "jenara_asura_of_war": {
     "artist": "Chris Rahn",
@@ -14766,6 +14799,10 @@
   "mulch": {
     "artist": "Lucas Graciano",
     "scryfall_id": "9f6afdab-b41f-4713-b74a-e90e8bbbaf0a"
+  },
+  "muldrotha_the_gravetide": {
+    "artist": "Jason Rainville",
+    "scryfall_id": "705b4d97-2f50-47f7-9053-d748f4337553"
   },
   "mulldrifter": {
     "artist": "MSCHF",
@@ -26075,6 +26112,10 @@
   "wistful_selkie": {
     "artist": "Mark Tedin",
     "scryfall_id": "fb74a444-0f77-4369-95db-666be769bfc9"
+  },
+  "wistfulness": {
+    "artist": "Paolo Parente",
+    "scryfall_id": "280eb666-e918-4640-9c43-19bc71af06b6"
   },
   "witch_blessed_meadow": {
     "artist": "SimzArt",
