@@ -13701,11 +13701,30 @@ battlefield for free.
 
 The object model already *is* a copy model: identity is `def_id` pointing at a
 `CardDef`, and `is_token` is a separate flag — so a token copy is a token whose
-`def_id` is the original's. That is not a shortcut. A copy copies the **printed
-card**, so the counters, damage and Auras piled onto the original are exactly
-what must not come with it. A token's copiable values also include what its
-creating effect set (707.2) — an X/X Shark's size, an eternalized token's 4/4 —
-so a copy of one carries those, with its own `except` on top.
+`def_id` is the original's. That is not a shortcut. A copy copies the
+**copiable values** (707.2), so the counters, damage and Auras piled onto the
+original are exactly what must not come with it. Those values are the printed
+card plus two things that are part of what the permanent *is*:
+
+- what a token's creating effect set — an X/X Shark's size, an eternalized
+  token's 4/4 — so a copy of one carries those, with its own `except_` on top;
+- the copy effect the permanent is under, with its exceptions (707.9b): a copy
+  of a Phyrexian Metamorph that entered as a copy of a Bear is an artifact
+  Bear. The token is made as that copy (`GameObject.enters_copy_effect`), so it
+  arrives as the Bear, its own `except_` sits on top of the inherited copy, and
+  it is never asked the Metamorph's "you may have this enter as a copy": the
+  card it copies does not print it.
+
+A permanent that has left the battlefield by the time the copy is made is
+copied as it last existed there (608.2h): Ashling, the Limitless's "create a
+token that's a copy of **it**" over `{"binding": "subject"}` of a sacrificed
+permanent, Saw in Half's `destroyed`, Jace, Cunning Castaway's `self_only`
+after his last loyalty. `zones.move_object` snapshots the copiable values as it
+leaves (`GameObject.left_copiable`), and `copy_permanent` reads the snapshot for
+a source off the battlefield. The snapshot answers only for that departure: a
+card that has moved since — embalm's exile cost, Mimic Vat's exile — and a card
+chosen as a **target** where it lies (Feldon of the Third Path's "target
+creature card in your graveyard") are copied as the cards they are.
 
 Unlike `create_token` it names no token id, so nothing has to be pre-declared and
 `validate_token_references` does not apply: what is being copied is only known

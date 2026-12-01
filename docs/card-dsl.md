@@ -4124,7 +4124,8 @@ A copy applied as a permanent enters overwrites every copiable value the object
 had (613.2a, 707.2), so a token's own creating exception (`copy_overrides`) does
 not apply while it is copying: only this exception does. A token copy of a card
 with this replacement is asked the question too, by `copy_permanent` before the
-token is made, unless what it copied was itself copying something.
+token is made, unless what it copied was itself copying something: that token is
+a copy of the copy (707.2), and the card it copies does not print the clause.
 
 `copying` is required on the event; `copying`, `except_` and a non-default
 `duration` are refused on the other four. Always an
@@ -4205,8 +4206,10 @@ supertype, and a position the card does not print.
 
 The near miss is a `grant_keyword` or `grant_ability` after the copy: a layer-6
 grant, not part of what the copy is; likewise `animate` or `add_subtype` for a
-type, a layer-4 effect rather than a copiable value. A copy of a copy still takes only the
-copied card's printed face ([rules coverage](rules-coverage.md)).
+type, a layer-4 effect rather than a copiable value. A `become_copy` of a permanent that is
+itself copying still takes only the copied card's printed face, without the first copy's
+exception ([rules coverage](rules-coverage.md)); a token copy (`copy_permanent`) takes the
+whole copy ([cookbook](card-dsl-cookbook.md#token-copies)).
 
 ### A permanent whose arrival is itself replaced
 

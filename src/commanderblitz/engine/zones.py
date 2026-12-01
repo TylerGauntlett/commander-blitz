@@ -351,6 +351,11 @@ def move_object(
     # "when this dies" must not hear its departure (603.10a looks back at the
     # shell). An Ashcloud Phoenix that dies face down stays in the graveyard.
     left_face_down = was_on_battlefield and obj.face_down
+    # And its copiable values (707.2), for the same reason: the copy effect it
+    # was under goes with `reset_permanent_state`, and "create a token that's a
+    # copy of **it**" (Ashling, the Limitless) about a permanent that has left
+    # copies it as it last existed on the battlefield (608.2h).
+    left_copiable = obj.copiable_values() if was_on_battlefield else None
     # "If that mana is spent on a creature spell, **it gains haste until end of
     # turn**" (Arena of Glory). Snapshotted for `left_with`'s reason and carried
     # the other way: `reset_permanent_state` empties it a few lines below, and
@@ -434,6 +439,16 @@ def move_object(
 
     obj.left_with = left_with
     obj.left_face_down = left_face_down
+    obj.left_copiable = left_copiable
+    if to_zone is Zone.BATTLEFIELD and obj.enters_copy_effect is not None:
+        # A token copy of a permanent that was copying something arrives as
+        # that copy (707.2): after the reset, which clears `copying`, and
+        # before anything reads the arriving face -- its replacements and the
+        # enters event are the copied card's, as for a copy applied as a
+        # permanent enters (614.1b).
+        obj.apply_copy_effect(obj.enters_copy_effect)
+        obj.enters_copy_effect = None
+        card = state.card_of(obj)
     if to_zone is Zone.BATTLEFIELD:
         obj.mana_granted_keywords = mana_granted_keywords
         obj.mana_spent_origins = mana_spent_origins
@@ -2220,6 +2235,7 @@ def _enter_battlefield(
                 ):
                     exception = {}
                 obj.copying = copy_on_arrival
+                obj.copy_overrides_with_copy = False
                 obj.copying_until_eot = replacement.get("duration") == "end_of_turn"
                 added = exception.get("add_keywords")
                 obj.copying_keywords = frozenset(added) if added else None

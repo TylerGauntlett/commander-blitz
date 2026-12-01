@@ -1876,6 +1876,7 @@ def create_token(
     copies: Sequence[tuple[str, Mapping[str, Any] | None]] = (),
     embalmed: bool = False,
     enters_copies: Sequence[str | None] = (),
+    copy_effect: Mapping[str, Any] | None = None,
 ) -> list[int]:
     """Put ``count`` copies of a token onto the battlefield under ``controller``.
 
@@ -1929,6 +1930,11 @@ def create_token(
     a substitution. ``enters_copies`` is the as-enters copy answer for each
     token in creation order (`GameObject.enters_copy_of`), asked by the effect
     layer a moment before this call over the same `token_plan`.
+
+    ``copy_effect`` is the copy effect a copy of a permanent that was itself
+    copying something inherits (`objects.CopiableValues.effect`, 707.2), set on
+    every token that is not a substitution and applied as it arrives
+    (`GameObject.enters_copy_effect`), with ``overrides`` live on top of it.
     """
     if count > 0:
         # The creation event, for "the first time you would create one or more
@@ -1963,6 +1969,8 @@ def create_token(
             # Vizier of Many Faces' "except if this creature was embalmed".
             # A substituted token is not the one embalm made.
             obj.embalmed = embalmed and not substituted
+            if copy_effect is not None and not substituted and not copy_overrides:
+                obj.enters_copy_effect = dict(copy_effect)
             # And the as-enters copy its controller already chose for it
             # (`effects.tokens.ask_token_enters_copies`), one answer per token
             # in the order this loop makes them.
