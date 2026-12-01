@@ -10112,7 +10112,14 @@
       "oracle_text": "As this land enters, you may reveal a Giant card from your hand. If you don't, this land enters tapped.\n{T}: Add {R} or {W}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "subtypes": [
+                "Giant"
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -21562,7 +21569,14 @@
       "oracle_text": "As this land enters, you may reveal a Goblin card from your hand. If you don't, this land enters tapped.\n{T}: Add {B} or {R}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "subtypes": [
+                "Goblin"
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -56480,7 +56494,23 @@
       "oracle_text": "As this land enters, you may reveal an Island or Swamp card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {B}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Island"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Swamp"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -117001,7 +117031,23 @@
       "oracle_text": "As this land enters, you may reveal a Swamp or Mountain card from your hand. If you don't, this land enters tapped.\n{T}: Add {B} or {R}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Swamp"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Mountain"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -117962,7 +118008,23 @@
       "oracle_text": "As this land enters, you may reveal a Forest or Plains card from your hand. If you don't, this land enters tapped.\n{T}: Add {G} or {W}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Forest"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Plains"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -119814,7 +119876,23 @@
       "oracle_text": "As this land enters, you may reveal an Island or Mountain card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {R}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Island"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Mountain"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -120279,7 +120357,23 @@
       "oracle_text": "As this land enters, you may reveal a Mountain or Plains card from your hand. If you don't, this land enters tapped.\n{T}: Add {R} or {W}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Mountain"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Plains"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -121742,7 +121836,23 @@
       "oracle_text": "As this land enters, you may reveal a Mountain or Forest card from your hand. If you don't, this land enters tapped.\n{T}: Add {R} or {G}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Mountain"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Forest"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -127561,7 +127671,14 @@
       "oracle_text": "As this land enters, you may reveal an Elf card from your hand. If you don't, this land enters tapped.\n{T}: Add {B} or {G}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "subtypes": [
+                "Elf"
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -213322,7 +213439,14 @@
       "oracle_text": "({T}: Add {G}.)\nAs this land enters, you may reveal a Treefolk card from your hand. If you don't, this land enters tapped.\n{T}: Add {W} or {B}. This land deals 1 damage to you.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "subtypes": [
+                "Treefolk"
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -216731,7 +216855,23 @@
       "oracle_text": "As this land enters, you may reveal a Swamp or Forest card from your hand. If you don't, this land enters tapped.\n{T}: Add {B} or {G}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Swamp"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Forest"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -242852,7 +242992,23 @@
       "oracle_text": "As this land enters, you may reveal a Plains or Island card from your hand. If you don't, this land enters tapped.\n{T}: Add {W} or {U}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Plains"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Island"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -244700,7 +244856,14 @@
       "oracle_text": "As this land enters, you may reveal an Elemental card from your hand. If you don't, this land enters tapped.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast an Elemental spell or activate an ability of an Elemental.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "subtypes": [
+                "Elemental"
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -278569,7 +278732,14 @@
       "oracle_text": "As this land enters, you may reveal a Faerie card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {B}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "subtypes": [
+                "Faerie"
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -285945,7 +286115,23 @@
       "oracle_text": "As this land enters, you may reveal a Plains or Swamp card from your hand. If you don't, this land enters tapped.\n{T}: Add {W} or {B}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Plains"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Swamp"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -361729,7 +361915,23 @@
       "oracle_text": "As this land enters, you may reveal a Forest or Island card from your hand. If you don't, this land enters tapped.\n{T}: Add {G} or {U}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "any_of": [
+                {
+                  "subtypes": [
+                    "Forest"
+                  ]
+                },
+                {
+                  "subtypes": [
+                    "Island"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "source": "auto",
@@ -366879,7 +367081,14 @@
       "oracle_text": "As this land enters, you may reveal a Merfolk card from your hand. If you don't, this land enters tapped.\n{T}: Add {W} or {U}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "event": "self_enters_tapped",
+          "unless_cost": {
+            "reveal_from_hand": {
+              "subtypes": [
+                "Merfolk"
+              ]
+            }
+          }
         }
       ],
       "source": "auto",

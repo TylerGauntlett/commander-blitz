@@ -855,6 +855,23 @@ _PAY_LIFE_OR_TAPPED = re.compile(
     r"\benters, you may pay (?P<n>\d+) life\. if you don't, it enters tapped\b", re.I
 )
 
+#: "As this land enters, you may reveal an Elemental card from your hand. If you
+#: don't, this land enters tapped." -- the Lorwyn tribal lands and the snarls.
+#: The same shape as the shock lands: a price paid as the land arrives, here a
+#: card revealed from hand, so `unless_cost` with a `reveal_from_hand` selector.
+#: Only the "If you don't" form: Temple of the Dragon Queen's "unless you revealed
+#: a Dragon card this way or you control a Dragon" is a disjunction the cost
+#: cannot say, and stays an unconditional tapland with a note.
+_REVEAL_OR_TAPPED = re.compile(
+    r"\benters, you may reveal an? (?P<first>[A-Z][\w-]*)(?: or (?:an? )?(?P<second>[A-Z][\w-]*))? "
+    r"card from your hand\. if you don't, (?:this land|it) enters tapped\b",
+    re.I,
+)
+
+#: Any other "you may reveal ... from your hand" beside an enters-tapped line:
+#: read by nothing above, so the land is noted rather than shipped as native.
+_REVEAL_FROM_HAND = re.compile(r"\byou may reveal\b[^.]*\bfrom your hand\b", re.I)
+
 _BASIC_LAND_SUBTYPES = ("Plains", "Island", "Swamp", "Mountain", "Forest")
 
 _NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
@@ -1005,6 +1022,22 @@ def _enters_tapped(facts: CardFacts, types: list[str]) -> tuple[list[dict], list
     if pay := _PAY_LIFE_OR_TAPPED.search(joined):
         replacement["unless_cost"] = {"pay_life": int(pay.group("n"))}
         return [replacement], [], set(lines)
+    if reveal := _REVEAL_OR_TAPPED.search(joined):
+        names = [reveal.group("first")]
+        if reveal.group("second"):
+            names.append(reveal.group("second"))
+        if len(names) == 1:
+            selector: dict = {"subtypes": [names[0]]}
+        else:
+            selector = {"any_of": [{"subtypes": [n]} for n in names]}
+        replacement["unless_cost"] = {"reveal_from_hand": selector}
+        return [replacement], [], set(lines)
+    if _REVEAL_FROM_HAND.search(joined):
+        return (
+            [replacement],
+            ["enters tapped unconditionally; the printed reveal is not modelled"],
+            set(lines),
+        )
     if match := _ENTERS_TAPPED_UNLESS.search(joined):
         condition = _unless_condition(match.group("clause"))
         if condition is None:
