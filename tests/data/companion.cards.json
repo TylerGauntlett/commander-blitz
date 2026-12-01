@@ -1,0 +1,26 @@
+{
+  "_comment": "Cards that exist only for the companion test (tests/unit/keywords/test_companion.py). Never part of a deck list; loaded by the test registry fixture alongside data/cards/. `t_companion_wellspring` is a vanilla creature printing Jegantha, the Wellspring's Companion line, so the line is the only thing it carries and the game must see a vanilla 2/2.",
+  "cards": [
+    {
+      "id": "t_companion_wellspring",
+      "name": "Test Companion Wellspring",
+      "oracle_text": "Companion — No card in your starting deck has more than one of the same mana symbol in its mana cost. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)",
+      "mana_cost": "{1}{G}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elemental"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "companion": "No card in your starting deck has more than one of the same mana symbol in its mana cost."
+    }
+  ]
+}

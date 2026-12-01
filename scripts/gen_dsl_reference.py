@@ -1421,6 +1421,8 @@ RIDER_KEYS: dict[str, Entry] = {
     "annihilator": ("Annihilator N: the N, beside `annihilator` in `keywords`.", "Annihilator N"),
     "vanishing": ("Vanishing N: the time counters it enters with; the upkeep tick and the sacrifice are supplied.",
                   "Vanishing — a permanent that counts itself out"),
+    "companion": ("Companion: the printed deckbuilding condition, verbatim; inert in a game (702.139a).",
+                  "Companion — a keyword that works outside the game"),
     "morph_counter": ("Megamorph: turns face up with a +1/+1 counter, beside `morph`.", H_MORPH),
     "as_cast": ("Named values fixed as the spell is cast, read by `spell_effects` as `{\"binding\": name}`.",
                 '"As you cast this spell" — a value fixed at cast time'),

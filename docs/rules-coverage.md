@@ -79,7 +79,7 @@ under [Simplified](#simplified); what is missing outright is under
 | **Free casts at resolution** | `suspend.cast_for_free` is shared by suspend, rebound, cascade, discover, `exile_until`, ripple, `cast_from_hand` and `play_exiled`; it uses the stack and can be countered; `exiles` on `cast_from_hand` and `play_exiled` is "if that spell would be put into a graveyard, exile it instead", carried on the stack item (`StackItem.exiles_instead`); suspend's haste is suspend's alone, and a `structs.CastRider` (`exile_until`'s `creature_cast_gains`, Strago and Relm) hands a creature cast this way keywords and grantable abilities for as long as the permanent it becomes lasts |
 | **Paid casts at resolution** | `cast_card` casts a named card while an ability resolves (608.2g, 601.2) at its mana cost, with cost reductions, taxes, restricted mana, Phyrexian life and an announced X; the targets are asked, and the cards cast are recorded for "if you do". `exiles` is "if that spell would be put into your graveyard, exile it instead" (Helmut Zemo), a replacement carried on the stack item and read on resolving, fizzling and being countered. Only the printed mana cost is offered: no kicker, alternative or optional additional cost, and a card with a mandatory additional cost is not offered. `cast_from_hand`'s `pay_life_instead` casts at resolution for life equal to the mana value instead (118.9, X 0, 119.4, a tax still owed in mana, 601.2f) under the same narrowing (Anrakyr the Traveller). `cast_copy`'s `cost` casts a copy of an exiled card for a printed alternative cost (118.9, Blue Mage's Cane) under the same adjustments and narrowing, its targets asked, an X the price lacks at 0 (107.3). The `cant_cast_spells` op is the timed total lock, a `CastLock` over every zone that `player_cant_cast_spells` reads as total (101.2, 707.12) |
 | **Prepared** | `obj.prepared`, `prepared_face`, the `self_enters_prepared` replacement and `become_prepared`; the copy is cast from the battlefield as a token (111.7) and `Game._cast` unprepares |
-| **Deck-construction sentences** | 903.3: `CardDef.can_be_commander` read off the card's own text, required by `validate_deck` beside a legendary creature; 903.5b: `CardDef.any_number_in_deck` and `deck_copy_limit` matched against the card's own name |
+| **Deck-construction sentences** | 903.3: `CardDef.can_be_commander` read off the card's own text, required by `validate_deck` beside a legendary creature; 903.5b: `CardDef.any_number_in_deck` and `deck_copy_limit` matched against the card's own name; 702.139a: `CardDef.companion` records a printed "Companion —" condition and is inert in a game, as the rule has the keyword everywhere but outside the game |
 
 ### Mana
 
@@ -451,7 +451,7 @@ is recorded on the card and shown at import; the list is owned by
 
 These are absent, and the shipped decks avoid them. Adding any one is additive.
 
-- Companions (702.139).
+- Choosing a companion (702.139): the deck condition and the {3} special action that puts it into hand from outside the game. The keyword itself is recognised and inert, above.
 - The initiative and the Undercity (722); `Undercity` is known only as a Dungeon subtype.
 - Voting — will of the council, council's dilemma (701, vote).
 - Sideboards and wishes (100.4); the import keeps a Moxfield sideboard only as a list.

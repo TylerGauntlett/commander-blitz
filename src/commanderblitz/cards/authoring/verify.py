@@ -2243,6 +2243,20 @@ _STRIVE_LINE = re.compile(
 _IMPENDING_LINE = re.compile(r"^impending (\d+)\s*[—-]\s*(\{.*)$", re.IGNORECASE)
 #: "Suspend 6—{1}{U} (…)": impending's shape, the count then the price.
 _SUSPEND_LINE = re.compile(r"^suspend (\d+)\s*[—-]\s*(\{.*)$", re.IGNORECASE)
+#: "Companion — <condition>", read off a line already lowered and stripped of
+#: its reminder text by `_bare_keyword_line`: the condition after the dash.
+_COMPANION_LINE = re.compile(r"^companion\s*[—-]\s*(.+)$")
+
+
+def _same_condition(printed: str, declared: str) -> bool:
+    """Whether a printed companion condition is the declared one, word for word."""
+
+    def words(text: str) -> str:
+        return " ".join(text.split()).rstrip(".").strip().casefold()
+
+    return words(printed) == words(declared)
+
+
 #: "Vanishing 3 (…)": the count, with or without its reminder text.
 _VANISHING_LINE = re.compile(r"^vanishing (\d+)(?:\s*\(.*\))?$", re.IGNORECASE)
 
@@ -2638,6 +2652,21 @@ def _covered(card: CardDef, line: str) -> bool:
     # below is: claimed only when the sentence names this card.
     if card.can_be_commander and stripped.lower().endswith("can be your commander"):
         return True
+
+    # "Companion — No card in your starting deck has more than one of the same
+    # mana symbol in its mana cost. (If this card is your chosen companion, …)"
+    # is the card-level `companion` field. The ability works only outside the
+    # game (702.139a), so nothing in a game zone could carry the line and
+    # nothing in a game reads the field. Here, ahead of every claimant below,
+    # so the reminder's "put it into your hand" is never read as an effect.
+    #
+    # Strict: the printed condition must be the declared one, word for word, so
+    # a card cannot claim one companion's line with another's condition, and
+    # the line stays residual on a card without the field.
+    if (match := _COMPANION_LINE.match(_bare_keyword_line(stripped))) is not None:
+        return card.companion is not None and _same_condition(
+            match.group(1), card.companion
+        )
 
     # "Toxic 2", "Trample, toxic 1": a keyword line with one numbered part.
     # `lift_keywords` cannot consume it -- "toxic_2" is no keyword -- so it is

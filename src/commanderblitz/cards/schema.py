@@ -2243,6 +2243,16 @@ class CardModel(BaseModel):
     #: sacrifice -- so the card writes none of them. A whole number of at least
     #: 1, on a permanent card.
     vanishing: Any = None
+    #: **Companion** (702.139a): "Companion — No card in your starting deck has
+    #: more than one of the same mana symbol in its mana cost." The condition
+    #: after the dash, verbatim, without the reminder text (Jegantha, the
+    #: Wellspring). Companion functions only outside the game and does nothing
+    #: while the card is in any game zone, so the field has no in-game effect:
+    #: it is what lets the printed line be claimed. Choosing a companion, its
+    #: deck condition and the {3} special action are not modelled -- the engine
+    #: has no outside-the-game zone -- so this is exact only for a card played
+    #: from the deck itself.
+    companion: str | None = None
     #: **Madness** (702.35a): "If you would discard this card, exile it instead.
     #: Then you may cast it for its madness cost." The exile happens whether or
     #: not the cast is taken.

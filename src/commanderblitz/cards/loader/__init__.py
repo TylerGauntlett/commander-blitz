@@ -921,6 +921,36 @@ def _compile_vanishing(model: CardModel, where: str) -> int:
     return n
 
 
+def _compile_companion(model: CardModel, where: str) -> str | None:
+    """A card's ``companion`` condition, or None for a card without it.
+
+    The text is what gate 3 compares the printed line against, so the
+    refusals are the ways it could be written and never match: the keyword
+    or the dash written into it, the reminder text (that is the rule's, not
+    the card's), or nothing at all.
+    """
+    text = model.companion
+    if text is None:
+        return None
+    if not isinstance(text, str) or not text.strip():
+        raise DslError(
+            f"{where}: 'companion' is the printed deckbuilding condition after "
+            f"\"Companion —\", got {text!r}"
+        )
+    if "\n" in text or "(" in text or ")" in text:
+        raise DslError(
+            f"{where}: 'companion' is the condition alone, on one line -- the "
+            f"reminder text in parentheses is the rule's, not the card's"
+        )
+    head = text.lstrip()
+    if head.casefold().startswith("companion") or head.startswith(("—", "-")):
+        raise DslError(
+            f"{where}: 'companion' is the condition after \"Companion —\", "
+            f"without the keyword or the dash"
+        )
+    return " ".join(text.split())
+
+
 def _vanishing_abilities(index: int, where: str) -> tuple[Ability, Ability]:
     """Vanishing's second and third abilities (702.63a), which no card prints as lines.
 
@@ -1785,6 +1815,7 @@ def compile_card(model: CardModel, *, source: str = "") -> CardDef:
 
     impending = _compile_impending(model, mana_cost, where)
     vanishing = _compile_vanishing(model, where)
+    companion = _compile_companion(model, where)
     abilities = tuple(_compile_ability(a, i, where) for i, a in enumerate(model.abilities))
     _check_threshold_order(abilities, where)
     if impending is not None:
@@ -3050,6 +3081,7 @@ def compile_card(model: CardModel, *, source: str = "") -> CardDef:
         toxic=model.toxic,
         annihilator=model.annihilator,
         vanishing=vanishing,
+        companion=companion,
         madness=ManaCost.parse(model.madness) if model.madness else None,
         miracle=ManaCost.parse(model.miracle) if model.miracle else None,
         foretell=ManaCost.parse(model.foretell) if model.foretell else None,

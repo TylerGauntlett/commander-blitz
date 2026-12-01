@@ -5766,6 +5766,41 @@ would be a rule with nowhere to apply. `INERT_KEYWORDS` is subtracted for that
 reason, and a keyword added to it must genuinely do nothing during a game;
 anything that does belongs in the engine instead.
 
+## Companion — a keyword that works outside the game
+
+```jsonc
+// Jegantha, the Wellspring
+"companion": "No card in your starting deck has more than one of the same mana symbol in its mana cost."
+```
+
+> Companion — No card in your starting deck has more than one of the same mana
+> symbol in its mana cost. *(If this card is your chosen companion, you may put
+> it into your hand from outside the game for {3} as a sorcery.)*
+
+`companion` is the condition after the dash, verbatim, without the reminder
+text. It does nothing in a game, and that is the rule rather than a
+simplification: companion functions outside the game and does nothing while
+the card is in any game zone (702.139a). The engine has no outside-the-game
+zone, so a companion card it sees came from the deck, where the printed line is
+exactly inert. Choosing a companion — the deck condition and the {3} special
+action that puts it into hand — is not modelled
+([rules-coverage.md](rules-coverage.md#not-implemented)).
+
+The field exists for the **residual gate**. The line is not a bare keyword, so
+`lift_keywords` cannot consume it, and nothing else on a card can carry it.
+`verify._covered` claims it strictly: the printed condition must be the declared
+one word for word (case, spacing and the closing full stop aside), so one
+companion's condition cannot claim another's line, and a card without the field
+leaves the line residual.
+
+The loader refuses an empty condition, one with the keyword or the dash written
+into it, and one carrying the reminder text — each a string gate 3 would never
+match. The template tier reads the printed line into the field.
+
+The near miss is the inert keyword family above. *Doctor's companion* is a
+partner variant, a bare `Keyword` with nothing to record; this one has a
+condition, and a `Keyword` is a bare string.
+
 ## Landwalk, and global attack prohibitions
 
     Stormtide Leviathan — "Islandwalk. All lands are Islands in addition to

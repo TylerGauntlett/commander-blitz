@@ -268,6 +268,8 @@ _SAC_SELECTORS: dict[str, dict] = {
 #: mean a different ability; and "When you cycle this card…" is a trigger the
 #: engine has no event for. All three fail this pattern and keep their cards
 #: honestly unimplemented rather than turning them into plain cyclers.
+#: "Companion — <condition>", reminder text already gone: the condition.
+_COMPANION = re.compile(r"^companion\s*[—-]\s*(?P<condition>[^()]+)$", re.I)
 _CYCLING = re.compile(r"^cycling (?P<cost>(?:\{[^}]+\})+)$", re.I)
 
 #: Every creature type a shipped card mentions.  A real Changeling is *all* of
@@ -521,6 +523,16 @@ def _translate_line(line: str, *, is_spell: bool):
             {"additional_cost": {"discard": 1}},
             Translation(effects=[], expect={}),
             "additional-cost:discard",
+        )
+
+    if companion := _COMPANION.match(bare):
+        # Inert in a game (702.139a): the field only lets gate 3 claim the
+        # line, so there is nothing for the sandbox to assert.
+        return (
+            "card",
+            {"companion": companion.group("condition").strip() + "."},
+            Translation(effects=[], expect={}),
+            "companion",
         )
 
     if _IMPROVISE.match(bare):

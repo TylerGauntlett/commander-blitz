@@ -2099,6 +2099,10 @@ class CardDef:
     #: to it. Zero means no vanishing. The abilities are already on the card:
     #: the loader lowered them (`loader._vanishing_abilities`).
     vanishing: int = 0
+    #: Companion (702.139a) -- the printed deckbuilding condition, kept so gate
+    #: 3 can hold the "Companion — …" line to it. Read by nothing in a game: the
+    #: ability functions only outside the game, and this engine has none.
+    companion: str | None = None
     #: Madness -- the price of casting it out of the exile a discard sent it to.
     madness: ManaCost | None = None
     #: Miracle -- the price of casting it as the first card drawn this turn.
