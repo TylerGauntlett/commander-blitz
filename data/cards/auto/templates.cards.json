@@ -213593,6 +213593,66 @@
     {
       "abilities": [
         {
+          "affects_player": "you",
+          "condition": {
+            "is_your_turn": true
+          },
+          "effect": "play_lands_from_graveyard",
+          "kind": "static",
+          "per_permanent_type": true,
+          "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+        },
+        {
+          "affects_player": "you",
+          "affects_spells": {
+            "any_types": [
+              "Artifact",
+              "Creature",
+              "Enchantment",
+              "Planeswalker",
+              "Battle"
+            ]
+          },
+          "condition": {
+            "is_your_turn": true
+          },
+          "effect": "cast_from_graveyard",
+          "kind": "static",
+          "per_permanent_type": true,
+          "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+        }
+      ],
+      "color_identity": [
+        "B",
+        "G",
+        "U"
+      ],
+      "colors": [
+        "B",
+        "G",
+        "U"
+      ],
+      "id": "muldrotha_the_gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "name": "Muldrotha, the Gravetide",
+      "oracle_text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)",
+      "power": 6,
+      "source": "auto",
+      "subtypes": [
+        "Elemental",
+        "Avatar"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 6,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
           "effects": [
             {
               "amount": {

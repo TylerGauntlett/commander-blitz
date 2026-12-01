@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**556 cards** blocked by **461** capabilities.
+**555 cards** blocked by **460** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -274,7 +274,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [granted-player-wide-static](#granted-player-wide-static) | 1 | 4512 | static_effect |
 | [graveyard-cast-dynamic-mana-value-cap](#graveyard-cast-dynamic-mana-value-cap) | 1 | 11023 | static_effect |
 | [graveyard-cast-exile-on-leave](#graveyard-cast-exile-on-leave) | 1 | 11686 | static_effect |
-| [graveyard-cast-per-permanent-type](#graveyard-cast-per-permanent-type) | 1 | 1104 | static_effect |
 | [graveyard-cast-permission-additional-cost](#graveyard-cast-permission-additional-cost) | 1 | 7356 | static_effect |
 | [graveyard-play-from-library-this-turn](#graveyard-play-from-library-this-turn) | 1 | 7077 | static_effect |
 | [graveyard-play-grants-ability](#graveyard-play-grants-ability) | 1 | 3531 | static_effect |
@@ -4946,20 +4945,6 @@ Blocks **1** card.
 
 - **The Eighth Doctor** (rank 11686) — `the_eighth_doctor`
   - Once during each of your turns, you may play a historic land or cast a historic permanent spell from your graveyard. If you do, it gains "If this permanent would leave the battlefield, exile it instead of putting it anywhere else."
-
-</details>
-
-## graveyard-cast-per-permanent-type
-
-Blocks **1** card.
-
-- **(static_effect)** a graveyard play/cast permission metered once per permanent type each turn (one land, one artifact, one creature, one enchantment, one planeswalker, one battle), where a card with several permanent types is billed against exactly one type chosen as it is played, and the land play still uses a land drop
-  <br>Why the existing vocabulary won't do: cast_from_graveyard and play_lands_from_graveyard meter their use with max_per_turn through one ledger slot per granting object (casting._permission_reaches keys turn_ledger.activations on source_obj.oid and the single GRAVEYARD_CAST_SLOT), so splitting the line into one static per type with affects_spells types and max_per_turn 1 would share a single counter and allow only one cast in total; and nothing lets a multi-typed card (an artifact creature) choose which type's allowance it consumes
-
-<details><summary>Cards waiting on this</summary>
-
-- **Muldrotha, the Gravetide** (rank 1104) — `muldrotha_the_gravetide`
-  - During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard
 
 </details>
 

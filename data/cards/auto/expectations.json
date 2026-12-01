@@ -17848,6 +17848,10 @@
     },
     "zone": "graveyard"
   },
+  "muldrotha_the_gravetide": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "mulldrifter": {
     "battlefield_count": 33,
     "hand_size": {

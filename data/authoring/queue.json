@@ -182802,12 +182802,12 @@
     },
     "Muldrotha, the Gravetide": {
       "edhrec_rank": 1104,
-      "gate": "template",
+      "gate": null,
       "name": "Muldrotha, the Gravetide",
-      "reason": "no template for: During each of your turns, you may play a land and cast a permanent spell of each permanen",
+      "reason": "",
       "scryfall_id": "705b4d97-2f50-47f7-9053-d748f4337553",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": true
     },
     "Mulldrifter": {
