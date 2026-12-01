@@ -147,6 +147,13 @@ class GameObject:
     #: clause on a `spell_cast` trigger: Klaw, Master of Sound's "whenever you
     #: play a card **from exile**".
     cast_from_zone: str | None = None
+    #: Whether this card was **foretold** when it was cast: cast out of exile
+    #: while it was a foretold card (`foretold_by` set, 702.143a). Written by
+    #: `stack.push_spell` beside `cast_from_zone`, the last moment it is
+    #: knowable -- `reset_permanent_state` forgets the foretelling the next
+    #: time the card moves (400.7). The card's history, not the price: read by
+    #: the `foretold` condition, Haunting Voyage's "if this spell was foretold".
+    cast_foretold: bool = False
     #: Which **colours of mana were actually spent** casting this -- sunburst
     #: (702.43a) and converge. Recorded by `pay_mana`, which is the only moment
     #: it is knowable: `ManaPool.spend` decrements six integers and afterwards

@@ -14,7 +14,7 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Selectors](#selectors) | 84 |
 | [Player specs](#player-specs) | 10 |
 | [Values](#values) | 80 |
-| [Conditions](#conditions) | 38 |
+| [Conditions](#conditions) | 39 |
 | [Trigger events](#trigger-events) | 68 |
 | [Trigger filters](#trigger-filters) | 41 |
 | [Static effects](#static-effects) | 116 |
@@ -456,6 +456,7 @@ Every head a condition may have: an effect's `if`, a trigger's intervening `cond
 | `escaped` | The source was cast for its escape cost (702.138c-d), or resolved from that spell. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
 | `evoked` | The source was cast with evoke. | [Conditions](card-dsl.md#conditions) |
 | `exists` | A selector finds at least one object. | [Conditions](card-dsl.md#conditions) |
+| `foretold` | This spell was a foretold card when it was cast from exile (702.143), whatever cost was paid. | ["If this spell was foretold"](card-dsl.md#if-this-spell-was-foretold) |
 | `gift_promised` | A gift was promised as this spell was cast. | [Gift — a promise made to one opponent, for nothing](card-dsl-cookbook.md#gift--a-promise-made-to-one-opponent-for-nothing) |
 | `has_city_s_blessing` | The player has the city's blessing (ascend). | [Ascend](card-dsl-cookbook.md#ascend) |
 | `has_flag` | The source carries a word written by `set_flag`. | ["If this creature hasn't been exerted this turn"](card-dsl-cookbook.md#if-this-creature-hasnt-been-exerted-this-turn) |

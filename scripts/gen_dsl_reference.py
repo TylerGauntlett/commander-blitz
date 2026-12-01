@@ -812,6 +812,8 @@ CONDITIONS: dict[str, Entry] = {
     "cast_from_graveyard": ("This spell was cast from a graveyard.", None),
     "cast_from_hand": ("This spell was cast from hand.", None),
     "cast_from_exile": ("This spell was cast from exile (foretell, plot or any exile play permission).", None),
+    "foretold": ("This spell was a foretold card when it was cast from exile (702.143), whatever cost was paid.",
+                 '"If this spell was foretold"'),
     "cmp": ("Compare `left` and `right` values with `op`.", None),
     "combat_damage_by": ("A player was dealt combat damage this turn by one of these subtypes (prowl).",
                          None),

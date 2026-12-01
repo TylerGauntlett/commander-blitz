@@ -6922,6 +6922,39 @@ reselection must not reach.
 the ability's own controller, so that key can only ever ask about you. See
 ["During their turn"](card-dsl-cookbook.md#during-their-turn--whose-turn-a-trigger-means) in the cookbook.
 
+### "If this spell was foretold"
+
+```jsonc
+// Haunting Voyage — "Return up to two creature cards of that type from your
+// graveyard to the battlefield. If this spell was foretold, return all creature
+// cards of that type from your graveyard to the battlefield instead."
+{ "op": "choose_type", "prompt": "Choose a creature type" },
+{ "op": "if", "condition": { "foretold": true },
+  "then": [ { "op": "return_from_graveyard", "destination": "battlefield",
+              "objects": { "zone": "graveyard", "owner": "you", "types": ["Creature"],
+                           "subtypes": [ { "chosen_type_of": "self" } ], "count": "all" } } ],
+  "else": [ { "op": "return_from_graveyard", "destination": "battlefield",
+              "objects": { "zone": "graveyard", "owner": "you", "types": ["Creature"],
+                           "subtypes": [ { "chosen_type_of": "self" } ],
+                           "count": 2, "optional": true } } ] }
+```
+
+`foretold` is true of a spell that was a **foretold card** as it was cast out of
+exile: one its foretell ability exiled (702.143a). `stack.push_spell` stamps it
+on the object as the card leaves exile, because the foretelling is forgotten the
+moment the card moves (400.7), and it is never cleared, so a permanent spell's
+own enters trigger can ask it as well. It is a literal `true` or `false`; the
+loader refuses anything else.
+
+It asks about the card's history, not the price: a foretold card cast out of
+exile for some other cost — free, under a play permission — was still foretold.
+A copy was never cast (707.10) and is never foretold.
+
+The near miss is `cast_from_exile`, which is wider on purpose: a plotted card,
+an Adventure's creature half and an impulse-drawn card were cast from exile
+without being foretold, and a card that branched on it would take its "instead"
+half for all of them. `zone_is` answers "stack" for every resolving spell.
+
 ## Triggers
 
 The event list is

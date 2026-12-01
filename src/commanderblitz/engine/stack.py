@@ -129,6 +129,12 @@ def push_spell(
     # knowable: by then the card is on the stack and every spell looks alike.
     obj.cast_from_hand = obj.zone is Zone.HAND
     obj.cast_from_zone = obj.zone.value
+    # "If this spell was foretold" (702.143). Asked of the card as it leaves
+    # exile, because the foretelling is a fact about the card in exile and is
+    # forgotten the next time it moves (400.7). The cost paid is not read: a
+    # foretold card cast for its foretell cost and one cast out of the same
+    # exile some other way were both foretold.
+    obj.cast_foretold = obj.zone is Zone.EXILE and obj.foretold_by is not None
     # Addendum (Ravnica Allegiance): "if you cast this spell during your main
     # phase". Stamped here, with `cast_from_hand`, because this is the moment
     # the sentence is about and the only moment it is knowable -- the spell can
