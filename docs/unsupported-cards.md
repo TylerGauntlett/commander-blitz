@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**554 cards** blocked by **459** capabilities.
+**556 cards** blocked by **461** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -182,6 +182,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [crewed-by](#crewed-by) | 1 | 11451 | selector |
 | [cursed-role](#cursed-role) | 1 | 7808 | token |
 | [damage-player-or-planeswalker](#damage-player-or-planeswalker) | 1 | 5120 | op |
+| [damage-source-creature-type](#damage-source-creature-type) | 1 | 3660 | selector |
 | [deals-damage-to-creature-trigger](#deals-damage-to-creature-trigger) | 1 | 19999 | trigger_event |
 | [dealt-combat-damage-this-game-by-name](#dealt-combat-damage-this-game-by-name) | 1 | 5080 | selector |
 | [delayed-creature-dies](#delayed-creature-dies) | 1 | 1661 | trigger_event |
@@ -450,6 +451,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [total-mana-value-x](#total-mana-value-x) | 1 | 3066 | selector |
 | [total-toughness-cost-reduction](#total-toughness-cost-reduction) | 1 | 5188 | value |
 | [toughness-greater-than-power-filter](#toughness-greater-than-power-filter) | 1 | 3557 | selector |
+| [transforms-trigger](#transforms-trigger) | 1 | 5925 | trigger_event |
 | [treefolk-x-x-g-reach-land-count](#treefolk-x-x-g-reach-land-count) | 1 | 2396 | token |
 | [trigger-without-legal-target-removed](#trigger-without-legal-target-removed) | 1 | 11540 | engine |
 | [triggered-abilities-cant-sacrifice-or-exile](#triggered-abilities-cant-sacrifice-or-exile) | 1 | 3624 | static_effect |
@@ -3633,6 +3635,20 @@ Blocks **1** card.
 
 - **Vial Smasher the Fierce** (rank 5120) — `vial_smasher_the_fierce`
   - Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls.
+
+</details>
+
+## damage-source-creature-type
+
+Blocks **1** card.
+
+- **(selector)** a replace_damage `damage_source` filter that asks whether the dealing source has a creature type (here {"chosen_type_of": "self"}) off its current characteristics in any zone: a changeling permanent and a permanent granted the type (Arcane Adaptation, Maskwood Nexus) must count, and so must a Kindred instant or sorcery of that type dealing damage from the stack
+  <br>Why the existing vocabulary won't do: replace_damage's `damage_source` goes through player_statics._matches_damage_source, which takes the any-zone reading only for a filter of `controller`/`exclude_self` alone; a filter naming `subtypes` falls to characteristics._matches with derived=False, which refuses any object off the battlefield (so a Kindred spell of the chosen type is never doubled) and reads the printed subtype line plus recorded subtypes only, so changelings (whose every-creature-type is an add_subtype CDA static) and statically granted types are missed. The card would load and pass the sandbox but silently fail to double exactly the sources a tribal deck relies on. Convoke (`pay_generic_with: "tap_creatures"`) and the choice (`choose_type` on a self_enters trigger, as Arcane Adaptation writes it) are expressible
+
+<details><summary>Cards waiting on this</summary>
+
+- **Collective Inferno** (rank 3660) — `collective_inferno`
+  - Double all damage that sources you control of the chosen type would deal.
 
 </details>
 
@@ -7459,6 +7475,21 @@ Blocks **1** card.
 
 - **Bedrock Tortoise** (rank 3557) — `bedrock_tortoise`
   - Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.
+
+</details>
+
+## transforms-trigger
+
+Blocks **1** card.
+
+- **(trigger_event)** a trigger event 'transforms' that fires when this permanent transforms, filterable by the face it transformed INTO (front: 'transforms into Ashling, Rekindled'; back: 'transforms into Ashling, Rimebound'), usable alongside self_enters on the front and alongside precombat_main on the back
+  <br>Why the existing vocabulary won't do: trigger_events has self_enters and precombat_main but nothing for a transform; the engine's transform primitive emits EventType.TRANSFORMED, yet no trigger event in reference listens to it, so the 'or transforms into' / 'transforms into ... and' halves of both faces' first lines cannot be said. Dropping them would make the loot/mana fire only on ETB/main phase, which is an approximation
+
+<details><summary>Cards waiting on this</summary>
+
+- **Ashling, Rekindled // Ashling, Rimebound** (rank 5925) — `ashling_rekindled_ashling_rimebound`
+  - Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.
+  - Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.
 
 </details>
 

@@ -1,0 +1,23 @@
+{
+  "card_id": "ashling_rekindled_ashling_rimebound",
+  "name": "Ashling, Rekindled // Ashling, Rimebound",
+  "oracle_text": "Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.\nAt the beginning of your first main phase, you may pay {U}. If you do, transform Ashling.",
+  "blocked_sentences": [
+    "Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.",
+    "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater."
+  ],
+  "needs": [
+    {
+      "capability": "transforms_trigger",
+      "kind": "trigger_event",
+      "what": "a trigger event 'transforms' that fires when this permanent transforms, filterable by the face it transformed INTO (front: 'transforms into Ashling, Rekindled'; back: 'transforms into Ashling, Rimebound'), usable alongside self_enters on the front and alongside precombat_main on the back",
+      "why_existing_wont_do": "trigger_events has self_enters and precombat_main but nothing for a transform; the engine's transform primitive emits EventType.TRANSFORMED, yet no trigger event in reference listens to it, so the 'or transforms into' / 'transforms into ... and' halves of both faces' first lines cannot be said. Dropping them would make the loot/mana fire only on ETB/main phase, which is an approximation"
+    }
+  ],
+  "closest_existing": [
+    "self_enters",
+    "precombat_main",
+    "transform"
+  ],
+  "confidence": "high"
+}
