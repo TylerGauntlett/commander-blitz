@@ -25,6 +25,8 @@ from commanderblitz.engine.enums import ActionKind, DecisionKind, Step, Zone
 from commanderblitz.engine.zones import sacrifice
 from tests.conftest import (
     _default_answer,
+    action_for_card,
+    activations,
     battlefield_ids,
     declare_targets,
     hand_ids,
@@ -698,3 +700,236 @@ class TestMuldrothaTheGravetide:
             for a in game.legal_actions()
         ), "the premise: player 0 holds priority and may cast at instant speed"
         assert self.offered(game, FLASH) == []
+
+
+def castable(game, card_id: str) -> bool:
+    return bool(casts(game, card_id))
+
+
+class TestJeganthaTheWellspring:
+    """"{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs."
+
+    The gate never taps it. Five mana is the card's ceiling; the rider is what
+    keeps it from being a five-mana rock.
+    """
+
+    def position(self, builder, hand):
+        """Jegantha and nothing else that makes mana."""
+        return (
+            builder(players=2)
+            .battlefield(0, ["jegantha_the_wellspring"])
+            .hand(0, [*hand, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+
+    def test_it_pays_five_coloured_pips(self, builder):
+        game = self.position(builder, ["horde_of_notions"])
+        game.apply(casts(game, "horde_of_notions")[0])
+        resolve(game)
+        assert "horde_of_notions" in battlefield_ids(game, 0)
+        assert game.state.objects[only_oid(game, "jegantha_the_wellspring")].tapped
+
+    def test_it_pays_red_green(self, builder):
+        game = self.position(builder, ["scarwood_goblins"])
+        assert castable(game, "scarwood_goblins")
+
+    def test_it_cannot_pay_a_generic_cost(self, builder):
+        """The near miss: a {3} artifact, and five mana that may not touch it."""
+        game = self.position(builder, ["chromatic_lantern", "sol_ring"])
+        assert not castable(game, "chromatic_lantern")
+        assert not castable(game, "sol_ring"), "not even {1}"
+
+
+class TestPrimalBeyond:
+    """"As this land enters, you may reveal an Elemental card from your hand. If
+    you don't, this land enters tapped. … {T}: Add one mana of any color. Spend
+    this mana only to cast an Elemental spell or activate an ability of an
+    Elemental."
+
+    The gate never plays a land from hand, so the reveal is unread; and it never
+    asks what the restricted mana may not buy.
+    """
+
+    def played_with(self, builder, hand) -> bool:
+        """Play Primal Beyond beside ``hand``; is it tapped?"""
+        game = (
+            builder(players=2)
+            .hand(0, ["primal_beyond", *hand])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        game.apply(action_for_card(game, ActionKind.PLAY_LAND, "primal_beyond"))
+        resolve(game)
+        return game.state.objects[only_oid(game, "primal_beyond")].tapped
+
+    def test_an_elemental_in_hand_lets_it_enter_untapped(self, builder):
+        assert self.played_with(builder, [FLAMEBRAIDER]) is False
+
+    def test_without_one_it_enters_tapped(self, builder):
+        assert self.played_with(builder, [JENOVA]) is True
+
+    def board(self, builder, hand):
+        """Primal Beyond and a Wastes: one restricted colour, one colourless."""
+        return (
+            builder(players=2)
+            .battlefield(0, ["primal_beyond", "wastes"])
+            .hand(0, [*hand, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+
+    def test_its_colour_casts_an_elemental(self, builder):
+        game = self.board(builder, [FLAMEBRAIDER])
+        assert castable(game, FLAMEBRAIDER), "{1}{R}: red from it, {1} from the Wastes"
+
+    def test_its_colour_does_not_cast_anything_else(self, builder):
+        """The near miss: Lightning Bolt's {R} is the same pip, on a non-Elemental."""
+        game = self.board(builder, ["lightning_bolt"])
+        assert not castable(game, "lightning_bolt")
+
+    def test_its_colourless_is_unrestricted(self, builder):
+        """"{T}: Add {C}." carries no rider: Sol Ring is castable off it."""
+        game = (
+            builder(players=2)
+            .battlefield(0, ["primal_beyond"])
+            .hand(0, ["sol_ring", "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        assert castable(game, "sol_ring")
+
+
+class TestFlamekinVillage:
+    """"As this land enters, you may reveal an Elemental card from your hand. If
+    you don't, this land enters tapped. … {R}, {T}: Target creature gains haste
+    until end of turn."""
+
+    def played_with(self, builder, hand):
+        game = (
+            builder(players=2)
+            .battlefield(0, ["mountain"])
+            .hand(0, ["flamekin_village", *hand])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        game.apply(action_for_card(game, ActionKind.PLAY_LAND, "flamekin_village"))
+        resolve(game)
+        return game, only_oid(game, "flamekin_village")
+
+    def test_an_elemental_in_hand_lets_it_enter_untapped(self, builder):
+        game, village = self.played_with(builder, [FLAMEBRAIDER])
+        assert game.state.objects[village].tapped is False
+
+    def test_without_one_it_enters_tapped(self, builder):
+        game, village = self.played_with(builder, [JENOVA])
+        assert game.state.objects[village].tapped is True
+
+    def test_it_gives_a_summoning_sick_creature_haste(self, builder):
+        game = (
+            builder(players=2)
+            .battlefield(0, ["flamekin_village", "mountain"])
+            .battlefield(0, [FLAMEBRAIDER], sick=True)
+            .hand(0, ["forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        village, creature = only_oid(game, "flamekin_village"), only_oid(game, FLAMEBRAIDER)
+        assert "haste" not in keywords(game, creature)
+        (line,) = [a for a in activations(game, village) if a.targets]
+        assert [t.id for t in line.targets] == [creature]
+        game.apply(line)
+        resolve(game)
+        assert "haste" in keywords(game, creature)
+
+
+class TestOmniChangeling:
+    """"Changeling (This card is every creature type.)" -- in every zone (604.3).
+
+    The gate saw it on the battlefield. Two cards in this deck ask about it
+    elsewhere: Primal Beyond reveals it from the hand, and Ashling grants evoke
+    to it as a spell.
+    """
+
+    def test_in_hand_it_is_the_elemental_primal_beyond_reveals(self, builder):
+        assert TestPrimalBeyond().played_with(builder, [OMNI]) is False
+
+    def test_as_a_spell_from_hand_it_is_granted_ashlings_evoke(self, builder):
+        game = TestAshlingTheLimitless().position(builder, [OMNI])
+        assert [a.granted_evoke for a in casts(game, OMNI) if a.granted_evoke] == ["{4}"]
+
+    def test_it_may_enter_as_a_copy_and_keeps_changeling(self, builder):
+        game = (
+            builder(players=2)
+            .battlefield(0, ["island"] * 5 + [JENOVA])
+            .hand(0, [OMNI, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        line = next(a for a in casts(game, OMNI) if a.granted_evoke is None)
+        game.apply(line)
+        resolve(game, TestAshlingTheLimitless().omni_as(JENOVA))
+
+        copy = line.source
+        assert name_of(game, copy) == "Jenova, Ancient Calamity"
+        subtypes = {str(s) for s in chars(game.state, copy).subtypes}
+        assert {"Alien", "Elemental"} <= subtypes, "Jenova's Alien, and every type besides"
+
+
+class TestReplicator:
+    """"When this artifact enters, create a Food token. {2}, {T}: Create a tapped
+    token that's a copy of target token you control."
+
+    The gate reads the Food; the copy is an activation."""
+
+    def position(self, builder):
+        """Cast Replicator off two of four Wastes, beside an opponent's Food."""
+        game = (
+            builder(players=2)
+            .battlefield(0, ["wastes"] * 4)
+            .battlefield(1, ["food_token"])
+            .hand(0, ["replicator", "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        game.state.objects[only_oid(game, "food_token", 1)].is_token = True
+        game.apply(action_for_card(game, ActionKind.CAST, "replicator"))
+        resolve(game)
+        return game, only_oid(game, "replicator")
+
+    def test_it_copies_its_own_food_tapped(self, builder):
+        game, replicator = self.position(builder)
+        (food,) = tokens(game, "food_token")
+        (line,) = activations(game, replicator)
+        assert [t.id for t in line.targets] == [food]
+        game.apply(line)
+        resolve(game)
+
+        made = [t for t in tokens(game, "food_token") if t != food]
+        assert len(made) == 1
+        assert game.state.objects[made[0]].tapped, "a **tapped** token"
+        assert game.state.objects[food].tapped is False
+
+    def test_an_opponents_token_is_not_a_target(self, builder):
+        """"…target token **you control**"."""
+        game, replicator = self.position(builder)
+        theirs = only_oid(game, "food_token", 1)
+        targets = {t.id for a in activations(game, replicator) for t in a.targets}
+        assert theirs not in targets
+        assert targets, "the premise: our own Food is a target"
