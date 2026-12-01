@@ -1,0 +1,460 @@
+"""The Ashling, the Limitless deck, card by card, doing what it prints.
+
+`test_ashling_the_limitless_import.py` pins that every card in the list resolves
+`native`, and each of those cards cleared the six authoring gates. Gate 5 -- the
+behaviour gate -- casts a card once, in one fixed sandbox, and reads the board.
+In this deck that leaves most of the printed text unread:
+
+- **It casts a card the one way.** Evoke, foretell, a paid optional behold and a
+  hybrid pip paid one colour or the other are each a different cast with a
+  different outcome, and the sandbox takes the first line it is offered.
+- **It never sees a later trigger.** Ashling's copy is made when an Elemental is
+  sacrificed and its price is asked at the next end step; Twinflame Travelers
+  doubles a trigger another card has. Nothing in a one-cast sandbox does either.
+- **It never activates an ability**, and never plays the land it is testing.
+
+So each class below is one card, and asserts the printed sentence the gate could
+not reach together with its near miss: the sentence that would read wrong if the
+card were written a little differently.
+"""
+
+from __future__ import annotations
+
+from commanderblitz.engine.characteristics import chars
+from commanderblitz.engine.enums import ActionKind, DecisionKind, Zone
+from commanderblitz.engine.zones import sacrifice
+from tests.conftest import (
+    _default_answer,
+    battlefield_ids,
+    declare_targets,
+    hand_ids,
+    keywords,
+    oids_of,
+    only_oid,
+    pass_until,
+)
+
+ASHLING = "ashling_the_limitless"
+SHINESTRIKER = "shinestriker"  # {4}{U}{U} Elemental: Vivid, draw a card per colour
+JENOVA = "jenova_ancient_calamity"  # {2}{B}{G} Alien: the non-Elemental control
+FLAMEBRAIDER = "flamebraider"  # {1}{R} Elemental with no trigger: a clean thing to copy
+OMNI = "omni_changeling"
+WALL = "t_dd_wall"  # a 0/6 test creature: survives any share of Fury's four
+
+#: Nine lands: an evoke {4} and then the {W}{U}{B}{R}{G} Ashling asks at the end
+#: step, from one board. The solver pays the {4} with Forests and keeps one of
+#: each colour back; a second Island would be tapped for nothing and leave the
+#: price unpayable.
+RAINBOW = ["plains", "island", "swamp", "mountain"] + ["forest"] * 5
+
+
+def casts(game, card_id: str, pid: int = 0) -> list:
+    """Every cast line offered for ``card_id``, wherever the card is."""
+    return [
+        a
+        for a in game.legal_actions()
+        if a.kind is ActionKind.CAST
+        and a.source is not None
+        and game.state.objects[a.source].def_id == card_id
+        and game.state.objects[a.source].owner == pid
+    ]
+
+
+def resolve(game, answer=None) -> None:
+    """Pass until the stack and the trigger queue are empty, at priority.
+
+    ``answer(game, pending)`` is asked first at every decision that is not
+    priority and may return the action to take; anything it leaves alone gets
+    the most passive legal answer, which declines every "may".
+    """
+    for _ in range(400):
+        pending = game.pending()
+        if pending is None or game.over:
+            return
+        if (
+            pending.kind is DecisionKind.PRIORITY
+            and not game.state.stack
+            and not game.state.pending_triggers
+        ):
+            return
+        action = answer(game, pending) if answer is not None else None
+        game.apply(action or _default_answer(game, pending))
+    raise AssertionError("the stack never settled")
+
+
+def say(yes: bool):
+    """An ``answer`` that takes every "may" one way."""
+
+    def answer(game, pending):
+        if pending.kind is DecisionKind.MAY:
+            want = ActionKind.YES if yes else ActionKind.NO
+            return next(a for a in game.legal_actions() if a.kind is want)
+        return None
+
+    return answer
+
+
+def finish_turn(game, answer=None, *, turns: int = 1) -> None:
+    """Play out the rest of this turn and ``turns - 1`` more, through each end
+    step and cleanup, with ``answer`` asked first as in `resolve`."""
+    until = game.state.turn + turns
+    for _ in range(400 * turns):
+        pending = game.pending()
+        if pending is None or game.over or game.state.turn >= until:
+            return
+        action = answer(game, pending) if answer is not None else None
+        game.apply(action or _default_answer(game, pending))
+    raise AssertionError("the turn never ended")
+
+
+def tokens(game, card_id: str | None = None, pid: int = 0) -> list[int]:
+    return [
+        o.oid
+        for o in game.state.battlefield_objects(pid)
+        if o.is_token and (card_id is None or o.def_id == card_id)
+    ]
+
+
+def name_of(game, oid: int) -> str:
+    return game.state.card_of(game.state.objects[oid]).name
+
+
+def graveyard_ids(game, pid: int = 0) -> list[str]:
+    return [game.state.objects[o].def_id for o in game.state.players[pid].graveyard]
+
+
+def exile_ids(game, pid: int = 0) -> list[str]:
+    return [game.state.objects[o].def_id for o in game.state.players[pid].exile]
+
+
+class TestAshlingTheLimitless:
+    """"Elemental permanent spells you cast from your hand gain evoke {4} as you
+    cast them. … Whenever you sacrifice a nontoken Elemental, create a token
+    that's a copy of it. The token gains haste until end of turn. At the
+    beginning of your next end step, sacrifice it unless you pay {W}{U}{B}{R}{G}."
+
+    Gate 5 cast Ashling and read a 2/3. Both sentences act on *other* cards.
+    """
+
+    def position(self, builder, hand, *, lands=RAINBOW, board=()):
+        """Ashling out, ``hand`` beside an unplayed Forest that keeps player 0
+        holding priority, and a Forest in the opponent's hand for theirs."""
+        return (
+            builder(players=2)
+            .battlefield(0, [ASHLING, *lands, *board])
+            .hand(0, [*hand, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+
+    def evoke(self, game, card_id: str, answer=None) -> int:
+        line = next(a for a in casts(game, card_id) if a.granted_evoke is not None)
+        game.apply(line)
+        resolve(game, answer)
+        return line.source
+
+    # -- the grant ---------------------------------------------------------
+
+    def test_an_elemental_in_hand_gains_an_evoke_line(self, builder):
+        """Beside the printed line: a second Island pays its {4}{U}{U}."""
+        game = self.position(builder, [SHINESTRIKER], lands=[*RAINBOW, "island"])
+        lines = casts(game, SHINESTRIKER)
+        assert sorted(a.granted_evoke or "" for a in lines) == ["", "{4}"]
+        assert any("(evoke {4})" in a.base_label for a in lines)
+
+    def test_a_non_elemental_does_not(self, builder):
+        game = self.position(builder, [JENOVA])
+        lines = casts(game, JENOVA)
+        assert lines, "the premise: Jenova is castable on this board"
+        assert all(a.granted_evoke is None for a in lines)
+
+    def test_the_command_zone_is_not_the_hand(self, builder):
+        """"…cast **from your hand**": an Elemental commander gains nothing."""
+        game = (
+            builder(players=2)
+            .commander(0, [SHINESTRIKER])
+            .battlefield(0, [ASHLING, *RAINBOW, "island"])
+            .hand(0, ["forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        lines = casts(game, SHINESTRIKER)
+        assert lines, "the premise: the commander is castable"
+        assert all(a.granted_evoke is None for a in lines)
+
+    def test_four_lands_cast_a_six_drop_evoked_and_no_other_way(self, builder):
+        game = self.position(builder, [SHINESTRIKER], lands=["island"] * 4)
+        assert [a.granted_evoke for a in casts(game, SHINESTRIKER)] == ["{4}"]
+
+    # -- the evoke ---------------------------------------------------------
+
+    def test_evoked_it_is_sacrificed_and_its_enters_trigger_still_fires(self, builder):
+        game = self.position(builder, [SHINESTRIKER])
+        library = len(game.state.players[0].library)
+        card = self.evoke(game, SHINESTRIKER)
+
+        assert game.state.objects[card].zone is Zone.GRAVEYARD
+        assert game.state.objects[card].cast_evoked is True
+        # Vivid counted two colours (Ashling's red, Shinestriker's blue) for the
+        # card, and two again for Ashling's token of it as that entered.
+        assert len(game.state.players[0].library) == library - 4
+
+    # -- the copy ----------------------------------------------------------
+
+    def test_sacrificing_a_nontoken_elemental_makes_a_hasty_token_copy(self, builder):
+        game = self.position(builder, [SHINESTRIKER])
+        self.evoke(game, SHINESTRIKER)
+
+        (token,) = tokens(game, SHINESTRIKER)
+        assert name_of(game, token) == "Shinestriker"
+        assert "haste" in keywords(game, token)
+        assert "flying" in keywords(game, token), "a copy, so the printed flying too"
+        assert game.state.objects[token].controller == 0
+
+    def test_sacrificing_a_non_elemental_makes_nothing(self, builder):
+        game = self.position(builder, [], board=[JENOVA])
+        sacrifice(game.state, only_oid(game, JENOVA), by=0)
+        resolve(game)
+        assert tokens(game) == []
+
+    def test_unpaid_at_the_end_step_the_token_is_sacrificed(self, builder):
+        game = self.position(builder, [SHINESTRIKER])
+        self.evoke(game, SHINESTRIKER)
+        assert tokens(game, SHINESTRIKER)
+
+        finish_turn(game, say(False))
+
+        assert SHINESTRIKER not in battlefield_ids(game, 0)
+
+    def test_a_sacrificed_token_is_not_copied_again(self, builder):
+        """"…a **nontoken** Elemental": the token's own sacrifice would
+        otherwise loop a fresh hasty copy into every end step."""
+        game = self.position(builder, [SHINESTRIKER])
+        self.evoke(game, SHINESTRIKER)
+        finish_turn(game, say(False))
+
+        assert tokens(game) == []
+
+    def test_paid_at_the_end_step_the_token_stays_and_its_haste_ends(self, builder):
+        game = self.position(builder, [SHINESTRIKER])
+        self.evoke(game, SHINESTRIKER)
+        (token,) = tokens(game, SHINESTRIKER)
+        asked = []
+
+        def pay(g, pending):
+            if pending.kind is DecisionKind.MAY:
+                asked.append(pending.prompt)
+            return say(True)(g, pending)
+
+        finish_turn(game, pay)
+
+        assert asked == ["Pay {W}{U}{B}{R}{G} to keep the token?"]
+        assert game.state.objects[token].zone is Zone.BATTLEFIELD
+        assert "haste" not in keywords(game, token), "haste until end of turn, not for good"
+        lands = [o for o in game.state.battlefield_objects(0) if game.state.card_of(o).is_land]
+        assert all(o.tapped for o in lands), "evoke {4} and WUBRG: all nine lands"
+
+    def test_the_price_is_asked_once_only(self, builder):
+        """"…your **next** end step": a kept token is not asked again."""
+        game = self.position(builder, [SHINESTRIKER])
+        self.evoke(game, SHINESTRIKER)
+        (token,) = tokens(game, SHINESTRIKER)
+        finish_turn(game, say(True))
+        asked = []
+
+        def watch(g, pending):
+            if pending.kind is DecisionKind.MAY:
+                asked.append(pending.prompt)
+            return None
+
+        finish_turn(game, watch, turns=2)  # the opponent's turn, then ours
+        assert game.state.active_player == 1, "the premise: our next end step has passed"
+
+        assert asked == []
+        assert game.state.objects[token].zone is Zone.BATTLEFIELD
+
+    # -- Omni-Changeling evoked through Ashling ----------------------------
+
+    def omni_as(self, copy_id: str):
+        """Answer Omni-Changeling's cast: convoke nothing, and enter as ``copy_id``."""
+
+        def answer(game, pending):
+            if pending.kind is DecisionKind.MAY:
+                return next(a for a in game.legal_actions() if a.kind is ActionKind.YES)
+            if (
+                pending.kind is DecisionKind.CHOOSE_OBJECTS
+                and pending.context.get("purpose") == "enters_as_copy"
+            ):
+                return next(
+                    a
+                    for a in game.legal_actions()
+                    if a.kind is ActionKind.CHOOSE
+                    and game.state.objects[a.targets[0].id].def_id == copy_id
+                )
+            return None
+
+        return answer
+
+    def test_omni_changeling_evoked_leaves_a_copy_of_what_it_copied(self, builder):
+        """The deck's key interaction, and three mechanics deep.
+
+        Omni-Changeling is an Elemental in hand (changeling), so Ashling grants
+        it evoke {4}. It enters as a copy of Flamebraider, keeping changeling,
+        and the evoke sacrifices it. Ashling copies "it" -- the permanent as it
+        last existed, a Flamebraider with every creature type -- and not the
+        printed 0/0 Omni-Changeling, which would die to state-based actions.
+        """
+        game = self.position(builder, [OMNI], lands=["island"] * 4, board=[FLAMEBRAIDER])
+        card = self.evoke(game, OMNI, self.omni_as(FLAMEBRAIDER))
+
+        assert game.state.objects[card].zone is Zone.GRAVEYARD, "evoked, so sacrificed"
+        (token,) = tokens(game)
+        assert name_of(game, token) == "Flamebraider"
+        c = chars(game.state, token)
+        assert (c.power, c.toughness) == (2, 2), "a Flamebraider, not a 0/0"
+        subtypes = {str(s) for s in c.subtypes}
+        assert {"Elemental", "Bard", "Goblin", "Wizard"} <= subtypes, "with changeling"
+        assert "haste" in keywords(game, token)
+
+    def test_the_token_is_not_asked_omni_changelings_question(self, builder):
+        """A copy of a Flamebraider has no "enter as a copy" clause to offer."""
+        game = self.position(builder, [OMNI], lands=["island"] * 4, board=[FLAMEBRAIDER])
+        asked = []
+        answer = self.omni_as(FLAMEBRAIDER)
+
+        def watch(g, pending):
+            if pending.context.get("purpose") == "enters_as_copy":
+                asked.append(pending.prompt)
+            return answer(g, pending)
+
+        self.evoke(game, OMNI, watch)
+
+        assert asked == ["Copy which permanent for Omni-Changeling?"], "the card's, only"
+
+
+class TestFury:
+    """"When this creature enters, it deals 4 damage divided as you choose among
+    any number of target creatures and/or planeswalkers. Evoke—Exile a red card
+    from your hand."
+
+    The gate answers the division with its first legal split. The split being
+    the player's, and the evoke being a card rather than mana, are not read.
+    """
+
+    def position(self, builder, hand, *, lands=()):
+        return (
+            builder(players=2)
+            .battlefield(0, list(lands))
+            .battlefield(1, [WALL, WALL])
+            .hand(0, ["fury", *hand, "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+
+    def split_one_and_three(self, game, line) -> list[int]:
+        walls = oids_of(game, WALL, 1)
+        game.apply(line)
+        pass_until(
+            game,
+            lambda g: (p := g.pending()) is not None
+            and p.kind is DecisionKind.CHOOSE_OBJECTS
+            and p.context.get("purpose") == "target",
+        )
+        declare_targets(game, *walls)
+        for _ in range(2):
+            assert game.pending().context.get("purpose") == "divide_damage"
+            game.apply(
+                next(
+                    a
+                    for a in game.legal_actions()
+                    if a.kind is ActionKind.CHOOSE and a.targets[0].id == walls[1]
+                )
+            )
+        resolve(game)
+        return walls
+
+    def test_the_four_are_divided_as_you_choose(self, builder):
+        game = self.position(builder, [], lands=["mountain"] * 5)
+        line = next(a for a in casts(game, "fury") if not a.evoked)
+        walls = self.split_one_and_three(game, line)
+
+        assert [game.state.objects[w].damage for w in walls] == [1, 3]
+        assert game.state.objects[only_oid(game, "fury")].zone is Zone.BATTLEFIELD
+
+    def test_evoke_is_offered_for_a_red_card_and_no_mana(self, builder):
+        game = self.position(builder, ["lightning_bolt"])
+        assert [a.evoked for a in casts(game, "fury")] == [True]
+
+    def test_a_land_is_not_a_red_card(self, builder):
+        """The near miss: a Mountain is colourless, and pays no pitch."""
+        game = self.position(builder, ["mountain"])
+        assert casts(game, "fury") == []
+
+    def test_evoked_it_exiles_the_card_deals_its_damage_and_is_sacrificed(self, builder):
+        game = self.position(builder, ["lightning_bolt"])
+        fury = next(o for o in game.state.players[0].hand if game.state.objects[o].def_id == "fury")
+        line = next(a for a in casts(game, "fury") if a.evoked)
+        walls = self.split_one_and_three(game, line)
+
+        assert exile_ids(game) == ["lightning_bolt"]
+        assert [game.state.objects[w].damage for w in walls] == [1, 3]
+        assert game.state.objects[fury].zone is Zone.GRAVEYARD
+
+
+class TestWistfulness:
+    """"When this creature enters, if {G}{G} was spent to cast it, exile target
+    artifact or enchantment an opponent controls. When this creature enters, if
+    {U}{U} was spent to cast it, draw two cards, then discard a card."
+
+    `{3}{G/U}{G/U}`: which colour paid the hybrid pips is the whole card, and the
+    gate cast it once with whatever its lands were.
+    """
+
+    def cast_with(self, builder, lands, *, evoked: bool = False):
+        game = (
+            builder(players=2)
+            .battlefield(0, list(lands))
+            .battlefield(1, ["sol_ring"])
+            .hand(0, ["wistfulness", "forest"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+        library = len(game.state.players[0].library)
+        card = next(a for a in casts(game, "wistfulness") if a.evoked is evoked)
+        game.apply(card)
+        resolve(game)
+        return game, card.source, library - len(game.state.players[0].library)
+
+    def test_green_green_exiles_and_draws_nothing(self, builder):
+        game, card, drawn = self.cast_with(builder, ["forest"] * 2 + ["plains"] * 3)
+        assert battlefield_ids(game, 1) == []
+        assert exile_ids(game, 1) == ["sol_ring"]
+        assert drawn == 0
+        assert game.state.objects[card].zone is Zone.BATTLEFIELD
+
+    def test_blue_blue_draws_two_discards_one_and_exiles_nothing(self, builder):
+        game, _card, drawn = self.cast_with(builder, ["island"] * 2 + ["plains"] * 3)
+        assert battlefield_ids(game, 1) == ["sol_ring"]
+        assert drawn == 2
+        assert hand_ids(game) == ["forest", "forest"], "one Forest kept, two drawn, one discarded"
+        assert graveyard_ids(game) == ["forest"]
+
+    def test_one_of_each_does_neither(self, builder):
+        """The near miss: "{G}{G} was spent", not "green was spent"."""
+        game, _card, drawn = self.cast_with(builder, ["forest", "island"] + ["plains"] * 3)
+        assert battlefield_ids(game, 1) == ["sol_ring"]
+        assert drawn == 0
+
+    def test_evoked_for_green_green_it_exiles_and_is_sacrificed(self, builder):
+        """Evoke {G/U}{G/U} paid {G}{G}: two mana for the exile, the deck's line."""
+        game, card, _drawn = self.cast_with(builder, ["forest"] * 2, evoked=True)
+        assert exile_ids(game, 1) == ["sol_ring"]
+        assert game.state.objects[card].zone is Zone.GRAVEYARD
