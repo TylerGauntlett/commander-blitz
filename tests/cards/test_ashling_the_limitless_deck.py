@@ -21,7 +21,7 @@ card were written a little differently.
 from __future__ import annotations
 
 from commanderblitz.engine.characteristics import chars
-from commanderblitz.engine.enums import ActionKind, DecisionKind, Zone
+from commanderblitz.engine.enums import ActionKind, DecisionKind, Step, Zone
 from commanderblitz.engine.zones import sacrifice
 from tests.conftest import (
     _default_answer,
@@ -39,6 +39,7 @@ SHINESTRIKER = "shinestriker"  # {4}{U}{U} Elemental: Vivid, draw a card per col
 JENOVA = "jenova_ancient_calamity"  # {2}{B}{G} Alien: the non-Elemental control
 FLAMEBRAIDER = "flamebraider"  # {1}{R} Elemental with no trigger: a clean thing to copy
 OMNI = "omni_changeling"
+FLASH = "riptide_turtle"  # {1}{U} 0/3 flash creature: castable on any turn, if at all
 WALL = "t_dd_wall"  # a 0/6 test creature: survives any share of Fury's four
 
 #: Nine lands: an evoke {4} and then the {W}{U}{B}{R}{G} Ashling asks at the end
@@ -458,3 +459,242 @@ class TestWistfulness:
         game, card, _drawn = self.cast_with(builder, ["forest"] * 2, evoked=True)
         assert exile_ids(game, 1) == ["sol_ring"]
         assert game.state.objects[card].zone is Zone.GRAVEYARD
+
+
+def choose_type(type_name: str):
+    """An ``answer`` that names ``type_name`` wherever a creature type is asked."""
+
+    def answer(game, pending):
+        if pending.kind is DecisionKind.CHOOSE_MODE:
+            index = next((o.value for o in pending.options if o.label == type_name), None)
+            if index is not None:
+                return next(
+                    a
+                    for a in game.legal_actions()
+                    if a.kind is ActionKind.CHOOSE and a.choice == index
+                )
+        return None
+
+    return answer
+
+
+class TestHauntingVoyage:
+    """"Choose a creature type. Return up to two creature cards of that type from
+    your graveyard to the battlefield. If this spell was foretold, return all
+    creature cards of that type from your graveyard to the battlefield instead."
+
+    The gate casts it from hand, so the "instead" -- the half its foretell cost
+    pays for -- is never read.
+    """
+
+    def position(self, builder):
+        """Three Elementals and a Bear in our graveyard, an Elemental in theirs."""
+        return (
+            builder(players=2)
+            .battlefield(0, ["swamp"] * 7)
+            .hand(0, ["haunting_voyage"])
+            .graveyard(0, [FLAMEBRAIDER] * 3 + ["t_bear"])
+            .graveyard(1, [FLAMEBRAIDER])
+            .library(0, ["swamp"] * 20)
+            .library(1, ["swamp"] * 20)
+            .build()
+        )
+
+    def to_my_main(self, game, turn: int) -> None:
+        pass_until(
+            game,
+            lambda g: g.state.turn >= turn
+            and g.state.step is Step.PRECOMBAT_MAIN
+            and (p := g.pending()) is not None
+            and p.player == 0,
+        )
+
+    def take_every_card(self, game, pending):
+        """"Up to two": take as many as the question allows."""
+        if pending.kind is DecisionKind.CHOOSE_OBJECTS:
+            return next((a for a in game.legal_actions() if a.kind is ActionKind.CHOOSE), None)
+        return choose_type("Elemental")(game, pending)
+
+    def test_cast_from_hand_it_returns_two(self, builder):
+        game = self.position(builder)
+        voyage = game.state.players[0].hand[0]
+        game.apply(next(a for a in casts(game, "haunting_voyage") if not a.foretold))
+        resolve(game, self.take_every_card)
+
+        assert game.state.objects[voyage].cast_foretold is False
+        assert battlefield_ids(game, 0).count(FLAMEBRAIDER) == 2
+        assert graveyard_ids(game).count(FLAMEBRAIDER) == 1
+
+    def test_foretold_it_returns_every_one_of_the_type(self, builder):
+        game = self.position(builder)
+        self.to_my_main(game, 1)
+        game.apply(next(a for a in game.legal_actions() if a.kind is ActionKind.SUSPEND))
+        assert exile_ids(game) == ["haunting_voyage"], "foretold: exiled face down for {2}"
+        self.to_my_main(game, 3)
+        line = next(a for a in casts(game, "haunting_voyage") if a.foretold)
+        game.apply(line)
+        resolve(game, self.take_every_card)
+
+        assert battlefield_ids(game, 0).count(FLAMEBRAIDER) == 3
+
+    def test_foretold_all_is_only_the_chosen_type_and_only_yours(self, builder):
+        """The near misses of "all": not the Bear, and not the opponent's Elemental."""
+        game = self.position(builder)
+        self.to_my_main(game, 1)
+        game.apply(next(a for a in game.legal_actions() if a.kind is ActionKind.SUSPEND))
+        self.to_my_main(game, 3)
+        game.apply(next(a for a in casts(game, "haunting_voyage") if a.foretold))
+        resolve(game, self.take_every_card)
+
+        assert "t_bear" in graveyard_ids(game)
+        assert graveyard_ids(game, 1) == [FLAMEBRAIDER]
+        assert battlefield_ids(game, 1) == []
+
+
+class TestCelestialReunion:
+    """"As an additional cost to cast this spell, you may choose a creature type
+    and behold two creatures of that type. Search your library for a creature
+    card with mana value X or less … put it into your hand … If this spell's
+    additional cost was paid and the revealed card is the chosen type, put that
+    card onto the battlefield instead."
+
+    The gate casts the first line, which is the unpaid one.
+    """
+
+    def position(self, builder, board=(FLAMEBRAIDER, FLAMEBRAIDER)):
+        """Two Elementals to behold, and an Elemental and a Bear to find, both MV 2."""
+        return (
+            builder(players=2)
+            .battlefield(0, ["forest"] * 3 + list(board))
+            .hand(0, ["celestial_reunion", "forest"])
+            .hand(1, ["forest"])
+            .library(0, [FLAMEBRAIDER, "t_bear"] + ["forest"] * 10)
+            .library(1, ["forest"] * 20)
+            .build()
+        )
+
+    def cast_and_find(self, game, find: str, *, behold: bool) -> None:
+        def answer(g, pending):
+            if (
+                pending.kind is DecisionKind.CHOOSE_OBJECTS
+                and pending.context.get("purpose") == "search"
+            ):
+                return next(
+                    a
+                    for a in g.legal_actions()
+                    if a.kind is ActionKind.CHOOSE
+                    and g.state.objects[a.targets[0].id].def_id == find
+                )
+            return choose_type("Elemental")(g, pending)
+
+        line = next(
+            a for a in casts(game, "celestial_reunion") if bool(a.additional_times) is behold
+        )
+        game.apply(line)
+        resolve(game, answer)
+
+    def test_beheld_the_chosen_type_goes_onto_the_battlefield(self, builder):
+        game = self.position(builder)
+        self.cast_and_find(game, FLAMEBRAIDER, behold=True)
+        assert battlefield_ids(game, 0).count(FLAMEBRAIDER) == 3
+        assert FLAMEBRAIDER not in hand_ids(game)
+
+    def test_unbeheld_it_goes_to_hand(self, builder):
+        game = self.position(builder)
+        self.cast_and_find(game, FLAMEBRAIDER, behold=False)
+        assert battlefield_ids(game, 0).count(FLAMEBRAIDER) == 2
+        assert FLAMEBRAIDER in hand_ids(game)
+
+    def test_beheld_another_type_still_goes_to_hand(self, builder):
+        """"…and the revealed card **is the chosen type**"."""
+        game = self.position(builder)
+        self.cast_and_find(game, "t_bear", behold=True)
+        assert "t_bear" not in battlefield_ids(game, 0)
+        assert "t_bear" in hand_ids(game)
+
+    def test_the_behold_is_not_offered_without_two_of_a_type(self, builder):
+        """"…behold **two** creatures of that type": one Elemental is not enough."""
+        game = self.position(builder, board=(FLAMEBRAIDER, "t_bear"))
+        lines = casts(game, "celestial_reunion")
+        assert lines, "the premise: the unpaid line is castable"
+        assert all(not a.additional_times for a in lines)
+
+
+class TestMuldrothaTheGravetide:
+    """"During each of your turns, you may play a land and cast a permanent spell
+    of each permanent type from your graveyard."
+
+    A static that reads a graveyard the gate's sandbox fills with creatures only,
+    and meters itself per type, which one cast cannot show.
+    """
+
+    def position(self, builder, *, active: int = 0):
+        return (
+            builder(players=2)
+            .battlefield(0, ["muldrotha_the_gravetide"] + ["mountain"] * 4 + ["island"] * 6)
+            .battlefield(1, ["plains"])
+            .graveyard(0, [FLAMEBRAIDER, SHINESTRIKER, "sol_ring", "forest", FLASH])
+            .hand(0, ["lightning_bolt"])
+            .hand(1, ["forest"])
+            .library(0, ["forest"] * 20)
+            .library(1, ["forest"] * 20)
+            .active(active)
+            .step(Step.PRECOMBAT_MAIN)
+            .build()
+        )
+
+    def buried(self, game, card_id: str) -> int:
+        return next(
+            o for o in game.state.players[0].graveyard if game.state.objects[o].def_id == card_id
+        )
+
+    def offered(self, game, card_id: str) -> list:
+        oid = self.buried(game, card_id)
+        return [
+            a
+            for a in game.legal_actions()
+            if a.kind in (ActionKind.CAST, ActionKind.PLAY_LAND) and a.source == oid
+        ]
+
+    def play(self, game, card_id: str) -> None:
+        game.apply(self.offered(game, card_id)[0])
+        resolve(game)
+        assert (game.state.active_player, game.state.step) == (0, Step.PRECOMBAT_MAIN)
+
+    def test_a_land_a_creature_and_an_artifact_in_one_turn(self, builder):
+        game = self.position(builder)
+        for card_id in ("forest", FLAMEBRAIDER, "sol_ring"):
+            self.play(game, card_id)
+
+        assert {"forest", FLAMEBRAIDER, "sol_ring"} <= set(battlefield_ids(game, 0))
+
+    def test_a_second_creature_is_not_offered(self, builder):
+        """"…a permanent spell of **each** permanent type": one creature a turn."""
+        game = self.position(builder)
+        assert self.offered(game, SHINESTRIKER), "the premise: either creature, first"
+        self.play(game, FLAMEBRAIDER)
+
+        assert self.offered(game, SHINESTRIKER) == []
+        assert self.offered(game, "sol_ring"), "the artifact use is its own"
+
+    def test_a_flash_creature_is_offered_on_your_turn(self, builder):
+        """The control for the test below: the Turtle is castable from there."""
+        game = self.position(builder)
+        assert [a.graveyard_type for a in self.offered(game, FLASH)] == ["Creature"]
+
+    def test_nothing_on_an_opponents_turn(self, builder):
+        """"During each of **your** turns." Flash is what makes this a claim: a
+        sorcery-speed card is not castable on their turn from any zone."""
+        game = self.position(builder)
+        pass_until(
+            game,
+            lambda g: g.state.active_player == 1
+            and (p := g.pending()) is not None
+            and p.kind is DecisionKind.PRIORITY
+            and p.player == 0,
+        )
+        assert any(
+            a.kind is ActionKind.CAST and game.state.objects[a.source].def_id == "lightning_bolt"
+            for a in game.legal_actions()
+        ), "the premise: player 0 holds priority and may cast at instant speed"
+        assert self.offered(game, FLASH) == []
