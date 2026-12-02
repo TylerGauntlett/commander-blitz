@@ -32062,12 +32062,12 @@
     },
     "Borg Incursion": {
       "edhrec_rank": 16458,
-      "gate": "template",
+      "gate": null,
       "name": "Borg Incursion",
-      "reason": "no template for: Create two 1/1 colorless Borg artifact creature tokens, then artifact creatures you contro",
+      "reason": "",
       "scryfall_id": "2b7eed2d-8baa-4be2-a392-e218baaedd50",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Borg Queen, Perfection Manifest": {
@@ -50612,12 +50612,12 @@
     },
     "Collective Override": {
       "edhrec_rank": 16278,
-      "gate": "template",
+      "gate": null,
       "name": "Collective Override",
-      "reason": "no template for: Choose one. If you control a commander as you cast this spell, you may choose both instead",
+      "reason": "",
       "scryfall_id": "a16b9be3-5c17-4f63-9355-8fec2ce803e1",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Collective Resistance": {
@@ -51282,12 +51282,12 @@
     },
     "Command Subadjunct": {
       "edhrec_rank": 14258,
-      "gate": "template",
+      "gate": null,
       "name": "Command Subadjunct",
-      "reason": "no template for: Artifact creatures you control have vigilance",
+      "reason": "",
       "scryfall_id": "853bf74d-0b61-43df-9018-0b40b624a9d1",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Command Tower // Command Tower": {
@@ -52612,12 +52612,12 @@
     },
     "Conquest Mission": {
       "edhrec_rank": 15542,
-      "gate": "template",
+      "gate": null,
       "name": "Conquest Mission",
-      "reason": "no template for: Whenever a nontoken artifact you control enters, put a quest counter on this enchantment. ",
+      "reason": "",
       "scryfall_id": "be8d8f65-211e-47d7-973c-f44537b43826",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Conscripted Infantry": {
@@ -66652,12 +66652,12 @@
     },
     "Deliver from Chaos": {
       "edhrec_rank": 17750,
-      "gate": "template",
+      "gate": null,
       "name": "Deliver from Chaos",
-      "reason": "no template for: Exile target artifact or creature. Create X 1/1 colorless Borg artifact creature tokens, w",
+      "reason": "",
       "scryfall_id": "2f5b9460-53e8-4a1e-b635-8e6299fa4ae5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Delivery Moogle": {
@@ -83772,12 +83772,12 @@
     },
     "Emergency Regeneration": {
       "edhrec_rank": 14507,
-      "gate": "template",
+      "gate": null,
       "name": "Emergency Regeneration",
-      "reason": "no template for: Artifacts you control gain hexproof and indestructible until end of turn",
+      "reason": "",
       "scryfall_id": "2a1b8fcc-df68-4bd1-b2d9-5a41155fbf6e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Emergency Weld": {

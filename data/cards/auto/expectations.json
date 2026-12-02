@@ -3306,6 +3306,14 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "borg_incursion": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 2,
+      "id": "borg_1_1_c_artifact"
+    },
+    "zone": "graveyard"
+  },
   "boromir_gondor_s_hope": {
     "battlefield_count": 33,
     "hand_size": {
@@ -5134,6 +5142,16 @@
     },
     "zone": "battlefield"
   },
+  "collective_override": {
+    "battlefield_count": 32,
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 40
+    },
+    "zone": "graveyard"
+  },
   "collective_resistance": {
     "opponent_battlefield_count": 5,
     "zone": "graveyard"
@@ -5248,6 +5266,16 @@
     "battlefield_count": 33,
     "hand_size": {
       "0": 1
+    },
+    "zone": "battlefield"
+  },
+  "command_subadjunct": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "vigilance"
+      ]
     },
     "zone": "battlefield"
   },
@@ -5447,6 +5475,10 @@
     "zone": "graveyard"
   },
   "conqueror_s_flail": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "conquest_mission": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -6871,6 +6903,17 @@
   "delighted_halfling": {
     "battlefield_count": 33,
     "zone": "battlefield"
+  },
+  "deliver_from_chaos": {
+    "battlefield_count": 36,
+    "graveyard_size": {
+      "0": 3
+    },
+    "tokens": {
+      "count": 5,
+      "id": "borg_1_1_c_artifact"
+    },
+    "zone": "graveyard"
   },
   "deluge_of_doom": {
     "hand_size": {
@@ -8364,6 +8407,16 @@
     "tokens": {
       "count": 1,
       "id": "lander_token"
+    },
+    "zone": "graveyard"
+  },
+  "emergency_regeneration": {
+    "granted": {
+      "count": 0,
+      "keywords": [
+        "hexproof",
+        "indestructible"
+      ]
     },
     "zone": "graveyard"
   },
