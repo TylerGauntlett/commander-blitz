@@ -324916,6 +324916,148 @@
     {
       "abilities": [
         {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "condition": {
+                    "all": [
+                      {
+                        "exists": {
+                          "target": "t1"
+                        }
+                      },
+                      {
+                        "exists": {
+                          "target": "t2"
+                        }
+                      }
+                    ]
+                  },
+                  "op": "if",
+                  "then": [
+                    {
+                      "objects": {
+                        "target": "t1"
+                      },
+                      "op": "fight",
+                      "other": {
+                        "target": "t2"
+                      }
+                    },
+                    {
+                      "duration": "this_turn",
+                      "effects": [
+                        {
+                          "amount": {
+                            "const": 1
+                          },
+                          "op": "draw",
+                          "player": "you"
+                        }
+                      ],
+                      "op": "delayed_trigger",
+                      "text": "Whenever a creature that fought this way dies this turn, you draw a card.",
+                      "trigger": {
+                        "controller": "any",
+                        "event": "dies",
+                        "subject": {
+                          "target": "t1"
+                        }
+                      }
+                    },
+                    {
+                      "duration": "this_turn",
+                      "effects": [
+                        {
+                          "amount": {
+                            "const": 1
+                          },
+                          "op": "draw",
+                          "player": "you"
+                        }
+                      ],
+                      "op": "delayed_trigger",
+                      "text": "Whenever a creature that fought this way dies this turn, you draw a card.",
+                      "trigger": {
+                        "controller": "any",
+                        "event": "dies",
+                        "subject": {
+                          "target": "t2"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "op": "may",
+              "prompt": "Have the chosen creatures fight each other?"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "you",
+                "exclude_self": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            },
+            {
+              "count": 1,
+              "id": "t2",
+              "kind": "permanent",
+              "selector": {
+                "controller": "opponent",
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "Kal-if-fee — When T'Pring enters, choose another target creature you control and target creature an opponent controls. You may have the chosen creatures fight each other. Whenever a creature that fought this way dies this turn, you draw a card.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "colors": [
+        "G",
+        "U"
+      ],
+      "id": "t_pring_never_parted",
+      "mana_cost": "{3}{G}{U}",
+      "name": "T'Pring, Never Parted",
+      "oracle_text": "Kal-if-fee — When T'Pring enters, choose another target creature you control and target creature an opponent controls. You may have the chosen creatures fight each other. Whenever a creature that fought this way dies this turn, you draw a card.",
+      "power": 3,
+      "source": "auto",
+      "subtypes": [
+        "Vulcan",
+        "Citizen"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 3,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
           "cost": {
             "tap": true
           },
@@ -337012,6 +337154,68 @@
       ],
       "types": [
         "Artifact"
+      ]
+    },
+    {
+      "abilities": [
+        {
+          "cost": {
+            "mana": "{4}",
+            "sacrifice": {
+              "as": "sacrificed",
+              "controller": "you",
+              "count": 1,
+              "exclude_self": true,
+              "is_token": false,
+              "types": [
+                "Creature"
+              ],
+              "zone": "battlefield"
+            }
+          },
+          "effects": [
+            {
+              "effects": [
+                {
+                  "controller": "owner",
+                  "destination": "battlefield",
+                  "objects": {
+                    "binding": "sacrificed",
+                    "zone": "graveyard"
+                  },
+                  "op": "return_from_graveyard"
+                }
+              ],
+              "op": "delay",
+              "step": "end_step",
+              "text": "Return that card to the battlefield under its owner's control at the beginning of the next end step."
+            }
+          ],
+          "kind": "activated",
+          "text": "{4}, Sacrifice another nontoken creature: Return that card to the battlefield under its owner's control at the beginning of the next end step."
+        }
+      ],
+      "color_identity": [],
+      "colors": [],
+      "id": "the_guardian_of_forever",
+      "keywords": [
+        "defender"
+      ],
+      "mana_cost": "{3}",
+      "name": "The Guardian of Forever",
+      "oracle_text": "Defender\n{4}, Sacrifice another nontoken creature: Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+      "power": 0,
+      "source": "auto",
+      "subtypes": [
+        "Construct"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 6,
+      "types": [
+        "Artifact",
+        "Creature"
       ]
     },
     {

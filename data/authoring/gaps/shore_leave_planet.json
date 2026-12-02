@@ -7,7 +7,7 @@
   ],
   "needs": [
     {
-      "capability": "copy_exception_nonlegendary_subtypes",
+      "capability": "become_copy_remove_supertypes",
       "kind": "op",
       "what": "become_copy's except_ block needs remove_supertypes ([\"Legendary\"], \"except it isn't legendary\") and add_subtypes ([\"Robot\"], \"it's a Robot ... in addition to its other types\"), written into the copiable values (707.9b) beside the existing add_types",
       "why_existing_wont_do": "op_become_copy reads only add_keywords, add_types, add_supertypes, keep_abilities, power and toughness from except_, and explicitly resets copying_remove_supertypes and copying_add_subtypes to None even though the object fields and state.card_of already honour them. No op removes a supertype, and a separate add_subtype effect would apply in layer 4 instead of as a copiable value, so a copy of this land would not be a Robot"

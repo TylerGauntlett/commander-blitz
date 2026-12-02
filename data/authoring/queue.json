@@ -276482,12 +276482,12 @@
     },
     "T'Pring, Never Parted": {
       "edhrec_rank": 27687,
-      "gate": "template",
+      "gate": null,
       "name": "T'Pring, Never Parted",
-      "reason": "no template for: Kal-if-fee — When T'Pring enters, choose another target creature you control and target cr",
+      "reason": "",
       "scryfall_id": "3179b18f-fe7a-4c9e-beae-8191b61f04b3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "T-45 Power Armor": {
@@ -284402,12 +284402,12 @@
     },
     "The Guardian of Forever": {
       "edhrec_rank": 23862,
-      "gate": "template",
+      "gate": null,
       "name": "The Guardian of Forever",
-      "reason": "no template for: {4}, Sacrifice another nontoken creature: Return that card to the battlefield under its ow",
+      "reason": "",
       "scryfall_id": "b682a918-4f3a-41ce-90d9-f7acca9acfde",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Haunt of Hightower": {

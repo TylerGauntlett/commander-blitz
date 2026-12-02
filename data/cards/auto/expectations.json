@@ -27088,6 +27088,9 @@
     },
     "zone": "battlefield"
   },
+  "t_pring_never_parted": {
+    "zone": "battlefield"
+  },
   "taiga": {
     "zone": "battlefield"
   },
@@ -28010,6 +28013,10 @@
     "zone": "battlefield"
   },
   "the_grim_captain_s_locker": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "the_guardian_of_forever": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
