@@ -90122,12 +90122,12 @@
     },
     "Extraction Integrant": {
       "edhrec_rank": 15973,
-      "gate": "template",
+      "gate": null,
       "name": "Extraction Integrant",
-      "reason": "no template for: Artifact creatures you control have menace and \"Whenever a creature blocks this creature, ",
+      "reason": "",
       "scryfall_id": "957b8417-aad1-4e3c-9908-de155d02333e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Extraction Specialist": {
@@ -129892,12 +129892,12 @@
     },
     "Hive Mind Coprocessor": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Hive Mind Coprocessor",
-      "reason": "no template for: Artifact creatures you control have \"Whenever this creature deals combat damage to a playe",
+      "reason": "",
       "scryfall_id": "a4734c59-ff41-47ac-bbb4-c8c3bf052fe6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Hive Stirrings": {
@@ -145142,12 +145142,12 @@
     },
     "Join the Collective": {
       "edhrec_rank": 18250,
-      "gate": "template",
+      "gate": null,
       "name": "Join the Collective",
-      "reason": "no template for: Destroy all creatures. Create X 1/1 colorless Borg artifact creature tokens, where X is th",
+      "reason": "",
       "scryfall_id": "2f601ac1-92e3-46dd-b9d8-dfb4a7f7eb81",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Join the Dance": {
@@ -146292,12 +146292,12 @@
     },
     "Jurati, Cordial Queen": {
       "edhrec_rank": 14839,
-      "gate": "template",
+      "gate": null,
       "name": "Jurati, Cordial Queen",
-      "reason": "no template for: Whenever one or more artifact creatures you control deal combat damage to a player, create",
+      "reason": "",
       "scryfall_id": "8983cc30-d377-4c02-bc53-74e84b41513c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Juri, Master of the Revue": {

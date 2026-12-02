@@ -1,0 +1,24 @@
+{
+  "card_id": "gift_of_perfection",
+  "name": "Gift of Perfection",
+  "oracle_text": "Each opponent reveals cards from the top of their library until they reveal a creature card. Assimilate one of the creature cards revealed this way. Then each opponent puts the other cards they revealed this way on the bottom of their library in a random order. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)",
+  "blocked_sentences": [
+    "Each opponent reveals cards from the top of their library until they reveal a creature card. Assimilate one of the creature cards revealed this way. Then each opponent puts the other cards they revealed this way on the bottom of their library in a random order"
+  ],
+  "needs": [
+    {
+      "capability": "assimilate",
+      "kind": "op",
+      "what": "an assimilate op (or a put_onto_battlefield / reveal_until rider) that puts the card onto the battlefield under your control with a +1/+1 counter and, permanently from the moment it enters, makes it an artifact creature with creature subtype Borg replacing ALL its other creature types, while keeping its other card types, supertypes, colours and printed power/toughness",
+      "why_existing_wont_do": "reveal_until/put_onto_battlefield carry controller and counters, but nothing changes types: animate without exact only adds types/subtypes so the old creature types stay; animate with exact replaces every card type and needs a base P/T; add_subtype only adds Borg; set_creature_types is a static, not something applied to a card as it enters"
+    },
+    {
+      "capability": "reveal_until_choose_one_across_players",
+      "kind": "op",
+      "what": "each opponent reveals from the top of their own library until a creature card; the caster then chooses ONE of all the creature cards revealed across every opponent to assimilate, and every other revealed card (including the unchosen creature cards) goes to its owner's library bottom in a random order",
+      "why_existing_wont_do": "reveal_until wrapped in for_each_player resolves each player's reveal independently with its own destination, so it would put a creature from every opponent onto the battlefield instead of one chosen among all of them, and the unchosen creatures would not go to the bottom"
+    }
+  ],
+  "closest_existing": ["reveal_until", "for_each_player", "put_onto_battlefield", "animate", "add_subtype"],
+  "confidence": "high"
+}

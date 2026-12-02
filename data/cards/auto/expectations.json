@@ -9214,6 +9214,16 @@
     },
     "zone": "graveyard"
   },
+  "extraction_integrant": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "menace"
+      ]
+    },
+    "zone": "battlefield"
+  },
   "extravagant_replication": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -13027,6 +13037,16 @@
   "hitchclaw_recluse": {
     "zone": "battlefield"
   },
+  "hive_mind_coprocessor": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "life": {
+      "0": 40
+    },
+    "zone": "battlefield"
+  },
   "hoard_smelter_dragon": {
     "battlefield_count": 33,
     "opponent_battlefield_count": 6,
@@ -14360,6 +14380,15 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "join_the_collective": {
+    "battlefield_count": 34,
+    "opponent_battlefield_count": 4,
+    "tokens": {
+      "count": 4,
+      "id": "borg_1_1_c_artifact"
+    },
+    "zone": "graveyard"
+  },
   "jolene_the_plunder_queen": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -14490,6 +14519,10 @@
     "zone": "battlefield"
   },
   "junktown": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "jurati_cordial_queen": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
