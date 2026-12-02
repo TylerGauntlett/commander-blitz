@@ -10535,6 +10535,10 @@
   "galvanic_iteration": {
     "zone": "graveyard"
   },
+  "galvanizing_tenor": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "gamble": {
     "graveyard_size": {
       "0": 4
@@ -15133,6 +15137,10 @@
   "kolinahr_priest": {
     "zone": "battlefield"
   },
+  "koloth_tribble_hunter": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "koma_cosmos_serpent": {
     "zone": "battlefield"
   },
@@ -15153,6 +15161,13 @@
   "kor_cartographer": {
     "zone": "battlefield"
   },
+  "kor_cause_of_vengeance": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "kor_halberd": {
     "zone": "battlefield"
   },
@@ -15161,6 +15176,10 @@
     "hand_size": {
       "0": 1
     },
+    "zone": "battlefield"
+  },
+  "korok_liberated_rage": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "korvold_fae_cursed_king": {
@@ -15291,6 +15310,13 @@
     "zone": "battlefield"
   },
   "kumena_tyrant_of_orazca": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
+  "kurn_son_of_mogh": {
     "battlefield_count": 33,
     "hand_size": {
       "0": 1
@@ -16889,6 +16915,10 @@
       "power": 1,
       "toughness": 1
     },
+    "zone": "battlefield"
+  },
+  "martok_hero_of_the_empire": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "marut": {
@@ -20041,6 +20071,9 @@
     "opponent_battlefield_count": 6,
     "zone": "battlefield"
   },
+  "pest_control": {
+    "zone": "graveyard"
+  },
   "pest_infestation": {
     "battlefield_count": 60,
     "opponent_battlefield_count": 4,
@@ -21124,6 +21157,10 @@
     "zone": "battlefield"
   },
   "qasali_pridemage": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "qo_nos_quartermaster": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },

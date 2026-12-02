@@ -106002,12 +106002,12 @@
     },
     "Galvanizing Tenor": {
       "edhrec_rank": 26478,
-      "gate": "template",
+      "gate": null,
       "name": "Galvanizing Tenor",
-      "reason": "no template for: Battlefront — Whenever this creature attacks, goad up to X target creatures, where X is th",
+      "reason": "",
       "scryfall_id": "6727d111-d99b-4027-ad5d-81568e366b6e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Galvanoth": {
@@ -153092,12 +153092,12 @@
     },
     "Koloth, Tribble Hunter": {
       "edhrec_rank": 22136,
-      "gate": "template",
+      "gate": null,
       "name": "Koloth, Tribble Hunter",
-      "reason": "no template for: At the beginning of your end step, each player creates two 1/1 white Tribble creature toke",
+      "reason": "",
       "scryfall_id": "33bfbd68-fc0f-41ce-b033-975fe9ba960a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Kolvori, God of Kinship // The Ringhart Crest": {
@@ -153482,12 +153482,12 @@
     },
     "Kor, Cause of Vengeance": {
       "edhrec_rank": 25614,
-      "gate": "template",
+      "gate": null,
       "name": "Kor, Cause of Vengeance",
-      "reason": "no template for: Whenever you attack, you may sacrifice another creature. If you do, draw a card, then Klin",
+      "reason": "",
       "scryfall_id": "9e4364a4-6dac-4eea-be75-9f8ce1b3e334",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Korlash, Heir to Blackblade": {
@@ -153522,12 +153522,12 @@
     },
     "Korok, Liberated Rage": {
       "edhrec_rank": 20108,
-      "gate": "template",
+      "gate": null,
       "name": "Korok, Liberated Rage",
-      "reason": "no template for: Battlefront — Whenever Korok attacks, creatures you control get +X/+X until end of turn, w",
+      "reason": "",
       "scryfall_id": "4a861490-8541-40fe-af7b-f7e242372b69",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Korozda Gorgon": {
@@ -155072,12 +155072,12 @@
     },
     "Kurn, Son of Mogh": {
       "edhrec_rank": 23958,
-      "gate": "template",
+      "gate": null,
       "name": "Kurn, Son of Mogh",
-      "reason": "no template for: Battlefront — Whenever Kurn attacks, you draw X cards and lose X life, where X is the numb",
+      "reason": "",
       "scryfall_id": "03fcc84d-45cc-4894-ab35-6d5a799b21ef",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Kuro's Taken": {
@@ -170342,12 +170342,12 @@
     },
     "Martok, Hero of the Empire": {
       "edhrec_rank": 26122,
-      "gate": "template",
+      "gate": null,
       "name": "Martok, Hero of the Empire",
-      "reason": "no template for: Battlefront — Whenever you attack, put a +1/+1 counter on each of up to X target creatures",
+      "reason": "",
       "scryfall_id": "0a046a34-0149-41d6-ae6b-e59eb4232643",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Martyr for the Cause": {
@@ -202502,12 +202502,12 @@
     },
     "Pest Control": {
       "edhrec_rank": 15445,
-      "gate": "template",
+      "gate": null,
       "name": "Pest Control",
-      "reason": "no template for: Destroy all nonland permanents with mana value 1 or less",
+      "reason": "",
       "scryfall_id": "8d67c7fb-043f-4984-a700-5e8aa44c90aa",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Pest Infestation": {
@@ -213622,12 +213622,12 @@
     },
     "Qo'noS Quartermaster": {
       "edhrec_rank": 25436,
-      "gate": "template",
+      "gate": null,
       "name": "Qo'noS Quartermaster",
-      "reason": "no template for: Whenever this creature attacks, add one mana of any color. Until end of turn, you don't lo",
+      "reason": "",
       "scryfall_id": "97573bde-6f45-4487-a8bf-db15cc3c8835",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Quag Feast": {

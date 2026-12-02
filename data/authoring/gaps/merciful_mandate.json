@@ -1,0 +1,18 @@
+{
+  "card_id": "merciful_mandate",
+  "name": "Merciful Mandate",
+  "oracle_text": "Untap all creatures you control. If it's a combat phase, you may end the combat phase. (Remove all attackers and blockers from combat. Exile all spells and abilities from the stack, including this spell.)",
+  "blocked_sentences": [
+    "Untap all creatures you control. If it's a combat phase, you may end the combat phase"
+  ],
+  "needs": [
+    {
+      "capability": "end_the_combat_phase",
+      "kind": "op",
+      "what": "an op that, optionally (a `may`) and only during a combat phase, ends the combat phase (rule 723-style, like Fog Bank's 'end the turn' but for combat): removes every attacking and blocking creature from combat, exiles every spell and ability on the stack including the resolving spell itself, and advances the turn directly to the postcombat main phase with no further combat steps or combat damage",
+      "why_existing_wont_do": "`remove_from_combat` only pulls named creatures out of combat and leaves the stack and the remaining combat steps intact; `exile_spell_on_resolution` exiles only this spell, not every other spell and ability on the stack; `counter` counters rather than exiles and needs targets; `step_is` can gate the clause on combat but nothing can skip the rest of the phase. Untapping is expressible with `untap`, but the card cannot be split"
+    }
+  ],
+  "closest_existing": ["remove_from_combat", "exile_spell_on_resolution", "untap", "step_is"],
+  "confidence": "high"
+}
