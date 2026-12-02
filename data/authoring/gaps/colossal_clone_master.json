@@ -1,0 +1,18 @@
+{
+  "card_id": "colossal_clone_master",
+  "name": "Colossal Clone Master",
+  "oracle_text": "Strange new worlds — You may have this creature enter as a copy of any creature on the battlefield, except it isn't legendary and it has \"This creature's power and toughness are each equal to the number of differently named lands you control.\"",
+  "blocked_sentences": [
+    "Strange new worlds — You may have this creature enter as a copy of any creature on the battlefield, except it isn't legendary and it has \"This creature's power and toughness are each equal to the number of differently named lands you control.\""
+  ],
+  "needs": [
+    {
+      "capability": "distinct_names_static_value",
+      "kind": "value",
+      "what": "a static magnitude (static_value_keys) counting the distinct names among permanents on the battlefield matching a filter -- {\"distinct\": {\"of\": \"name\", \"objects\": {\"controller\": \"you\", \"types\": [\"Land\"]}}} -- so a quoted characteristic-defining set_pt static (\"power and toughness are each equal to the number of differently named lands you control\") can be handed to the copy through self_enters_as_copy's except_.add_abilities",
+      "why_existing_wont_do": "The copy half is expressible (self_enters_as_copy with copying {types: [Creature], zone: battlefield}, except_.remove_supertypes [Legendary] and except_.add_abilities pointing at a grantable set_pt static), but the static `distinct` value is validated by _validate_static_distinct to accept only of: card_type over cards off the battlefield; the effect-side distinct with of: name (Gimbal, Neriv) is a one-shot value and cannot size a continuous P/T. lands_you_control and count count lands, not distinct names"
+    }
+  ],
+  "closest_existing": ["self_enters_as_copy", "set_pt", "distinct", "spark_double", "machine_god_s_effigy"],
+  "confidence": "high"
+}
