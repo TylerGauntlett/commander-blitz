@@ -1243,6 +1243,8 @@ COST_REDUCTION: dict[str, Entry] = {
                              "A reduction that counts mana values"),
     "energy_spent_this_turn": ("Costs {1} less for each {E} a player paid or lost this turn.",
                                "A reduction that reads energy paid or lost"),
+    "opponents_attacked_this_turn": ("Costs {1} less for each opponent the named players attacked this turn.",
+                                     "Battlefront"),
     "greatest_count": ("…for the greatest number any one player has.",
                        "A reduction that maximises a per-player tally"),
     "greatest_mana_value": ("…by the greatest mana value among a filter's objects.",

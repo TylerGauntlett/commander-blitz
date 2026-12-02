@@ -19720,6 +19720,13 @@
     },
     "zone": "battlefield"
   },
+  "own_the_day": {
+    "battlefield_count": 32,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "graveyard"
+  },
   "ox_drover": {
     "battlefield_count": 33,
     "hand_size": {
@@ -31972,6 +31979,11 @@
   "workshop_elders": {
     "battlefield_count": 33,
     "zone": "battlefield"
+  },
+  "world_at_war": {
+    "battlefield_count": 32,
+    "opponent_battlefield_count": 6,
+    "zone": "exile"
   },
   "world_breaker": {
     "battlefield_count": 32,

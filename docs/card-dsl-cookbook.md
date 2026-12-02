@@ -7353,6 +7353,11 @@ combat being declared. An attack on a planeswalker or a battle is not an attack
 on its controller (506.2) and adds nobody; an attacker that has since left the
 battlefield still attacked its opponent. Cleanup clears it.
 
+A price reads it too. Own the Day — "Battlefront — This spell costs {1} less to
+cast for each opponent you attacked this turn" — is the card-level
+`"cost_reduction": { "opponents_attacked_this_turn": "you" }`, a ledger head
+beside `creatures_died_this_turn`, generic only and `each`-able.
+
 **The near miss** is melee's `opponents_attacked_this_combat`, which starts again
 from nought each combat and counts a planeswalker's controller, and
 `attacked_this_turn`, which counts who attacked rather than whom.

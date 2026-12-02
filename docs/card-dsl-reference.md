@@ -20,7 +20,7 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Static effects](#static-effects) | 117 |
 | [Player-wide statics](#player-wide-statics) | 55 |
 | [Grantable statics](#grantable-statics) | 52 |
-| [Cost reduction](#cost-reduction) | 9 |
+| [Cost reduction](#cost-reduction) | 10 |
 | [Ability costs](#ability-costs) | 39 |
 | [Card-level costs](#card-level-costs) | 36 |
 | [Keywords](#keywords) | 47 |
@@ -863,6 +863,7 @@ The arithmetic heads a card-level `cost_reduction`, a `spell_cost_reduction` sta
 | `energy_spent_this_turn` | Costs {1} less for each {E} a player paid or lost this turn. | [A reduction that reads energy paid or lost](card-dsl.md#a-reduction-that-reads-energy-paid-or-lost) |
 | `greatest_count` | …for the greatest number any one player has. | [A reduction that maximises a per-player tally](card-dsl.md#a-reduction-that-maximises-a-per-player-tally) |
 | `greatest_mana_value` | …by the greatest mana value among a filter's objects. | […by the greatest mana value of a commander you own](card-dsl-cookbook.md#by-the-greatest-mana-value-of-a-commander-you-own) |
+| `opponents_attacked_this_turn` | Costs {1} less for each opponent the named players attacked this turn. | [Battlefront](card-dsl-cookbook.md#battlefront) |
 | `total_mana_value` | …by the total mana value of a filter's objects. | [A reduction that sums mana values](card-dsl.md#a-reduction-that-sums-mana-values) |
 | `total_power` | …by the total power of a filter's objects. | [Cost reduction](card-dsl-cookbook.md#cost-reduction) |
 

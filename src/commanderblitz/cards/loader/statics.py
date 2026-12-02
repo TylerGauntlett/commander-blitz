@@ -24,6 +24,7 @@ from commanderblitz.engine.effects.values import (
     validate_mana_symbols,
     validate_per_player_count,
     validate_players_with_poison,
+    validate_value,
 )
 from commanderblitz.engine.errors import DslError
 
@@ -301,7 +302,13 @@ def _validate_cost_reduction(
                 f"{where}.{COST_REDUCTION_EACH}: an integer of 2 or more (one unit is "
                 f"{{1}} without it), got {each!r}"
             )
-        counting = ("count", "creatures_died_this_turn", "distinct_mana_values", "greatest_count")
+        counting = (
+            "count",
+            "creatures_died_this_turn",
+            "distinct_mana_values",
+            "greatest_count",
+            "opponents_attacked_this_turn",
+        )
         if key not in counting:
             raise DslError(
                 f"{where}.{COST_REDUCTION_EACH}: only beside a head that counts "
@@ -324,6 +331,11 @@ def _validate_cost_reduction(
     elif key == "energy_spent_this_turn":
         # A player spec, not a filter: the ledger is per player.
         validate_energy_spent_this_turn(spec[key], f"{where}.{key}")
+    elif key == "opponents_attacked_this_turn":
+        # A player spec, not a filter: the seats each player attacked this
+        # turn, which the value leaf of the same name reads and refuses
+        # anything else for.
+        validate_value({key: spec[key]}, f"{where}")
     elif key == "creatures_died_this_turn":
         # A player spec, not a filter: the turn ledger's death tally, keyed by
         # who controlled the creature as it died, so "all" is "a creature" and
