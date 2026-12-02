@@ -105412,12 +105412,12 @@
     },
     "Gagh Slinger": {
       "edhrec_rank": 24104,
-      "gate": "template",
+      "gate": null,
       "name": "Gagh Slinger",
-      "reason": "no template for: Klingon spells and Warrior spells you cast cost {1} less to cast",
+      "reason": "",
       "scryfall_id": "74d92802-7cca-4892-962b-95758007c719",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Gahiji, Honored One": {
@@ -112892,12 +112892,12 @@
     },
     "Glory to the Empire!": {
       "edhrec_rank": 25909,
-      "gate": "template",
+      "gate": null,
       "name": "Glory to the Empire!",
-      "reason": "no template for: When this enchantment enters, create a number of 2/1 red Klingon Warrior creature tokens w",
+      "reason": "",
       "scryfall_id": "0bb3c5ef-257f-4505-8781-c6db8e12d59a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Glory-Bound Initiate": {
@@ -113272,12 +113272,12 @@
     },
     "Gnarling Targ": {
       "edhrec_rank": 27443,
-      "gate": "template",
+      "gate": null,
       "name": "Gnarling Targ",
-      "reason": "no template for: Whenever you attack, Klingons and Warriors you control get +2/+0 and gain trample until en",
+      "reason": "",
       "scryfall_id": "19537ae7-01ea-4a03-975c-9230f3f3ae4b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Gnarlroot Pallbearer": {
@@ -119422,12 +119422,12 @@
     },
     "Grilka, Widowed Warrior": {
       "edhrec_rank": 25878,
-      "gate": "template",
+      "gate": null,
       "name": "Grilka, Widowed Warrior",
-      "reason": "no template for: When Grilka enters, gain control of target creature an opponent controls until end of turn",
+      "reason": "",
       "scryfall_id": "63d3add3-be3f-4ced-85c5-a7d4891b11f5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Grim Affliction": {
@@ -136142,12 +136142,12 @@
     },
     "Imperial Hullbreachers": {
       "edhrec_rank": 26384,
-      "gate": "template",
+      "gate": null,
       "name": "Imperial Hullbreachers",
-      "reason": "no template for: Squad {2}",
+      "reason": "",
       "scryfall_id": "67d6472b-383e-4ad4-aeb6-7dd6fb9bbd23",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Imperial Lancer": {
@@ -137212,12 +137212,12 @@
     },
     "Indelicate Healer": {
       "edhrec_rank": 26342,
-      "gate": "template",
+      "gate": null,
       "name": "Indelicate Healer",
-      "reason": "no template for: Whenever this creature or another Klingon or Warrior you control enters, creatures you con",
+      "reason": "",
       "scryfall_id": "39da1e17-d5d1-4252-bdd7-42e6541e6ab6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Indentured Djinn": {

@@ -10448,6 +10448,14 @@
   "gaea_s_skyfolk": {
     "zone": "battlefield"
   },
+  "gagh_slinger": {
+    "battlefield_count": 33,
+    "life": {
+      "0": 40,
+      "1": 40
+    },
+    "zone": "battlefield"
+  },
   "gahiji_honored_one": {
     "battlefield_count": 33,
     "hand_size": {
@@ -11274,6 +11282,20 @@
   "glory_seeker": {
     "zone": "battlefield"
   },
+  "glory_to_the_empire": {
+    "battlefield_count": 34,
+    "granted": {
+      "count": 3,
+      "keywords": [
+        "melee"
+      ]
+    },
+    "tokens": {
+      "count": 1,
+      "id": "klingon_warrior_2_1_r_haste"
+    },
+    "zone": "battlefield"
+  },
   "glorybringer": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -11291,6 +11313,10 @@
     "zone": "battlefield"
   },
   "gnarled_mass": {
+    "zone": "battlefield"
+  },
+  "gnarling_targ": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "gnarlwood_dryad": {
@@ -11850,6 +11876,11 @@
     "zone": "battlefield"
   },
   "griffin_sentinel": {
+    "zone": "battlefield"
+  },
+  "grilka_widowed_warrior": {
+    "battlefield_count": 34,
+    "opponent_battlefield_count": 5,
     "zone": "battlefield"
   },
   "grim_backwoods": {
@@ -13297,6 +13328,9 @@
     },
     "zone": "battlefield"
   },
+  "imperial_hullbreachers": {
+    "zone": "battlefield"
+  },
   "imperial_outrider": {
     "zone": "battlefield"
   },
@@ -13392,6 +13426,16 @@
     "zone": "battlefield"
   },
   "indatha_triome": {
+    "zone": "battlefield"
+  },
+  "indelicate_healer": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 3,
+      "keywords": [
+        "lifelink"
+      ]
+    },
     "zone": "battlefield"
   },
   "independent_troops": {

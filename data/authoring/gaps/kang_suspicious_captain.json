@@ -1,0 +1,18 @@
+{
+  "card_id": "kang_suspicious_captain",
+  "name": "Kang, Suspicious Captain",
+  "oracle_text": "When Kang enters, choose target creature an opponent controls. Kang and that creature are goaded for as long as you control Kang. (They attack each combat if able and attack a player other than you if able.)\nWhenever one or more goaded creatures attack, put a +1/+1 counter on target creature you control.",
+  "blocked_sentences": [
+    "When Kang enters, choose target creature an opponent controls. Kang and that creature are goaded for as long as you control Kang. (They attack each combat if able and attack a player other than you if able.)"
+  ],
+  "needs": [
+    {
+      "capability": "goad",
+      "kind": "op",
+      "what": "a `goad` op duration 'as_long_as_you_control_source': the goad on the chosen creatures (the target and the source itself) lasts while the effect controller controls the source, ending when the source leaves or changes control rather than at the goader's next untap step; and it must accept the source itself being goaded by its own controller (Kang goads himself, which per the Impetus ruling still compels him to attack each combat)",
+      "why_existing_wont_do": "The `goad` op takes no duration except 'permanent' (the loader refuses any other), so its default ends at the goader's next turn and 'permanent' outlives Kang; the timed op also refuses a self-goad. The `goaded` static is source-bound but its `affects` reads only printed characteristics, so it cannot name 'that creature' chosen by the enters trigger. Other ops (grant_keyword, pump, gain_control) have 'as_long_as_you_control_source', goad does not"
+    }
+  ],
+  "closest_existing": ["goad", "goaded"],
+  "confidence": "high"
+}
