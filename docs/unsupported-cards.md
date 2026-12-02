@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**553 cards** blocked by **457** capabilities.
+**560 cards** blocked by **459** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -19,6 +19,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [combat-only-permanent-shield](#combat-only-permanent-shield) | 15 | 540 | op |
 | [prevent-damage-by-source](#prevent-damage-by-source) | 11 | 2713 | op, replacement, static_effect |
 | [planechase](#planechase) | 10 | 5666 | engine |
+| [station](#station) | 9 | 1695 | engine |
 | [convoke](#convoke) | 7 | 5528 | engine, op, selector, static_effect |
 | [madness](#madness) | 7 | 3016 | condition, cost, engine, replacement, static_effect |
 | [voting](#voting) | 7 | 4565 | decision, op, static_effect |
@@ -28,7 +29,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [self-sacrificing-permanent-gate](#self-sacrificing-permanent-gate) | 5 | 714 | engine |
 | [unlock-door](#unlock-door) | 5 | 4163 | trigger_event |
 | [face-down-characteristics](#face-down-characteristics) | 4 | 5733 | op |
-| [station](#station) | 4 | 1695 | engine |
 | [token-zombie-druid-2-2-b](#token-zombie-druid-2-2-b) | 4 | 1802 | token |
 | [copy-exception-ability](#copy-exception-ability) | 3 | 6346 | op |
 | [crime](#crime) | 3 | 2244 | trigger_event |
@@ -143,6 +143,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [cast-self-from-exile](#cast-self-from-exile) | 1 | 2197 | static_effect |
 | [cast-timing-restriction](#cast-timing-restriction) | 1 | 17407 | engine |
 | [cast-trigger-reads-x](#cast-trigger-reads-x) | 1 | 3909 | value |
+| [changeling](#changeling) | 1 | 6357 | replacement |
 | [chaos-ensues](#chaos-ensues) | 1 | 9707 | op |
 | [characteristics-outside-battlefield](#characteristics-outside-battlefield) | 1 | 1924 | static_effect |
 | [choose-card-type-from-list](#choose-card-type-from-list) | 1 | 611 | op |
@@ -470,6 +471,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [x-sized-ability-targets](#x-sized-ability-targets) | 1 | 1668 | engine |
 | [x-sized-linked-targets](#x-sized-linked-targets) | 1 | 12855 | engine |
 | [x-starting-loyalty](#x-starting-loyalty) | 1 | 6660 | engine |
+| [zero-toughness-clone-sandbox](#zero-toughness-clone-sandbox) | 1 | 8557 | engine |
 | [zombie-warrior-4-4-b-vigilance](#zombie-warrior-4-4-b-vigilance) | 1 | 2449 | token |
 
 ## rad-counters
@@ -798,6 +800,66 @@ Blocks **10** cards.
 
 </details>
 
+## station
+
+Blocks **9** cards.
+
+- **(engine)** Station symbols (721) on a static ability (3+ additional land drop) and a keyword (8+ Flying), plus the Spacecraft rule that it is an artifact creature with its printed P/T only at 8+ and a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
+- **(engine)** Station symbols (721) on keywords: an `8+ | Flying, vigilance, haste` line the permanent HAS only at 8+ charge counters, plus the Spacecraft rule that it is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it. Its 2+ activated ability is expressible with Ability.threshold today
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
+- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (1+ begin-combat trigger) or a keyword (8+ Flying) only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword pair (5+ Flying, hexproof) gated at 5+ charge counters, and the Spacecraft becoming a 4/6 artifact creature only at 5+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (3+ Flying) gated at 3+ charge counters, and the Spacecraft becoming an artifact creature only at 3+ (its dies trigger only fires as a creature) (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword pair (8+ Flying, vigilance) gated at 8+ charge counters, and the Spacecraft becoming an artifact creature only at 8+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (4+ Flying) and a triggered ability (8+ combat damage to an opponent) gated at their charge-counter numbers, and the Spacecraft becoming an artifact creature only at 4+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (6+ Flying) and an attack trigger (6+ Picard Maneuver) gated at 6+ charge counters, and the Spacecraft becoming an artifact creature only at 6+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (3+ 'whenever you cast an artifact spell' trigger), a keyword (12+ Flying) and a static self-buff (12+ '+1/+0 for each artifact you control') only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T (0/8) only at its highest station threshold (12+) and a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (the packet notes: 'Activated abilities only'); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the notes forbid for striations; and nothing gates the Spacecraft becoming a 0/8 artifact creature at 12+ -- a counters-conditioned set_types static would approximate rule 721 rather than implement station. The Station activation itself is expressible (tap_permanents with `as` + add_counters power_of), but the card is only partly expressible
+
+<details><summary>Cards waiting on this</summary>
+
+- **Exploration Broodship** (rank 1695) — `exploration_broodship`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 3+ | You may play an additional land on each of your turns.
+  - 8+ | Flying
+- **Uthros Research Craft** (rank 1881) — `uthros_research_craft`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)
+  - 3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.
+  - 12+ | Flying
+  - This Spacecraft gets +1/+0 for each artifact you control.
+- **Hearthhull, the Worldseed** (rank 3555) — `hearthhull_the_worldseed`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 8+ | Flying, vigilance, haste
+- **Inspirit, Flagship Vessel** (rank 3934) — `inspirit_flagship_vessel`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
+  - 8+ | Flying
+- **U.S.S. Prometheus, Prototype** (rank 17825) — `u_s_s_prometheus_prototype`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
+  - 4+ | Flying
+  - 8+ | Multivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.
+- **U.S.S. Enterprise-E, Sovereign** (rank 18084) — `u_s_s_enterprise_e_sovereign`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 8+ | Flying, vigilance
+- **U.S.S. Defiant, Tough Little Ship** (rank 18288) — `u_s_s_defiant_tough_little_ship`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 5+.)
+  - 5+ | Flying, hexproof
+- **U.S.S. Stargazer, Here and There** (rank 19564) — `u_s_s_stargazer_here_and_there`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
+  - 6+ | Flying
+- **U.S.S. Enterprise-C, Time-Tossed** (rank 19875) — `u_s_s_enterprise_c_time_tossed`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 3+.)
+  - 3+ | Flying
+
+</details>
+
 ## convoke
 
 Blocks **7** cards.
@@ -1112,40 +1174,6 @@ Blocks **4** cards.
 - **Missy** (rank 9707) — `missy`
   - Whenever another nonartifact creature dies, return it to the battlefield under your control face down and tapped. It's a 2/2 Cyberman artifact creature
   - At the beginning of your end step, each opponent faces a villainous choice — Each artifact creature you control deals 1 damage to that opponent, or you draw a card and chaos ensues
-
-</details>
-
-## station
-
-Blocks **4** cards.
-
-- **(engine)** Station symbols (721) on a static ability (3+ additional land drop) and a keyword (8+ Flying), plus the Spacecraft rule that it is an artifact creature with its printed P/T only at 8+ and a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
-- **(engine)** Station symbols (721) on keywords: an `8+ | Flying, vigilance, haste` line the permanent HAS only at 8+ charge counters, plus the Spacecraft rule that it is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it. Its 2+ activated ability is expressible with Ability.threshold today
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
-- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (1+ begin-combat trigger) or a keyword (8+ Flying) only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
-- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (3+ 'whenever you cast an artifact spell' trigger), a keyword (12+ Flying) and a static self-buff (12+ '+1/+0 for each artifact you control') only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T (0/8) only at its highest station threshold (12+) and a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (the packet notes: 'Activated abilities only'); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the notes forbid for striations; and nothing gates the Spacecraft becoming a 0/8 artifact creature at 12+ -- a counters-conditioned set_types static would approximate rule 721 rather than implement station. The Station activation itself is expressible (tap_permanents with `as` + add_counters power_of), but the card is only partly expressible
-
-<details><summary>Cards waiting on this</summary>
-
-- **Exploration Broodship** (rank 1695) — `exploration_broodship`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
-  - 3+ | You may play an additional land on each of your turns.
-  - 8+ | Flying
-- **Uthros Research Craft** (rank 1881) — `uthros_research_craft`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)
-  - 3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.
-  - 12+ | Flying
-  - This Spacecraft gets +1/+0 for each artifact you control.
-- **Hearthhull, the Worldseed** (rank 3555) — `hearthhull_the_worldseed`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
-  - 8+ | Flying, vigilance, haste
-- **Inspirit, Flagship Vessel** (rank 3934) — `inspirit_flagship_vessel`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
-  - 1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
-  - 8+ | Flying
 
 </details>
 
@@ -3076,6 +3104,20 @@ Blocks **1** card.
 
 - **Old Stickfingers** (rank 3909) — `old_stickfingers`
   - When you cast this spell, reveal cards from the top of your library until you reveal X creature cards.
+
+</details>
+
+## changeling
+
+Blocks **1** card.
+
+- **(replacement)** a self_enters_as_copy except_ that gives the copy the changeling ability only if the copy is a creature (a conditional add_abilities entry, or an except_ key such as add_changeling with a condition), and residual-gate support in verify._covered for this sentence: 'in addition to its other types' satisfied by add_supertypes alone (here ['Legendary','Snow'] with no add_types/add_subtypes), and an unquoted 'has changeling' counted as one add_abilities position whose granted ability is the changeling add_subtype static
+  <br>Why the existing vocabulary won't do: except_ already takes add_supertypes, enters_with with a creature condition, and add_abilities (a grantable changeling static carrying condition exists self_only Creature loads and plays). But the residual gate rejects the sentence: its 'in addition to its other types' check asks only for add_types or add_subtypes, and its add_abilities count accepts only quoted abilities and 'with crew N', so an unquoted 'has changeling' position fails. The near miss, add_subtypes with CHANGELING_SUBTYPES, would pass the gate but is unconditional (a noncreature copy would gain creature types) and gives the copy subtypes rather than the changeling ability, so it is an approximation
+
+<details><summary>Cards waiting on this</summary>
+
+- **Moritte of the Frost** (rank 6357) — `moritte_of_the_frost`
+  - You may have Moritte enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling.
 
 </details>
 
@@ -7738,6 +7780,20 @@ Blocks **1** card.
 
 - **Nissa, Steward of Elements** (rank 6660) — `nissa_steward_of_elements`
   - Printed starting loyalty X (the planeswalker enters with X loyalty counters, X being the value chosen for {X} in its mana cost as it was cast)
+
+</details>
+
+## zero-toughness-clone-sandbox
+
+Blocks **1** card.
+
+- **(engine)** a verification sandbox position in which a creature card was put into a graveyard from the battlefield this turn (or a playable gate that accepts a printed 0/0 clone dying to state-based actions when its copy pool is empty), so a 0/0 as-enters clone over graveyard_arrival_this_turn can be proven
+  <br>Why the existing vocabulary won't do: The card itself is expressible as a self_enters_as_copy replacement (copying zone graveyard, controller any, types Creature, graveyard_arrival_this_turn [from_battlefield]; except_ add_subtypes Phyrexian), as Ezri Dax, Newly Joined is. But build_sandbox places its graveyard creature cards there directly, so none arrived from the battlefield this turn and the copy pool is empty; the printed 0/0 then dies to SBA, and the playable gate rejects a permanent that ends in the graveyard. Ezri passes only because she is a printed 2/2.
+
+<details><summary>Cards waiting on this</summary>
+
+- **Activated Sleeper** (rank 8557) — `activated_sleeper`
+  - You may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.
 
 </details>
 

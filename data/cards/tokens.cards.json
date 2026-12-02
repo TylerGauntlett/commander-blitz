@@ -3005,7 +3005,7 @@
     {
       "id": "jace_planeswalker_u",
       "name": "Jace",
-      "oracle_text": "\u22121: Surveil 1.\n\u22123: Draw a card.",
+      "oracle_text": "−1: Surveil 1.\n−3: Draw a card.",
       "types": [
         "Planeswalker"
       ],
@@ -3023,7 +3023,7 @@
       "abilities": [
         {
           "kind": "activated",
-          "text": "\u22121: Surveil 1.",
+          "text": "−1: Surveil 1.",
           "cost": {
             "loyalty": -1
           },
@@ -3039,7 +3039,7 @@
         },
         {
           "kind": "activated",
-          "text": "\u22123: Draw a card.",
+          "text": "−3: Draw a card.",
           "cost": {
             "loyalty": -3
           },
@@ -6810,6 +6810,26 @@
       ],
       "color_identity": [
         "G"
+      ],
+      "is_token": true
+    },
+    {
+      "id": "officer_1_1_r",
+      "name": "Officer Token",
+      "oracle_text": "1/1 red Officer creature token.",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Officer"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
       ],
       "is_token": true
     }

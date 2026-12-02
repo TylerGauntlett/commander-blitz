@@ -1902,12 +1902,12 @@
     },
     "Activated Sleeper": {
       "edhrec_rank": 8557,
-      "gate": "template",
+      "gate": "playable",
       "name": "Activated Sleeper",
-      "reason": "no template for: You may have this creature enter as a copy of any creature card in a graveyard that was pu",
+      "reason": "activated_sleeper is a permanent but ended in graveyard",
       "scryfall_id": "343d01cf-9806-4c2d-a993-ddc9ed248d7f",
       "source": "",
-      "status": "pending",
+      "status": "failed",
       "wanted": false
     },
     "Active Volcano": {
@@ -7176,8 +7176,8 @@
       "name": "Ambassador K'Ehleyr",
       "reason": "",
       "scryfall_id": "5241fa80-1af1-4f9b-b2a2-cd94262e6f3d",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ambassador Laquatus": {
@@ -18896,8 +18896,8 @@
       "name": "B'Elanna Torres, Scrapper",
       "reason": "",
       "scryfall_id": "85ed14c9-ff10-4c3b-856b-8128acc07aa8",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ba Sing Se": {
@@ -24636,8 +24636,8 @@
       "name": "Beverly Crusher, Ship's Doctor",
       "reason": "",
       "scryfall_id": "35a289b9-18da-437a-ad0a-450accb99100",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Bewilder": {
@@ -39816,8 +39816,8 @@
       "name": "Captain Janeway, Endgame",
       "reason": "",
       "scryfall_id": "1fc05320-c8f8-4acd-8bac-86c4156352d2",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Captain Jean-Luc Picard": {
@@ -45796,8 +45796,8 @@
       "name": "Chief Miles O'Brien",
       "reason": "",
       "scryfall_id": "095f7f84-b889-4536-a3a5-c40c643bdd00",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chief Montgomery Scott": {
@@ -46892,12 +46892,12 @@
     },
     "Chronomantic Escape": {
       "edhrec_rank": 12020,
-      "gate": "template",
+      "gate": null,
       "name": "Chronomantic Escape",
-      "reason": "no template for: Until your next turn, creatures can't attack you. Exile with three time counters on it",
+      "reason": "",
       "scryfall_id": "cb6989fd-05cf-4169-96c0-37c556454b92",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chronomaton": {
@@ -49686,8 +49686,8 @@
       "name": "Cmdr. Troi, Outgoing Empath",
       "reason": "",
       "scryfall_id": "7cc079c8-9c00-439f-9e5d-08e7c8e2c5ed",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Co-Option Adjutant": {
@@ -51426,8 +51426,8 @@
       "name": "Commander William Riker",
       "reason": "",
       "scryfall_id": "24f91f09-0f6b-4766-80bc-be545e509056",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Commander's Authority": {
@@ -52522,12 +52522,12 @@
     },
     "Conjurer's Closet // Conjurer's Closet": {
       "edhrec_rank": 454,
-      "gate": null,
+      "gate": "template",
       "name": "Conjurer's Closet // Conjurer's Closet",
-      "reason": "",
+      "reason": "not a card that can be in a deck",
       "scryfall_id": "dc791c6a-331a-44f6-ab40-7a1ff9673170",
       "source": "",
-      "status": "pending",
+      "status": "unexpressible",
       "wanted": false
     },
     "Conjurer's Mantle": {
@@ -62566,8 +62566,8 @@
       "name": "Data, Exploring Humanity",
       "reason": "",
       "scryfall_id": "2c769fc2-b234-4bb2-aac0-1373e6ad07d3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Data, New Life": {
@@ -73746,8 +73746,8 @@
       "name": "Dr. Pulaski, Cynical Clinician",
       "reason": "",
       "scryfall_id": "0c4ca596-211c-4681-b90e-c91e36fd3e5a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Drach'Nyen": {
@@ -85536,8 +85536,8 @@
       "name": "Ensign Harry Kim, Operations",
       "reason": "",
       "scryfall_id": "1ccd6aeb-e6f4-4673-b4f5-a4b66b869992",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ensign Pavel Chekov": {
@@ -87292,12 +87292,12 @@
     },
     "Essence Flux // Essence Flux": {
       "edhrec_rank": 902,
-      "gate": null,
+      "gate": "template",
       "name": "Essence Flux // Essence Flux",
-      "reason": "",
+      "reason": "not a card that can be in a deck",
       "scryfall_id": "a4e971ed-f532-4f4b-a5ad-d08ff214fa9a",
       "source": "",
-      "status": "pending",
+      "status": "unexpressible",
       "wanted": false
     },
     "Essence Fracture": {
@@ -90636,8 +90636,8 @@
       "name": "Ezri Dax, Newly Joined",
       "reason": "",
       "scryfall_id": "f1e43d7f-682b-4cb6-ad3c-4dfb2b9253c6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ezrim, Agency Chief": {
@@ -91412,12 +91412,12 @@
     },
     "Faithful Mending": {
       "edhrec_rank": 3692,
-      "gate": "template",
+      "gate": null,
       "name": "Faithful Mending",
-      "reason": "no template for: You gain 2 life, draw two cards, then discard two cards",
+      "reason": "",
       "scryfall_id": "a9bbf20d-52eb-4a5b-8f86-ba80caf23e1f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Faithful Pikemaster": {
@@ -95372,12 +95372,12 @@
     },
     "Fevered Visions": {
       "edhrec_rank": 4413,
-      "gate": "template",
+      "gate": null,
       "name": "Fevered Visions",
-      "reason": "no template for: At the beginning of each player's end step, that player draws a card. If the player is you",
+      "reason": "",
       "scryfall_id": "4b3b0ca4-0ee2-461c-811f-ce51ea12366c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Fey Steed": {
@@ -108246,8 +108246,8 @@
       "name": "Geordi La Forge, Innovator",
       "reason": "",
       "scryfall_id": "b5b349ba-6421-487a-b4f7-f35fde7a7995",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Georgiou, Terran Emperor": {
@@ -121736,8 +121736,8 @@
       "name": "Guinan, Ancient Advisor",
       "reason": "",
       "scryfall_id": "06fa6050-0f9d-46a2-9635-8d05899dbc49",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Guise of Fire": {
@@ -143976,8 +143976,8 @@
       "name": "Jean-Luc Picard, Luminary",
       "reason": "",
       "scryfall_id": "3221fc7e-2eed-4517-a785-3e3a1748450f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Jean-Luc, Mon Capitaine": {
@@ -145896,8 +145896,8 @@
       "name": "Julian Bashir, Frontier Doctor",
       "reason": "",
       "scryfall_id": "0301c7fe-2acf-4f7b-9941-fd7e44a81e15",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Jumbo Cactuar": {
@@ -148382,12 +148382,12 @@
     },
     "Kathril, Aspect Warper": {
       "edhrec_rank": 14566,
-      "gate": "template",
+      "gate": null,
       "name": "Kathril, Aspect Warper",
-      "reason": "no template for: When Kathril enters, put a flying counter on any creature you control if a creature card i",
+      "reason": "",
       "scryfall_id": "ebc57f73-a517-463e-8d55-56aa996d091e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Katilda and Lier": {
@@ -149836,8 +149836,8 @@
       "name": "Kes, Evolving Telepath",
       "reason": "",
       "scryfall_id": "282b02ed-9bfb-4490-947f-f0cc10d50b7f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Keskit, the Flesh Sculptor": {
@@ -167952,12 +167952,12 @@
     },
     "Malfunctioning Holodeck": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Malfunctioning Holodeck",
-      "reason": "no template for: Ward {2}",
+      "reason": "",
       "scryfall_id": "0faeffee-bb07-4b9d-8cdd-e9731bbd2396",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Malicious Advice": {
@@ -194856,8 +194856,8 @@
       "name": "On the Shoulders of Giants",
       "reason": "",
       "scryfall_id": "71807912-94e7-4ebd-91ca-d0b00dceae9c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "On the Trail": {
@@ -221566,8 +221566,8 @@
       "name": "Reg Barclay, Fidgety Fantasist",
       "reason": "",
       "scryfall_id": "4eb7acc5-ec39-445e-a56f-5b203d7e7a2f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Regal Behemoth": {
@@ -228426,8 +228426,8 @@
       "name": "Ro Laren, Double Agent",
       "reason": "",
       "scryfall_id": "54e9ffed-d541-4760-b9ae-8e62a4364da3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Road // Ruin": {
@@ -229506,8 +229506,8 @@
       "name": "Rom and Leeta, Unlikely Pair",
       "reason": "",
       "scryfall_id": "2bba1d93-0904-464b-9797-a0f0f4b05df8",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Romana II": {
@@ -244276,8 +244276,8 @@
       "name": "Seven of Nine, Tertiary Adjunct",
       "reason": "",
       "scryfall_id": "a5566e13-727d-4f51-a7af-9724df2d56e5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Seven of Nine, Unassimilated": {
@@ -263946,8 +263946,8 @@
       "name": "Spot, Felis catus",
       "reason": "",
       "scryfall_id": "ccdc8c1a-68ba-4498-a336-13676d8de107",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Spotcycle Scouter": {
@@ -268512,12 +268512,12 @@
     },
     "Stonespeaker Crystal": {
       "edhrec_rank": 3098,
-      "gate": "template",
+      "gate": null,
       "name": "Stonespeaker Crystal",
-      "reason": "no template for: {2}, {T}, Sacrifice this artifact: Exile any number of target players' graveyards. Draw a ",
+      "reason": "",
       "scryfall_id": "7654eb50-4ac1-4388-aea6-373aa2b361ae",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Stonesplitter Bolt": {
@@ -280666,8 +280666,8 @@
       "name": "Temporal Tribulation",
       "reason": "",
       "scryfall_id": "44fc3020-1f50-4e26-a559-19a1784b0563",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Temporary Insanity": {
@@ -292246,8 +292246,8 @@
       "name": "Tom Paris, Risk-Taker",
       "reason": "",
       "scryfall_id": "04ea9781-885c-479b-9b96-c08ba56a6438",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tom, Bert, and William": {
@@ -294392,12 +294392,12 @@
     },
     "Training Center": {
       "edhrec_rank": 149,
-      "gate": "template",
+      "gate": null,
       "name": "Training Center",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "12e601d1-cf31-4077-b3ad-e13dfce4dac3",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Training Compound": {
@@ -298166,8 +298166,8 @@
       "name": "Tuvok, Chief Tactical Officer",
       "reason": "",
       "scryfall_id": "40f61357-37b2-45b1-8163-69f016f794ec",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tuya Bearclaw": {
@@ -299202,9 +299202,9 @@
     },
     "U.S.S. Defiant, Tough Little Ship": {
       "edhrec_rank": 18288,
-      "gate": null,
+      "gate": "template",
       "name": "U.S.S. Defiant, Tough Little Ship",
-      "reason": "",
+      "reason": "no template for: When U.S.S. Defiant enters, destroy up to one target artifact or enchantment",
       "scryfall_id": "6062ec17-98bb-4cf7-853e-0b43c2ce4b26",
       "source": "",
       "status": "pending",
@@ -299232,9 +299232,9 @@
     },
     "U.S.S. Enterprise-C, Time-Tossed": {
       "edhrec_rank": 19875,
-      "gate": null,
+      "gate": "template",
       "name": "U.S.S. Enterprise-C, Time-Tossed",
-      "reason": "",
+      "reason": "no template for: When U.S.S. Enterprise-C enters or dies, you may discard your hand. If you do, draw a card",
       "scryfall_id": "20a62007-baf3-4e1b-80e1-71b7a7efd13f",
       "source": "",
       "status": "pending",
@@ -299252,9 +299252,9 @@
     },
     "U.S.S. Enterprise-E, Sovereign": {
       "edhrec_rank": 18084,
-      "gate": null,
+      "gate": "template",
       "name": "U.S.S. Enterprise-E, Sovereign",
-      "reason": "",
+      "reason": "no template for: Station",
       "scryfall_id": "15e74da6-477c-4ab3-8b91-40f4b2d22f94",
       "source": "",
       "status": "pending",
@@ -299282,9 +299282,9 @@
     },
     "U.S.S. Prometheus, Prototype": {
       "edhrec_rank": 17825,
-      "gate": null,
+      "gate": "template",
       "name": "U.S.S. Prometheus, Prototype",
-      "reason": "",
+      "reason": "no template for: Station",
       "scryfall_id": "24981fe7-d9cd-4273-9f42-a265d7de3087",
       "source": "",
       "status": "pending",
@@ -299302,9 +299302,9 @@
     },
     "U.S.S. Stargazer, Here and There": {
       "edhrec_rank": 19564,
-      "gate": null,
+      "gate": "template",
       "name": "U.S.S. Stargazer, Here and There",
-      "reason": "",
+      "reason": "no template for: Station",
       "scryfall_id": "b63286ae-127b-4eb0-870f-f105decf575a",
       "source": "",
       "status": "pending",
@@ -301686,8 +301686,8 @@
       "name": "Unification",
       "reason": "",
       "scryfall_id": "1c2378fb-fb29-499e-97c2-f10f97babf7b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Unified Front": {
@@ -307986,8 +307986,8 @@
       "name": "Vic Fontaine, One Night Only",
       "reason": "",
       "scryfall_id": "41887da1-5ff0-4785-a3ab-95fff12ca79e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Vicious Battlerager": {
@@ -322686,8 +322686,8 @@
       "name": "Worf, Son of Mogh",
       "reason": "",
       "scryfall_id": "c15be084-e71b-4525-8e63-67d991c25b15",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Worf, Still Not Merry": {

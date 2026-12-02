@@ -4173,3 +4173,26 @@ class TestChishirosSpiritIsARedMenace:
         other = pool.get("spirit_2_2_c")
         assert other is not None
         assert not other.colors and not other.keywords
+
+
+class TestTheOfficerIsARedOneOne:
+    """Worf, Son of Mogh and Captain Janeway, Endgame: *"create a **1/1 red
+    Officer** creature token."*
+
+    The near misses are the other 1/1 red tokens (`devil_1_1_r`,
+    `gremlin_1_1_r`), the right body on the wrong creature type, which Worf's
+    "Other Officers you control get +1/+1" and Janeway's Officer trigger read.
+    """
+
+    def test_it_is_a_one_one_red_officer(self, pool):
+        token = pool.get("officer_1_1_r")
+        assert token is not None and token.is_token and token.is_creature
+        assert (token.power, token.toughness) == (1, 1)
+        assert sorted(token.colors) == ["R"]
+        assert list(token.subtypes) == ["Officer"]
+        assert not token.keywords
+
+    def test_the_devil_is_still_a_separate_token(self, pool):
+        other = pool.get("devil_1_1_r")
+        assert other is not None
+        assert "Officer" not in other.subtypes

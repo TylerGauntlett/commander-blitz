@@ -50,7 +50,7 @@ each heading; this table is generated from them.
 
 | Item | Effort | Impact | Depends on | Unlocks |
 |---|---|---|---|---:|
-| [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) | M | high | nothing | 0 |
+| [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) | M | high | Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number | 0 |
 | [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) | L | high | nothing | 0 |
 | [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) | L | high | nothing | 0 |
 | [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) | L | high | nothing | 0 |
@@ -126,12 +126,12 @@ each heading; this table is generated from them.
 | [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) | M | medium | nothing | 4 |
 | [Secret choices](#secret-choices) | M | medium | nothing | 4 |
 | [Experience counters](#experience-counters) | M | medium | nothing | 3 |
+| [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) | M | medium | nothing | 3 |
 | [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) | M | medium | nothing | 2 |
 | [Distributing counters from a spell](#distributing-counters-from-a-spell) | M | medium | nothing | 2 |
 | [Every creature type means every creature type](#every-creature-type-means-every-creature-type) | M | medium | nothing | 2 |
 | [Outcomes as data](#outcomes-as-data) | M | medium | nothing | 2 |
 | [Rad counters](#rad-counters) | M | medium | nothing | 2 |
-| [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) | M | medium | nothing | 2 |
 | [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) | M | medium | nothing | 1 |
 | [Brackets, derived from the list](#brackets-derived-from-the-list) | M | medium | nothing | 1 |
 | [CPU takeover and reconnection](#cpu-takeover-and-reconnection) | M | medium | nothing | 1 |
@@ -160,56 +160,56 @@ same list, and `/extend-roadmap` starts at the top of it.
 
 **Ready now, best first:**
 
-1. [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) — M, high
-2. [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) — L, high
-3. [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) — L, high
-4. [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — L, high
-5. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
-6. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
-7. [The Ring tempts you](#the-ring-tempts-you) — M, high
-8. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
-9. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
-10. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
-11. [Difficulty](#difficulty) — S, medium
-12. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
-13. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
-14. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
-15. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
-16. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
-17. [Why a press is refused](#why-a-press-is-refused) — S, medium
-18. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
-19. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
-20. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
-21. [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) — M, medium
-22. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
-23. [Secret choices](#secret-choices) — M, medium
-24. [Experience counters](#experience-counters) — M, medium
+1. [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) — L, high
+2. [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) — L, high
+3. [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — L, high
+4. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
+5. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
+6. [The Ring tempts you](#the-ring-tempts-you) — M, high
+7. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
+8. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
+9. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
+10. [Difficulty](#difficulty) — S, medium
+11. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
+12. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
+13. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
+14. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
+15. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
+16. [Why a press is refused](#why-a-press-is-refused) — S, medium
+17. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
+18. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
+19. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
+20. [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) — M, medium
+21. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
+22. [Secret choices](#secret-choices) — M, medium
+23. [Experience counters](#experience-counters) — M, medium
+24. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
 25. [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) — M, medium
 26. [Distributing counters from a spell](#distributing-counters-from-a-spell) — M, medium
 27. [Every creature type means every creature type](#every-creature-type-means-every-creature-type) — M, medium
 28. [Outcomes as data](#outcomes-as-data) — M, medium
 29. [Rad counters](#rad-counters) — M, medium
-30. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
-31. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
-32. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
-33. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
-34. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
-35. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
-36. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
-37. [Replays and sharing](#replays-and-sharing) — M, medium
-38. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
-39. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
-40. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
-41. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
-42. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
-43. [Archidekt import](#archidekt-import) — S, low
-44. [Sound](#sound) — S, low
-45. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
-46. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
-47. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
+30. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
+31. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
+32. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
+33. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
+34. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
+35. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
+36. [Replays and sharing](#replays-and-sharing) — M, medium
+37. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
+38. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
+39. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
+40. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
+41. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
+42. [Archidekt import](#archidekt-import) — S, low
+43. [Sound](#sound) — S, low
+44. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
+45. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
+46. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
 
 **Blocked, and by what:**
 
+- [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) — [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number)
 - [Lorehold Spirit (Secrets of Strixhaven Commander)](#lorehold-spirit-secrets-of-strixhaven-commander) — [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma)
 - [Prismari Artistry (Secrets of Strixhaven Commander)](#prismari-artistry-secrets-of-strixhaven-commander) — [Divided damage that may hit players](#divided-damage-that-may-hit-players)
 - [Quandrix Unlimited (Secrets of Strixhaven Commander)](#quandrix-unlimited-secrets-of-strixhaven-commander) — [Distributing counters from a spell](#distributing-counters-from-a-spell)
@@ -1248,6 +1248,89 @@ removes them. Meren's six gates pass, and the generated DSL reference
   rule (122.1), and its line moves from "not implemented" to the
   implemented table in rules-coverage.md.
 
+### Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number
+
+Effort **M** · Impact **medium**, every Spacecraft in Edge of Eternities waits on it, two in the Counter Intelligence precon and two in World Shaper, whose commander is one · Depends on nothing · Awaiting decisions.
+
+#### Today
+
+Station (702.184) is written out as a cost: `tap_permanents` with `as` and
+`power_of {"binding": …}` charges the counters. A station symbol (721) is an
+`Ability.threshold` of `{counter, at_least}`, and `cards.loader._compile_threshold`
+accepts one on an **activated** ability only: `characteristics.abilities_of`
+drops a gated ability below its number, and legality, the mana solver and the
+AI read that list. A gated trigger or static is refused at load, because the
+trigger collectors, `_ability_statics` and the player statics read printed
+faces and would treat it as always on. A printed keyword has no threshold at
+all, and nothing makes a Spacecraft a noncreature artifact below its highest
+number and an artifact creature with its printed power and toughness at it
+(721.2b). [rules-coverage.md](rules-coverage.md#not-implemented) lists all
+three as not implemented: "Spacecraft becoming artifact creatures at their
+number, and a `threshold` on anything but an activated ability."
+
+The two Planets (activated abilities only) are what ships. Inspirit, Flagship
+Vessel and Uthros Research Craft, in the Counter Intelligence precon, are the
+cards that found the rest; their gap records are
+`data/authoring/gaps/inspirit_flagship_vessel.json` and
+`data/authoring/gaps/uthros_research_craft.json`. World Shaper's commander,
+Hearthhull, the Worldseed (an `8+` keyword line), and Exploration Broodship (a
+`3+` static and an `8+` keyword) wait on it too:
+`data/authoring/gaps/hearthhull_the_worldseed.json` and
+`data/authoring/gaps/exploration_broodship.json`.
+
+#### The change
+
+1. A threshold on a triggered ability. Every trigger collector asks
+   `threshold_met` before it fires an ability with one, so a gated trigger
+   below its number never triggers; the ability already on the stack resolves
+   regardless (113.7a), as the activated form does.
+2. A threshold on a static ability and on a printed keyword. The static
+   collectors and the keyword reader skip a gated entry below its number, in
+   the layer they already apply it in; a keyword threshold is a static
+   `grant_keyword` on `self_only` gated the same way, or a keyword entry that
+   carries its own threshold.
+3. The Spacecraft rule. A card-level station number (the highest printed one,
+   or a field the loader checks against it) makes `chars` read the Spacecraft
+   as a noncreature artifact, with no power or toughness, below that number
+   and as an artifact creature with its printed P/T at it (721.2b), in the
+   type-changing layer.
+4. `_compile_threshold` accepts the new homes, `_check_threshold_order` keeps
+   its suffix rule, and rules-coverage.md moves the line to the implemented
+   table.
+5. Harvest the two Counter Intelligence Spacecraft, the two World Shaper ones and every other Spacecraft
+   the template tier or one `/author-cards` wave can then express.
+
+It does not add stationing with toughness (Tapestry Warden), which is a
+separate cost reading.
+
+#### Gate
+
+A unit test under `tests/unit/` for each home: a gated trigger that does not
+fire below its number and fires at it, a gated keyword and a gated static that
+switch on at the number and off when counters leave, the Spacecraft a
+noncreature artifact below its number (no P/T, not attackable as a creature,
+not hit by creature removal) and an artifact creature at it, and the loader
+still refusing a threshold out of order. The harvested cards pass their six
+gates.
+
+#### Open questions
+
+- **How a keyword threshold is written.** A gated `grant_keyword` static on
+  `self_only`, or a threshold field on the keyword entry itself? Recommended:
+  the gated static, because it reuses the static gate this item builds and
+  needs no new shape in `keywords`.
+- **Where the Spacecraft's number lives.** Inferred from the highest
+  threshold, or a card-level `station` field the loader checks against the
+  thresholds? Recommended: a card-level field, because the reminder text prints
+  the number and a Spacecraft whose top line is not a creature-gate would
+  otherwise be read wrongly.
+- **Is it an ADR.** Recommended: no; it extends the threshold 721 already
+  uses here to the homes the rule names, and the rules-coverage line moves to
+  the implemented table.
+- **Scope of the harvest.** The two precon cards only, or every Spacecraft
+  the template tier and one wave reach? Recommended: one template-tier
+  `--retry` and one `/author-cards` wave, the precon items' convention.
+
 ### Distributing counters from a spell
 
 Effort **M** · Impact **medium**, every 'distribute N counters among any number of target creatures' spell waits on it, Grove's Bounty in the Quandrix Unlimited precon and Biogenic Upgrade among them · Depends on nothing · Awaiting decisions.
@@ -1466,89 +1549,6 @@ reference (`tests/cards/test_dsl_reference.py`) lists the new op.
   an existing rule, and its line goes into the implemented table in
   rules-coverage.md. An ADR only if the stack question is answered with a
   new seam for sourceless triggers.
-
-### Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number
-
-Effort **M** · Impact **medium**, every Spacecraft in Edge of Eternities waits on it, two in the Counter Intelligence precon and two in World Shaper, whose commander is one · Depends on nothing · Awaiting decisions.
-
-#### Today
-
-Station (702.184) is written out as a cost: `tap_permanents` with `as` and
-`power_of {"binding": …}` charges the counters. A station symbol (721) is an
-`Ability.threshold` of `{counter, at_least}`, and `cards.loader._compile_threshold`
-accepts one on an **activated** ability only: `characteristics.abilities_of`
-drops a gated ability below its number, and legality, the mana solver and the
-AI read that list. A gated trigger or static is refused at load, because the
-trigger collectors, `_ability_statics` and the player statics read printed
-faces and would treat it as always on. A printed keyword has no threshold at
-all, and nothing makes a Spacecraft a noncreature artifact below its highest
-number and an artifact creature with its printed power and toughness at it
-(721.2b). [rules-coverage.md](rules-coverage.md#not-implemented) lists all
-three as not implemented: "Spacecraft becoming artifact creatures at their
-number, and a `threshold` on anything but an activated ability."
-
-The two Planets (activated abilities only) are what ships. Inspirit, Flagship
-Vessel and Uthros Research Craft, in the Counter Intelligence precon, are the
-cards that found the rest; their gap records are
-`data/authoring/gaps/inspirit_flagship_vessel.json` and
-`data/authoring/gaps/uthros_research_craft.json`. World Shaper's commander,
-Hearthhull, the Worldseed (an `8+` keyword line), and Exploration Broodship (a
-`3+` static and an `8+` keyword) wait on it too:
-`data/authoring/gaps/hearthhull_the_worldseed.json` and
-`data/authoring/gaps/exploration_broodship.json`.
-
-#### The change
-
-1. A threshold on a triggered ability. Every trigger collector asks
-   `threshold_met` before it fires an ability with one, so a gated trigger
-   below its number never triggers; the ability already on the stack resolves
-   regardless (113.7a), as the activated form does.
-2. A threshold on a static ability and on a printed keyword. The static
-   collectors and the keyword reader skip a gated entry below its number, in
-   the layer they already apply it in; a keyword threshold is a static
-   `grant_keyword` on `self_only` gated the same way, or a keyword entry that
-   carries its own threshold.
-3. The Spacecraft rule. A card-level station number (the highest printed one,
-   or a field the loader checks against it) makes `chars` read the Spacecraft
-   as a noncreature artifact, with no power or toughness, below that number
-   and as an artifact creature with its printed P/T at it (721.2b), in the
-   type-changing layer.
-4. `_compile_threshold` accepts the new homes, `_check_threshold_order` keeps
-   its suffix rule, and rules-coverage.md moves the line to the implemented
-   table.
-5. Harvest the two Counter Intelligence Spacecraft, the two World Shaper ones and every other Spacecraft
-   the template tier or one `/author-cards` wave can then express.
-
-It does not add stationing with toughness (Tapestry Warden), which is a
-separate cost reading.
-
-#### Gate
-
-A unit test under `tests/unit/` for each home: a gated trigger that does not
-fire below its number and fires at it, a gated keyword and a gated static that
-switch on at the number and off when counters leave, the Spacecraft a
-noncreature artifact below its number (no P/T, not attackable as a creature,
-not hit by creature removal) and an artifact creature at it, and the loader
-still refusing a threshold out of order. The harvested cards pass their six
-gates.
-
-#### Open questions
-
-- **How a keyword threshold is written.** A gated `grant_keyword` static on
-  `self_only`, or a threshold field on the keyword entry itself? Recommended:
-  the gated static, because it reuses the static gate this item builds and
-  needs no new shape in `keywords`.
-- **Where the Spacecraft's number lives.** Inferred from the highest
-  threshold, or a card-level `station` field the loader checks against the
-  thresholds? Recommended: a card-level field, because the reminder text prints
-  the number and a Spacecraft whose top line is not a creature-gate would
-  otherwise be read wrongly.
-- **Is it an ADR.** Recommended: no; it extends the threshold 721 already
-  uses here to the homes the rule names, and the rules-coverage line moves to
-  the implemented table.
-- **Scope of the harvest.** The two precon cards only, or every Spacecraft
-  the template tier and one wave reach? Recommended: one template-tier
-  `--retry` and one `/author-cards` wave, the precon items' convention.
 
 ### A type-setting static ordered against later animations
 
@@ -1991,7 +1991,7 @@ it and dredge is offered. Abundance passes the six authoring gates in
 
 ### Federation Fleet (Star Trek Commander)
 
-Effort **M** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
+Effort **M** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number).
 
 #### Today
 

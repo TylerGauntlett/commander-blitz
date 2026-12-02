@@ -1,0 +1,35 @@
+{
+  "_comment": "Shapes for tests/unit/copies/test_enters_as_copy_add_supertypes.py. t_eacs_ezri is Ezri Dax, Newly Joined: a legendary 2/2 Trill with flash that may enter as a copy of a creature card in its controller's graveyard that was put there from the battlefield this turn, except its name stays its own and it is a legendary Trill in addition to its other types.",
+  "cards": [
+    {
+      "id": "t_eacs_ezri",
+      "name": "Test Ezri",
+      "oracle_text": "Flash\nYou may have Test Ezri enter as a copy of any creature card in your graveyard that was put there from the battlefield this turn, except her name is Test Ezri and she's a legendary Trill in addition to her other types.",
+      "mana_cost": "{1}",
+      "types": ["Creature"],
+      "supertypes": ["Legendary"],
+      "subtypes": ["Trill", "Advisor"],
+      "power": 2,
+      "toughness": 2,
+      "colors": [],
+      "color_identity": [],
+      "keywords": ["flash"],
+      "replacements": [
+        {
+          "event": "self_enters_as_copy",
+          "copying": {
+            "zone": "graveyard",
+            "controller": "you",
+            "types": ["Creature"],
+            "graveyard_arrival_this_turn": ["from_battlefield"]
+          },
+          "except_": {
+            "name": "Test Ezri",
+            "add_supertypes": ["Legendary"],
+            "add_subtypes": ["Trill"]
+          }
+        }
+      ]
+    }
+  ]
+}

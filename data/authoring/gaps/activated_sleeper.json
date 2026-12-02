@@ -1,0 +1,14 @@
+{
+  "card_id": "activated_sleeper",
+  "name": "Activated Sleeper",
+  "oracle_text": "Flash\nYou may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.",
+  "blocked_sentences": ["You may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types."],
+  "needs": [{
+    "capability": "zero_toughness_clone_sandbox",
+    "kind": "engine",
+    "what": "a verification sandbox position in which a creature card was put into a graveyard from the battlefield this turn (or a playable gate that accepts a printed 0/0 clone dying to state-based actions when its copy pool is empty), so a 0/0 as-enters clone over graveyard_arrival_this_turn can be proven",
+    "why_existing_wont_do": "The card itself is expressible as a self_enters_as_copy replacement (copying zone graveyard, controller any, types Creature, graveyard_arrival_this_turn [from_battlefield]; except_ add_subtypes Phyrexian), as Ezri Dax, Newly Joined is. But build_sandbox places its graveyard creature cards there directly, so none arrived from the battlefield this turn and the copy pool is empty; the printed 0/0 then dies to SBA, and the playable gate rejects a permanent that ends in the graveyard. Ezri passes only because she is a printed 2/2."
+  }],
+  "closest_existing": ["self_enters_as_copy"],
+  "confidence": "high"
+}

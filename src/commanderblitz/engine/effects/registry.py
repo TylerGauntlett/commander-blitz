@@ -22,6 +22,12 @@ OPS: dict[str, Callable[..., Any]] = {}
 #: and the implementations cannot drift apart.
 RECORDING_OPS = frozenset(
     {
+        #: A plain **int**: the counters that actually arrived, summed over
+        #: every recipient, after every counter replacement and with none for
+        #: one that can't have the kind put on it -- Guinan, Ancient Advisor's
+        #: "if you put two or more +1/+1 counters on creatures this way". See
+        #: `ops_counters.op_add_counters`.
+        "add_counters",
         #: The one recorder whose binding is a **player**: `choose_player`
         #: writes the seat that was chosen, read back by the `{"binding": …}`
         #: player spec rather than as a pool of objects. It is also the only

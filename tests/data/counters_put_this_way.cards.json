@@ -1,0 +1,26 @@
+{
+  "_comment": "Shapes for tests/unit/counters/test_counters_put_this_way.py. t_cptw_unmarkable is a creature that can't have +1/+1 counters put on it, so a placement on it arrives as none.",
+  "cards": [
+    {
+      "id": "t_cptw_unmarkable",
+      "name": "Test Unmarkable Bear",
+      "oracle_text": "This creature can't have +1/+1 counters put on it.",
+      "mana_cost": "{1}{G}",
+      "types": ["Creature"],
+      "subtypes": ["Bear"],
+      "power": 2,
+      "toughness": 2,
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "This creature can't have +1/+1 counters put on it.",
+          "effect": "cant_have_counters",
+          "counter": "+1/+1",
+          "affects": {"self_only": true}
+        }
+      ]
+    }
+  ]
+}

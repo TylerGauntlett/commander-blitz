@@ -1,0 +1,25 @@
+{
+  "card_id": "moritte_of_the_frost",
+  "name": "Moritte of the Frost",
+  "oracle_text": "Changeling (This card is every creature type.)\nYou may have Moritte enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling.",
+  "blocked_sentences": [
+    "You may have Moritte enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling."
+  ],
+  "needs": [
+    {
+      "capability": "changeling",
+      "kind": "replacement",
+      "what": "a self_enters_as_copy except_ that gives the copy the changeling ability only if the copy is a creature (a conditional add_abilities entry, or an except_ key such as add_changeling with a condition), and residual-gate support in verify._covered for this sentence: 'in addition to its other types' satisfied by add_supertypes alone (here ['Legendary','Snow'] with no add_types/add_subtypes), and an unquoted 'has changeling' counted as one add_abilities position whose granted ability is the changeling add_subtype static",
+      "why_existing_wont_do": "except_ already takes add_supertypes, enters_with with a creature condition, and add_abilities (a grantable changeling static carrying condition exists self_only Creature loads and plays). But the residual gate rejects the sentence: its 'in addition to its other types' check asks only for add_types or add_subtypes, and its add_abilities count accepts only quoted abilities and 'with crew N', so an unquoted 'has changeling' position fails. The near miss, add_subtypes with CHANGELING_SUBTYPES, would pass the gate but is unconditional (a noncreature copy would gain creature types) and gives the copy subtypes rather than the changeling ability, so it is an approximation"
+    }
+  ],
+  "closest_existing": [
+    "self_enters_as_copy",
+    "except_.add_supertypes",
+    "except_.add_abilities",
+    "except_.enters_with",
+    "spark_double",
+    "ezri_dax_newly_joined"
+  ],
+  "confidence": "high"
+}
