@@ -9992,9 +9992,9 @@
     },
     "Antagonist Incorporator": {
       "edhrec_rank": 18764,
-      "gate": null,
+      "gate": "template",
       "name": "Antagonist Incorporator",
-      "reason": "",
+      "reason": "no template for: Artifact creatures you control have \"Whenever this creature deals combat damage to a playe",
       "scryfall_id": "63918e59-0c03-4d98-9216-e58ee157b7ea",
       "source": "",
       "status": "pending",
@@ -15492,9 +15492,9 @@
     },
     "Assembly Specialist": {
       "edhrec_rank": 25484,
-      "gate": null,
+      "gate": "template",
       "name": "Assembly Specialist",
-      "reason": "",
+      "reason": "no template for: When this creature enters, create a 1/1 colorless Borg artifact creature token",
       "scryfall_id": "a4d339a5-198c-49bd-845e-2632476746e0",
       "source": "",
       "status": "pending",
@@ -280962,9 +280962,9 @@
     },
     "Tenacious Drone": {
       "edhrec_rank": 28213,
-      "gate": null,
+      "gate": "template",
       "name": "Tenacious Drone",
-      "reason": "",
+      "reason": "no template for: When this creature dies, create a 1/1 colorless Borg artifact creature token",
       "scryfall_id": "206ae042-09af-4fc1-8441-69cecdd087de",
       "source": "",
       "status": "pending",
@@ -302662,12 +302662,12 @@
     },
     "Unwinding Clock": {
       "edhrec_rank": 544,
-      "gate": "template",
+      "gate": null,
       "name": "Unwinding Clock",
-      "reason": "no template for: Untap all artifacts you control during each other player's untap step",
+      "reason": "",
       "scryfall_id": "2cb86d65-15c3-4169-9716-c8394ede4f65",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Unworthy Dead": {
