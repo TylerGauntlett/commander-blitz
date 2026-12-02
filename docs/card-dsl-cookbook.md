@@ -7329,6 +7329,34 @@ whom, the second only the seats this one creature attacked, and both per turn
 rather than per combat. Write the keyword. A permanent holding melee twice
 triggers once, as exalted does.
 
+### Battlefront
+
+    Kurn, Son of Mogh — "Battlefront — Whenever Kurn attacks, you draw X cards
+    and lose X life, where X is the number of opponents you attacked this turn."
+
+```jsonc
+{ "kind": "triggered", "trigger": { "event": "attacks", "source": "self" },
+  "effects": [
+    { "op": "draw", "player": "you", "amount": { "opponents_attacked_this_turn": "you" } },
+    { "op": "lose_life", "player": "you", "amount": { "opponents_attacked_this_turn": "you" } } ] }
+```
+
+Battlefront is an ability word: it has no rules meaning, so there is no keyword
+to write, only the printed trigger, cost or mana ability with its X read off the
+`opponents_attacked_this_turn` value for `"you"`.
+
+That value is the distinct opponents the player's creatures attacked this turn,
+off `TurnLedger.seats_attacked`, across every combat: an extra combat against a
+new opponent adds one, and the same opponent twice is still one. It is read when
+it is evaluated, so on a "whenever you attack" trigger it already counts the
+combat being declared. An attack on a planeswalker or a battle is not an attack
+on its controller (506.2) and adds nobody; an attacker that has since left the
+battlefield still attacked its opponent. Cleanup clears it.
+
+**The near miss** is melee's `opponents_attacked_this_combat`, which starts again
+from nought each combat and counts a planeswalker's controller, and
+`attacked_this_turn`, which counts who attacked rather than whom.
+
 ### Flanking
 
     Sidar Kondo of Jamuraa — "Flanking."

@@ -778,6 +778,9 @@ VALUES: dict[str, Entry] = {
     "min_life_of": ("The lowest life total among a spec's players.", None),
     "opponents_attacked_this_combat": ("How many opponents the player declared attackers against this combat, "
                                        "a planeswalker's or battle's controller included (melee).", "Melee"),
+    "opponents_attacked_this_turn": ("How many opponents the player attacked this turn, across every combat; "
+                                     "an attack on a planeswalker or battle is not one on its controller (battlefront).",
+                                     "Battlefront"),
     "minus": ("a - b.", None),
     "permanents_entered_this_turn": ("How many matching permanents entered this turn.", H_ENTERED),
     "permanents_to_graveyard_this_turn": ("Permanents, tokens included, put into any graveyard from the battlefield this turn (gravestorm).",
