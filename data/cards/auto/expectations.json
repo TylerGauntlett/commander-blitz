@@ -7835,6 +7835,11 @@
   "earth_elemental": {
     "zone": "battlefield"
   },
+  "earth_sector_001": {
+    "life": {
+      "0": 41
+    }
+  },
   "earthquake": {
     "battlefield_count": 30,
     "life": {
@@ -22427,6 +22432,11 @@
   "riptide_turtle": {
     "zone": "battlefield"
   },
+  "risa": {
+    "life": {
+      "0": 41
+    }
+  },
   "rise_and_shine": {
     "battlefield_count": 32,
     "opponent_battlefield_count": 6,
@@ -30903,6 +30913,11 @@
       "kind": "loyalty"
     },
     "zone": "battlefield"
+  },
+  "vulcan": {
+    "life": {
+      "0": 41
+    }
   },
   "vulpine_goliath": {
     "zone": "battlefield"

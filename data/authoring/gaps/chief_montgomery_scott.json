@@ -1,0 +1,22 @@
+{
+  "card_id": "chief_montgomery_scott",
+  "name": "Chief Montgomery Scott",
+  "oracle_text": "Strange new worlds — {6}, {T}: You may put a creature or Spacecraft card from your hand onto the battlefield. It enters with X additional +1/+1 counters on it if it's a creature and X additional charge counters on it if it's a Spacecraft, where X is the number of differently named lands you control.",
+  "blocked_sentences": [
+    "Strange new worlds — {6}, {T}: You may put a creature or Spacecraft card from your hand onto the battlefield. It enters with X additional +1/+1 counters on it if it's a creature and X additional charge counters on it if it's a Spacecraft, where X is the number of differently named lands you control."
+  ],
+  "needs": [
+    {
+      "capability": "enters_with_variable_counters",
+      "kind": "op",
+      "what": "put_onto_battlefield (from hand) whose arrival counters take a value expression rather than a constant, and whose counter kinds are chosen per card type of the arriving card: X +1/+1 counters if it is a creature AND X charge counters if it is a Spacecraft (both on an artifact creature Spacecraft), with X = {\"distinct\": {\"of\": \"name\", \"objects\": {\"zone\": \"battlefield\", \"controller\": \"you\", \"types\": [\"Land\"]}}} read as the ability resolves",
+      "why_existing_wont_do": "put_onto_battlefield's `counters` is a map of counter kind to a positive integer constant (op_put_onto_battlefield casts each with int(amount)) and has no `counters_if`; look_at_top/search_zones carry `counters_if` but also only constant amounts and do not pick from hand. The `as` binding plus follow-up add_counters is the near miss the engine itself documents as a second placement on a permanent already on the battlefield at printed size, not 'enters with'. The X value itself is expressible via distinct of name."
+    }
+  ],
+  "closest_existing": [
+    "put_onto_battlefield",
+    "search_zones",
+    "distinct"
+  ],
+  "confidence": "high"
+}
