@@ -4196,3 +4196,35 @@ class TestTheOfficerIsARedOneOne:
         other = pool.get("devil_1_1_r")
         assert other is not None
         assert "Officer" not in other.subtypes
+
+
+class TestTheKlingonWarriorIsARedTwoOneWithHaste:
+    """Cha'DIch Investigator, Glory to the Empire!, Worf, Defiant Commander and
+    the rest of Klingon Fury: *"create a **2/1 red Klingon Warrior** creature
+    token **with haste**."*
+
+    The near miss is `warrior_1_1_r`, the right colour on the wrong body, which
+    has neither the Klingon type the deck's lords read nor haste.
+    """
+
+    def test_it_is_a_two_one_red_klingon_warrior_with_haste(self, pool):
+        token = pool.get("klingon_warrior_2_1_r_haste")
+        assert token is not None and token.is_token and token.is_creature
+        assert (token.power, token.toughness) == (2, 1)
+        assert sorted(token.colors) == ["R"]
+        assert sorted(token.subtypes) == ["Klingon", "Warrior"]
+        assert list(token.keywords) == ["haste"]
+
+
+class TestTheTribbleIsAWhiteOneOneThatCantBlock:
+    """Koloth, Tribble Hunter: *"each player creates two **1/1 white Tribble**
+    creature tokens with **"This token can't block."**"*"""
+
+    def test_it_is_a_one_one_white_tribble(self, pool):
+        token = pool.get("tribble_1_1_w_cant_block")
+        assert token is not None and token.is_token and token.is_creature
+        assert (token.power, token.toughness) == (1, 1)
+        assert sorted(token.colors) == ["W"]
+        assert list(token.subtypes) == ["Tribble"]
+        assert not token.keywords
+        assert [a.static.get("effect") for a in token.abilities] == ["cant_block"]

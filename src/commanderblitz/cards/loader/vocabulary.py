@@ -1632,6 +1632,10 @@ WAS_CAST_TRIGGERS = frozenset({"self_enters"})
 #: of the same name reads (keyed by the creature's controller as it died), so
 #: it takes a player spec -- ``"all"`` for any controller. `count` is the near
 #: miss and cannot say it: a dead creature is no longer on the battlefield.
+#: ``opponents_attacked_this_turn`` is Battlefront's "{1} less to cast for each
+#: opponent you attacked this turn" (Own the Day): the value leaf of the same
+#: name, off `TurnLedger.seats_attacked`, so it takes a player spec. A ledger
+#: written by attack declarations, never by anything on the stack.
 #: ``distinct_mana_values`` is Eris, Roar of the Storm's "for each **different**
 #: mana value among instant and sorcery cards in your graveyard": a count of
 #: printed mana values rather than of cards, so two instants of mana value 2
@@ -1643,6 +1647,7 @@ COST_REDUCTION_KEYS = frozenset(
         "distinct_mana_values",
         "energy_spent_this_turn",
         "greatest_count",
+        "opponents_attacked_this_turn",
         "total_power",
         "amount",
         "greatest_mana_value",

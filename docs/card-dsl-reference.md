@@ -13,14 +13,14 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Effect ops](#effect-ops) | 192 |
 | [Selectors](#selectors) | 84 |
 | [Player specs](#player-specs) | 10 |
-| [Values](#values) | 81 |
+| [Values](#values) | 82 |
 | [Conditions](#conditions) | 39 |
 | [Trigger events](#trigger-events) | 69 |
 | [Trigger filters](#trigger-filters) | 41 |
 | [Static effects](#static-effects) | 117 |
 | [Player-wide statics](#player-wide-statics) | 55 |
 | [Grantable statics](#grantable-statics) | 52 |
-| [Cost reduction](#cost-reduction) | 9 |
+| [Cost reduction](#cost-reduction) | 10 |
 | [Ability costs](#ability-costs) | 39 |
 | [Card-level costs](#card-level-costs) | 36 |
 | [Keywords](#keywords) | 47 |
@@ -413,6 +413,7 @@ Every head a value expression may have, anywhere a number is expected. Defined u
 | `most_sharing_a_name` | The largest group in a pool sharing one name. | [Value expressions](card-dsl.md#value-expressions) |
 | `nontoken_creatures_died_this_turn` | Nontoken creatures that died this turn. | [Counting an event rather than the board](card-dsl.md#counting-an-event-rather-than-the-board) |
 | `opponents_attacked_this_combat` | How many opponents the player declared attackers against this combat, a planeswalker's or battle's controller included (melee). | [Melee](card-dsl-cookbook.md#melee) |
+| `opponents_attacked_this_turn` | How many opponents the player attacked this turn, across every combat; an attack on a planeswalker or battle is not one on its controller (battlefront). | [Battlefront](card-dsl-cookbook.md#battlefront) |
 | `permanents_entered_this_turn` | How many matching permanents entered this turn. | [Which permanents entered the battlefield this turn](card-dsl.md#which-permanents-entered-the-battlefield-this-turn) |
 | `permanents_to_graveyard_this_turn` | Permanents, tokens included, put into any graveyard from the battlefield this turn (gravestorm). | [Gravestorm — permanents put into a graveyard from the battlefield](card-dsl-cookbook.md#gravestorm--permanents-put-into-a-graveyard-from-the-battlefield) |
 | `player_count` | How many players still in the game a player spec names ("the number of opponents you have"; with `dealt_combat_damage_by`, "the number of your opponents who were dealt combat damage by …", and with its `"any"` subject "each player who was dealt combat damage this turn"); with `player`, `objects`, `cmp` and `than`, how many of a spec's players each have a count passing a comparison ("the number of opponents who control more creatures than you"). | [Value expressions](card-dsl.md#value-expressions) |
@@ -862,6 +863,7 @@ The arithmetic heads a card-level `cost_reduction`, a `spell_cost_reduction` sta
 | `energy_spent_this_turn` | Costs {1} less for each {E} a player paid or lost this turn. | [A reduction that reads energy paid or lost](card-dsl.md#a-reduction-that-reads-energy-paid-or-lost) |
 | `greatest_count` | …for the greatest number any one player has. | [A reduction that maximises a per-player tally](card-dsl.md#a-reduction-that-maximises-a-per-player-tally) |
 | `greatest_mana_value` | …by the greatest mana value among a filter's objects. | […by the greatest mana value of a commander you own](card-dsl-cookbook.md#by-the-greatest-mana-value-of-a-commander-you-own) |
+| `opponents_attacked_this_turn` | Costs {1} less for each opponent the named players attacked this turn. | [Battlefront](card-dsl-cookbook.md#battlefront) |
 | `total_mana_value` | …by the total mana value of a filter's objects. | [A reduction that sums mana values](card-dsl.md#a-reduction-that-sums-mana-values) |
 | `total_power` | …by the total power of a filter's objects. | [Cost reduction](card-dsl-cookbook.md#cost-reduction) |
 

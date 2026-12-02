@@ -179,6 +179,9 @@ def reduction_amount(
     - ``{"creatures_died_this_turn": <player spec>}`` -- Blood for the Blood
       God!, "{1} less for each creature that died this turn" (``"all"``). The
       other ledger head, the value leaf of the same name.
+    - ``{"opponents_attacked_this_turn": <player spec>}`` -- Own the Day,
+      Battlefront's "{1} less for each opponent you attacked this turn". The
+      value leaf of the same name, off `TurnLedger.seats_attacked`.
     - ``{"greatest_count": {filter}}`` -- Cavern-Hoard Dragon, "where X is the
       greatest number of artifacts **an opponent** controls".  The same
       relation `greatest_mana_value` has to `total_mana_value`, one axis over:
@@ -238,7 +241,11 @@ def reduction_amount(
                 for oid in _reduction_matches(state, pid, spec["distinct_mana_values"], source_oid)
             }
         )
-    for ledger_key in ("energy_spent_this_turn", "creatures_died_this_turn"):
+    for ledger_key in (
+        "energy_spent_this_turn",
+        "creatures_died_this_turn",
+        "opponents_attacked_this_turn",
+    ):
         if ledger_key in spec:
             # "…{1} less for each {E} you've paid or lost this turn" (Blaster
             # Hulk), "…for each creature that died this turn" (Blood for the

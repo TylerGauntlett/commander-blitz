@@ -6032,9 +6032,9 @@
     },
     "Alexander, Ship's Fool": {
       "edhrec_rank": 25824,
-      "gate": null,
+      "gate": "template",
       "name": "Alexander, Ship's Fool",
-      "reason": "",
+      "reason": "no template for: {T}: Each player reveals the top card of their library, then draws a card. Alexander deals",
       "scryfall_id": "7a6d3f42-dffb-4c01-aa9c-8e68351bbba6",
       "source": "",
       "status": "pending",
@@ -14958,7 +14958,7 @@
       "scryfall_id": "7110cae6-b0ed-4495-9f36-751ce25c9538",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Ashling, the Extinguisher": {
       "edhrec_rank": 13765,
@@ -14978,7 +14978,7 @@
       "scryfall_id": "5924c01f-2815-4e37-b700-3ba6cc81e0e4",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Ashmouth Hound": {
       "edhrec_rank": 22423,
@@ -28666,8 +28666,8 @@
       "name": "Blood-Sport Champion",
       "reason": "",
       "scryfall_id": "660cee6d-a942-4595-b6cc-7c2053108944",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Blood-Toll Harpy": {
@@ -42618,7 +42618,7 @@
       "scryfall_id": "583b2863-aca1-4dab-9196-ea453b5d9454",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Celestial Sword": {
       "edhrec_rank": 30874,
@@ -43372,12 +43372,12 @@
     },
     "Cha'DIch Investigator": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Cha'DIch Investigator",
-      "reason": "no template for: When this creature enters, create a 2/1 red Klingon Warrior creature token with haste",
+      "reason": "",
       "scryfall_id": "16281200-4660-4871-afd2-d4720e6a3197",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chain Assassination": {
@@ -44026,8 +44026,8 @@
       "name": "Chancellor Gorkon",
       "reason": "",
       "scryfall_id": "7a021b9d-9500-48a0-8d38-92f175340eb6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chancellor of Tales": {
@@ -50598,7 +50598,7 @@
       "scryfall_id": "1ec084cc-997d-4079-b445-8f701ec3c277",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Collective Nightmare": {
       "edhrec_rank": 23226,
@@ -59876,8 +59876,8 @@
       "name": "Curzon Dax, Bound by Blood",
       "reason": "",
       "scryfall_id": "1335371c-d886-48ed-962c-3bc46f1f9076",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Custodi Lich": {
@@ -92772,12 +92772,12 @@
     },
     "Fast Forward": {
       "edhrec_rank": 9496,
-      "gate": "template",
+      "gate": null,
       "name": "Fast Forward",
-      "reason": "no template for: This spell costs {1} less to cast for each opponent you attacked this turn",
+      "reason": "",
       "scryfall_id": "fe07512e-46c1-4f45-a06f-5875acaf8928",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Fastbond": {
@@ -94388,7 +94388,7 @@
       "scryfall_id": "a3cb782d-c459-468d-9779-9b5669abc337",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Felling Blow": {
       "edhrec_rank": 11072,
@@ -94806,8 +94806,8 @@
       "name": "Ferocious Colonist",
       "reason": "",
       "scryfall_id": "3cb42c08-b167-40ac-a9be-00630ba31b83",
-      "source": "",
-      "status": "pending",
+      "source": "template:proxy:complete",
+      "status": "done",
       "wanted": false
     },
     "Ferocious Pup": {
@@ -98218,7 +98218,7 @@
       "scryfall_id": "df0affe7-92d8-422f-833d-74089626b829",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Flamerush Rider": {
       "edhrec_rank": 4737,
@@ -104878,7 +104878,7 @@
       "scryfall_id": "932d0fb9-382d-464a-9427-b91fa2398cdb",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Fury Charm": {
       "edhrec_rank": 9632,
@@ -105416,8 +105416,8 @@
       "name": "Gagh Slinger",
       "reason": "",
       "scryfall_id": "74d92802-7cca-4892-962b-95758007c719",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Gahiji, Honored One": {
@@ -106006,8 +106006,8 @@
       "name": "Galvanizing Tenor",
       "reason": "",
       "scryfall_id": "6727d111-d99b-4027-ad5d-81568e366b6e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Galvanoth": {
@@ -106318,7 +106318,7 @@
       "scryfall_id": "1ed34863-2dca-444e-85ea-70f305b0d32a",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Garenbrig Carver // Shield's Might": {
       "edhrec_rank": 21157,
@@ -112896,8 +112896,8 @@
       "name": "Glory to the Empire!",
       "reason": "",
       "scryfall_id": "0bb3c5ef-257f-4505-8781-c6db8e12d59a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Glory-Bound Initiate": {
@@ -113276,8 +113276,8 @@
       "name": "Gnarling Targ",
       "reason": "",
       "scryfall_id": "19537ae7-01ea-4a03-975c-9230f3f3ae4b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Gnarlroot Pallbearer": {
@@ -119426,8 +119426,8 @@
       "name": "Grilka, Widowed Warrior",
       "reason": "",
       "scryfall_id": "63d3add3-be3f-4ced-85c5-a7d4891b11f5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Grim Affliction": {
@@ -125048,7 +125048,7 @@
       "scryfall_id": "203ddc5e-3824-4a97-b97d-aeda7b82c704",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Haunting Wind": {
       "edhrec_rank": 25125,
@@ -134132,9 +134132,9 @@
     },
     "I.K.S. Negh'Var, Imperial Flagship": {
       "edhrec_rank": 25829,
-      "gate": null,
+      "gate": "template",
       "name": "I.K.S. Negh'Var, Imperial Flagship",
-      "reason": "",
+      "reason": "no template for: Klingons and Warriors you control have vigilance",
       "scryfall_id": "1a9b48d4-3954-4073-a629-a4e31b9bc962",
       "source": "",
       "status": "pending",
@@ -136146,8 +136146,8 @@
       "name": "Imperial Hullbreachers",
       "reason": "",
       "scryfall_id": "67d6472b-383e-4ad4-aeb6-7dd6fb9bbd23",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Imperial Lancer": {
@@ -137216,8 +137216,8 @@
       "name": "Indelicate Healer",
       "reason": "",
       "scryfall_id": "39da1e17-d5d1-4252-bdd7-42e6541e6ab6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Indentured Djinn": {
@@ -144078,7 +144078,7 @@
       "scryfall_id": "79ec30d9-daf7-4f1d-ac16-4d11e8160d97",
       "source": "template:companion",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Jelenn Sphinx": {
       "edhrec_rank": 23844,
@@ -144178,7 +144178,7 @@
       "scryfall_id": "22dd493f-e481-4563-8f87-c5bdbfd54fdd",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Jenson Carthalion, Druid Exile": {
       "edhrec_rank": 7723,
@@ -146512,9 +146512,9 @@
     },
     "K'Vort-Class Raider": {
       "edhrec_rank": 20898,
-      "gate": null,
+      "gate": "template",
       "name": "K'Vort-Class Raider",
-      "reason": "",
+      "reason": "no template for: During your turn, this Spacecraft and creatures you control have hexproof",
       "scryfall_id": "9e2ad655-5206-4832-a350-ebfffdc180ff",
       "source": "",
       "status": "pending",
@@ -146532,9 +146532,9 @@
     },
     "K't'inga-Class Battle Cruiser": {
       "edhrec_rank": 26806,
-      "gate": null,
+      "gate": "template",
       "name": "K't'inga-Class Battle Cruiser",
-      "reason": "",
+      "reason": "no template for: Whenever this Spacecraft enters or attacks, one or two target Klingons and/or Warriors you",
       "scryfall_id": "1e7f2f10-3eb4-47ac-8a0e-0821b5e7084c",
       "source": "",
       "status": "pending",
@@ -147472,9 +147472,9 @@
     },
     "Kang, Suspicious Captain": {
       "edhrec_rank": 25495,
-      "gate": null,
+      "gate": "template",
       "name": "Kang, Suspicious Captain",
-      "reason": "",
+      "reason": "no template for: When Kang enters, choose target creature an opponent controls. Kang and that creature are ",
       "scryfall_id": "3dccf6b9-2971-41e0-9ff8-4eff09480eae",
       "source": "",
       "status": "pending",
@@ -153096,8 +153096,8 @@
       "name": "Koloth, Tribble Hunter",
       "reason": "",
       "scryfall_id": "33bfbd68-fc0f-41ce-b033-975fe9ba960a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Kolvori, God of Kinship // The Ringhart Crest": {
@@ -153486,8 +153486,8 @@
       "name": "Kor, Cause of Vengeance",
       "reason": "",
       "scryfall_id": "9e4364a4-6dac-4eea-be75-9f8ce1b3e334",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Korlash, Heir to Blackblade": {
@@ -153526,8 +153526,8 @@
       "name": "Korok, Liberated Rage",
       "reason": "",
       "scryfall_id": "4a861490-8541-40fe-af7b-f7e242372b69",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Korozda Gorgon": {
@@ -155076,8 +155076,8 @@
       "name": "Kurn, Son of Mogh",
       "reason": "",
       "scryfall_id": "03fcc84d-45cc-4894-ab35-6d5a799b21ef",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Kuro's Taken": {
@@ -170346,8 +170346,8 @@
       "name": "Martok, Hero of the Empire",
       "reason": "",
       "scryfall_id": "0a046a34-0149-41d6-ae6b-e59eb4232643",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Martyr for the Cause": {
@@ -173372,9 +173372,9 @@
     },
     "Merciful Mandate": {
       "edhrec_rank": 20646,
-      "gate": null,
+      "gate": "template",
       "name": "Merciful Mandate",
-      "reason": "",
+      "reason": "no template for: Untap all creatures you control. If it's a combat phase, you may end the combat phase",
       "scryfall_id": "30bfd653-fd11-415e-906d-b005edd3b811",
       "source": "",
       "status": "pending",
@@ -175332,12 +175332,12 @@
     },
     "Militant Angel": {
       "edhrec_rank": 24729,
-      "gate": "template",
+      "gate": null,
       "name": "Militant Angel",
-      "reason": "no template for: When this creature enters, create a number of 2/2 white Knight creature tokens with vigila",
+      "reason": "",
       "scryfall_id": "762fa38f-a760-4e84-bdd5-c14cbc21db72",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Militant Inquisitor": {
@@ -182808,7 +182808,7 @@
       "scryfall_id": "705b4d97-2f50-47f7-9053-d748f4337553",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Mulldrifter": {
       "edhrec_rank": 584,
@@ -194728,7 +194728,7 @@
       "scryfall_id": "f29ce8f9-42a3-43fa-8197-666cc26e2c76",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Omni-Cheese Pizza": {
       "edhrec_rank": 14223,
@@ -198686,8 +198686,8 @@
       "name": "Own the Day",
       "reason": "",
       "scryfall_id": "558edfb8-eaf1-4d8e-927c-85a43d2a01d7",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ox Drover": {
@@ -202502,12 +202502,12 @@
     },
     "Pest Control": {
       "edhrec_rank": 15445,
-      "gate": "template",
+      "gate": null,
       "name": "Pest Control",
-      "reason": "no template for: Destroy all nonland permanents with mana value 1 or less",
+      "reason": "",
       "scryfall_id": "8d67c7fb-043f-4984-a700-5e8aa44c90aa",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Pest Infestation": {
@@ -213626,8 +213626,8 @@
       "name": "Qo'noS Quartermaster",
       "reason": "",
       "scryfall_id": "97573bde-6f45-4487-a8bf-db15cc3c8835",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Quag Feast": {
@@ -223238,7 +223238,7 @@
       "scryfall_id": "98308586-5ac3-4130-878b-d235b9e1343c",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Repopulate": {
       "edhrec_rank": 19828,
@@ -226312,9 +226312,9 @@
     },
     "Right of Vengeance": {
       "edhrec_rank": 27551,
-      "gate": null,
+      "gate": "template",
       "name": "Right of Vengeance",
-      "reason": "",
+      "reason": "no template for: Until end of turn, whenever a creature deals combat damage to you, destroy that creature a",
       "scryfall_id": "695c6c58-0301-4c79-a1a2-75b130ad7527",
       "source": "",
       "status": "pending",
@@ -227662,9 +227662,9 @@
     },
     "Rite of Ascension": {
       "edhrec_rank": 25502,
-      "gate": null,
+      "gate": "template",
       "name": "Rite of Ascension",
-      "reason": "",
+      "reason": "no template for: Battlefront — Whenever you attack, for each opponent you attacked this turn, create a tapp",
       "scryfall_id": "03932c24-ffdc-4593-b223-342d68a1533c",
       "source": "",
       "status": "pending",
@@ -227712,12 +227712,12 @@
     },
     "Rite of Oblivion": {
       "edhrec_rank": 3742,
-      "gate": "template",
+      "gate": null,
       "name": "Rite of Oblivion",
-      "reason": "no template for: As an additional cost to cast this spell, sacrifice a nonland permanent",
+      "reason": "",
       "scryfall_id": "30215aed-3dfa-44d0-88ca-86905a7e0d5e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Rite of Passage": {
@@ -247278,7 +247278,7 @@
       "scryfall_id": "214e78f9-5364-49ab-b17e-0c76549c583e",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Shinewend": {
       "edhrec_rank": 19177,
@@ -251346,8 +251346,8 @@
       "name": "Sins of the Father",
       "reason": "",
       "scryfall_id": "ebd459db-bde4-4410-b0f4-4ef6bffd956b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sins of the Past": {
@@ -275302,12 +275302,12 @@
     },
     "Sword of Light and Shadow": {
       "edhrec_rank": 2219,
-      "gate": "template",
+      "gate": null,
       "name": "Sword of Light and Shadow",
-      "reason": "no template for: Equipped creature gets +2/+2 and has protection from white and from black",
+      "reason": "",
       "scryfall_id": "0ef2d91d-97fc-4523-8471-511e6376ce64",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sword of Once and Future": {
@@ -283126,8 +283126,8 @@
       "name": "The Beacon of Kahless",
       "reason": "",
       "scryfall_id": "371cc003-0c2c-47a5-83a4-bca6581a0974",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Beamtown Bullies": {
@@ -285366,8 +285366,8 @@
       "name": "The Promise of Kahless",
       "reason": "",
       "scryfall_id": "a88d16b6-c241-48a4-b35a-c219b4bfd750",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Prydwen, Steel Flagship": {
@@ -285876,8 +285876,8 @@
       "name": "The Sword of Kahless",
       "reason": "",
       "scryfall_id": "26cc1c3a-28ea-4f62-8382-2e5aaf9c1d61",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Tabernacle at Pendrell Vale": {
@@ -298418,7 +298418,7 @@
       "scryfall_id": "5fc9f409-3aef-4403-bf17-6e9a72ecfada",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Twinflame Tyrant": {
       "edhrec_rank": 822,
@@ -305402,12 +305402,12 @@
     },
     "Vault of Champions": {
       "edhrec_rank": 170,
-      "gate": "template",
+      "gate": null,
       "name": "Vault of Champions",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "0be7c23e-312d-4b20-9bb7-0344a73acac9",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Vault of Whispers": {
@@ -311526,8 +311526,8 @@
       "name": "Voq, Torchbearer",
       "reason": "",
       "scryfall_id": "0b4d2344-d615-4982-b656-44419565121a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Voracious Bibliophile": {
@@ -314702,12 +314702,12 @@
     },
     "Warleader's Call": {
       "edhrec_rank": 892,
-      "gate": "template",
+      "gate": null,
       "name": "Warleader's Call",
-      "reason": "no template for: Creatures you control get +1/+1",
+      "reason": "",
       "scryfall_id": "b98c57b1-6138-49a2-884a-995828cf4c50",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Warleader's Helix": {
@@ -321098,7 +321098,7 @@
       "scryfall_id": "280eb666-e918-4640-9c43-19bc71af06b6",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Wit's End": {
       "edhrec_rank": 21031,
@@ -322656,8 +322656,8 @@
       "name": "Worf, Defiant Commander",
       "reason": "",
       "scryfall_id": "63020954-9d2b-4521-8292-bd1a71dad006",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Worf, Honor-Bound Warrior": {
@@ -322792,12 +322792,12 @@
     },
     "World at War": {
       "edhrec_rank": 3318,
-      "gate": "template",
+      "gate": null,
       "name": "World at War",
-      "reason": "no template for: After the second main phase this turn, there's an additional combat phase followed by an a",
+      "reason": "",
       "scryfall_id": "3218cd98-dca0-4d42-aa7d-176142386f71",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "World-Weary": {

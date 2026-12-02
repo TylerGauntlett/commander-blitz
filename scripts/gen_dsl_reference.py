@@ -778,6 +778,9 @@ VALUES: dict[str, Entry] = {
     "min_life_of": ("The lowest life total among a spec's players.", None),
     "opponents_attacked_this_combat": ("How many opponents the player declared attackers against this combat, "
                                        "a planeswalker's or battle's controller included (melee).", "Melee"),
+    "opponents_attacked_this_turn": ("How many opponents the player attacked this turn, across every combat; "
+                                     "an attack on a planeswalker or battle is not one on its controller (battlefront).",
+                                     "Battlefront"),
     "minus": ("a - b.", None),
     "permanents_entered_this_turn": ("How many matching permanents entered this turn.", H_ENTERED),
     "permanents_to_graveyard_this_turn": ("Permanents, tokens included, put into any graveyard from the battlefield this turn (gravestorm).",
@@ -1240,6 +1243,8 @@ COST_REDUCTION: dict[str, Entry] = {
                              "A reduction that counts mana values"),
     "energy_spent_this_turn": ("Costs {1} less for each {E} a player paid or lost this turn.",
                                "A reduction that reads energy paid or lost"),
+    "opponents_attacked_this_turn": ("Costs {1} less for each opponent the named players attacked this turn.",
+                                     "Battlefront"),
     "greatest_count": ("…for the greatest number any one player has.",
                        "A reduction that maximises a per-player tally"),
     "greatest_mana_value": ("…by the greatest mana value among a filter's objects.",

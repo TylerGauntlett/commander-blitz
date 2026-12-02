@@ -19,6 +19,8 @@ forms::
                                         as declared, this combat
     {"opponents_attacked_this_combat":  melee: how many opponents they
         "you"}                          declared attackers against, this combat
+    {"opponents_attacked_this_turn":    battlefront: how many opponents they
+        "you"}                          attacked this turn, every combat
     {"permanents_entered_this_turn":  WHICH permanents entered the battlefield
         {"controller": "you",           this turn, by subtype and by
          "subtypes": ["Human"]}}        controller-at-entry
@@ -229,6 +231,14 @@ VALUE_KEYS = frozenset(
         # `attacked_this_turn` is the near miss: it counts who attacked, not
         # whom, and per turn rather than per combat.
         "opponents_attacked_this_combat",
+        # Battlefront -- "where X is the number of **opponents you attacked
+        # this turn**" (Kurn, Son of Mogh). Seats across every combat of the
+        # turn, off `TurnLedger.seats_attacked`, so an extra combat against a
+        # new opponent adds one and the same opponent twice is still one. An
+        # attack on a planeswalker or a battle is not an attack on its
+        # controller (506.2), which is where this parts from melee's
+        # `opponents_attacked_this_combat` beyond the per-combat reset.
+        "opponents_attacked_this_turn",
         # "…if another **Human** entered the battlefield under **your control**
         # this turn" -- Éowyn, Shieldmaiden. The one ledger read that takes a
         # filter rather than a player spec, because the printed sentence asks
@@ -915,6 +925,14 @@ def evaluate_value(ctx: EffectContext, expr: Any) -> int:
         return sum(
             len(seats.get(p, set()) - {p})
             for p in _players(ctx, expr["opponents_attacked_this_combat"])
+        )
+    if "opponents_attacked_this_turn" in expr:
+        # Per named player, the distinct seats a creature of theirs attacked
+        # this turn. Never themselves, so every one is an opponent.
+        seats = ledger.seats_attacked
+        return sum(
+            len(seats.get(p, set()) - {p})
+            for p in _players(ctx, expr["opponents_attacked_this_turn"])
         )
     if "permanents_entered_this_turn" in expr:
         # How many permanents matching the filter have entered the battlefield
@@ -2235,6 +2253,13 @@ def validate_value(expr: Any, where: str) -> None:
             raise DslError(
                 f"{where}.opponents_attacked_this_combat: needs a player spec, e.g. 'you' "
                 f"(whose attacks this combat), got {who!r}"
+            )
+    if "opponents_attacked_this_turn" in expr:
+        who = expr["opponents_attacked_this_turn"]
+        if not isinstance(who, str) or who not in PLAYER_SPEC_NAMES:
+            raise DslError(
+                f"{where}.opponents_attacked_this_turn: needs a player spec, e.g. 'you' "
+                f"(whose attacks this turn), got {who!r}"
             )
     for key in ("max_poison_of", "total_poison_of"):
         if key not in expr:

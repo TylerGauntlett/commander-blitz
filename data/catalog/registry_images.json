@@ -2440,6 +2440,10 @@
     "artist": "David Astruga",
     "scryfall_id": "fe88cbee-5f6c-47e0-8a84-192c4c2ca984"
   },
+  "blood_sport_champion": {
+    "artist": "Johann Bodin",
+    "scryfall_id": "660cee6d-a942-4595-b6cc-7c2053108944"
+  },
   "blood_token": {
     "artist": "Stephen Andrade",
     "scryfall_id": "6b563165-b97f-42c6-82a8-65d8ee69e381"
@@ -3660,6 +3664,10 @@
     "artist": "Christopher Moeller",
     "scryfall_id": "116abc15-d79b-4dfe-8f9f-f38bcf429da8"
   },
+  "cha_dich_investigator": {
+    "artist": "Javier Charro",
+    "scryfall_id": "16281200-4660-4871-afd2-d4720e6a3197"
+  },
   "chain_reaction": {
     "artist": "Leon Tukker",
     "scryfall_id": "b3e872a7-55ec-4023-84a7-aa80261b9ac7"
@@ -3707,6 +3715,10 @@
   "champions_of_minas_tirith": {
     "artist": "Tatiana Kirgetova",
     "scryfall_id": "34301efe-7085-476b-90e6-7ecd778b2970"
+  },
+  "chancellor_gorkon": {
+    "artist": "Chris Rallis",
+    "scryfall_id": "7a021b9d-9500-48a0-8d38-92f175340eb6"
   },
   "chandra_s_ignition": {
     "artist": "Eric Deschamps",
@@ -4959,6 +4971,10 @@
   "cursed_mirror": {
     "artist": "David Gaillet",
     "scryfall_id": "e69eef8f-f3fe-49fd-a567-6425c8f30d4c"
+  },
+  "curzon_dax_bound_by_blood": {
+    "artist": "Wonchun Choi",
+    "scryfall_id": "1335371c-d886-48ed-962c-3bc46f1f9076"
   },
   "custodi_lich": {
     "artist": "Bastien L. Deharme",
@@ -7629,6 +7645,10 @@
     "artist": "Piotr Dura",
     "scryfall_id": "dde15e36-ad2d-4438-9b51-78a04bc80779"
   },
+  "fast_forward": {
+    "artist": "Narendra Bintara Adi",
+    "scryfall_id": "fe07512e-46c1-4f45-a06f-5875acaf8928"
+  },
   "fate_unraveler": {
     "artist": "David Palumbo",
     "scryfall_id": "30250c4d-2c16-4d03-874e-aec39d8e72a9"
@@ -7772,6 +7792,10 @@
   "feral_shadow": {
     "artist": "Colin MacNeil",
     "scryfall_id": "6c0b47f3-feaf-40b0-9c21-3492d081d459"
+  },
+  "ferocious_colonist": {
+    "artist": "Thanh Tu\u1ea5n",
+    "scryfall_id": "3cb42c08-b167-40ac-a9be-00630ba31b83"
   },
   "ferocious_zheng": {
     "artist": "Yutaka Li",
@@ -8545,6 +8569,10 @@
     "artist": "Terese Nielsen",
     "scryfall_id": "8a564432-c2b3-4cf6-b4bc-2e2600b92911"
   },
+  "gagh_slinger": {
+    "artist": "Pavel Kolomeyets",
+    "scryfall_id": "74d92802-7cca-4892-962b-95758007c719"
+  },
   "gahiji_honored_one": {
     "artist": "Brynn Metheney",
     "scryfall_id": "c658f583-c115-43c7-9986-2c6010549313"
@@ -8600,6 +8628,10 @@
   "galvanic_iteration": {
     "artist": "Egl\u0117 Mosakait\u0117",
     "scryfall_id": "4e148c83-09d1-4055-b1a6-5c624c67810d"
+  },
+  "galvanizing_tenor": {
+    "artist": "Wonchun Choi",
+    "scryfall_id": "6727d111-d99b-4027-ad5d-81568e366b6e"
   },
   "gamble": {
     "artist": "Irina Nordsol",
@@ -9169,6 +9201,10 @@
     "artist": "Matt Cavotta",
     "scryfall_id": "2bd51dd3-ce49-41cf-85ef-a5a1428bc71b"
   },
+  "glory_to_the_empire": {
+    "artist": "Andrey Kuzinskiy",
+    "scryfall_id": "0bb3c5ef-257f-4505-8781-c6db8e12d59a"
+  },
   "glorybringer": {
     "artist": "Sam Burley",
     "scryfall_id": "3277ad99-5682-4baa-b106-de15721876a6"
@@ -9184,6 +9220,10 @@
   "gnarled_mass": {
     "artist": "Tony Szczudlo",
     "scryfall_id": "5c28728d-4839-4cdf-91d4-b9fb4b5d0449"
+  },
+  "gnarling_targ": {
+    "artist": "Borja Pindado",
+    "scryfall_id": "19537ae7-01ea-4a03-975c-9230f3f3ae4b"
   },
   "gnarlwood_dryad": {
     "artist": "Raymond Swanland",
@@ -9748,6 +9788,10 @@
   "griffin_sentinel": {
     "artist": "Warren Mahy",
     "scryfall_id": "cb13aaa4-d40a-4fb2-9fd6-62bf76db6a13"
+  },
+  "grilka_widowed_warrior": {
+    "artist": "Lucio Parrillo",
+    "scryfall_id": "63d3add3-be3f-4ced-85c5-a7d4891b11f5"
   },
   "grim_backwoods": {
     "artist": "Vincent Proce",
@@ -11030,6 +11074,10 @@
     "artist": "Matt Cavotta",
     "scryfall_id": "cffb1feb-9368-4d91-bd4b-36a24fe849e6"
   },
+  "imperial_hullbreachers": {
+    "artist": "Joan Piqu\u00e9 Llorens",
+    "scryfall_id": "67d6472b-383e-4ad4-aeb6-7dd6fb9bbd23"
+  },
   "imperial_outrider": {
     "artist": "Scott Murphy",
     "scryfall_id": "0dd3aca5-516f-4500-9d7f-95630401d3ae"
@@ -11121,6 +11169,10 @@
   "indatha_triome": {
     "artist": "Noah Bradley",
     "scryfall_id": "2b74bb81-fb9a-40e5-a941-e517430b52f5"
+  },
+  "indelicate_healer": {
+    "artist": "Monztre",
+    "scryfall_id": "39da1e17-d5d1-4252-bdd7-42e6541e6ab6"
   },
   "independent_troops": {
     "artist": "Kuang Sheng",
@@ -12370,6 +12422,10 @@
     "artist": "Ioannis Fiore",
     "scryfall_id": "5c589d94-7cea-4d4c-91a8-4d939634a5e5"
   },
+  "klingon_warrior_2_1_r_haste": {
+    "artist": "Carlos C Diaz",
+    "scryfall_id": "060f77cd-2779-4f28-83b3-a7e11f64140b"
+  },
   "klothys_god_of_destiny": {
     "artist": "Magali Villeneuve",
     "scryfall_id": "f62a5e40-8fad-4efc-81ae-fb3e3b5b6cab"
@@ -12494,6 +12550,10 @@
     "artist": "Andrey Kuzinskiy",
     "scryfall_id": "0167486d-ed77-4612-a385-25251b544a14"
   },
+  "koloth_tribble_hunter": {
+    "artist": "Eric Wilkerson",
+    "scryfall_id": "33bfbd68-fc0f-41ce-b033-975fe9ba960a"
+  },
   "koma_cosmos_serpent": {
     "artist": "Viacom",
     "scryfall_id": "25b26103-d7f4-43c4-976f-f061476b11bc"
@@ -12522,6 +12582,10 @@
     "artist": "Ryan Pancoast",
     "scryfall_id": "4fb7a3ad-dfe8-4d6a-9f2c-2c0f1975ea99"
   },
+  "kor_cause_of_vengeance": {
+    "artist": "Eric Wilkerson",
+    "scryfall_id": "9e4364a4-6dac-4eea-be75-9f8ce1b3e334"
+  },
   "kor_halberd": {
     "artist": "Bastien L. Deharme",
     "scryfall_id": "a4705327-ada6-4575-82fc-351e183d060e"
@@ -12529,6 +12593,10 @@
   "kor_spiritdancer": {
     "artist": "Nils Hamm",
     "scryfall_id": "48da45bd-ed72-4239-af02-e848703a1d02"
+  },
+  "korok_liberated_rage": {
+    "artist": "Ariel Orea",
+    "scryfall_id": "4a861490-8541-40fe-af7b-f7e242372b69"
   },
   "korvold_fae_cursed_king": {
     "artist": "Wisnu Tan",
@@ -12645,6 +12713,10 @@
   "kumena_tyrant_of_orazca": {
     "artist": "Chun Lo",
     "scryfall_id": "9bd6ae71-29de-45d6-97bb-f60e6f821d6e"
+  },
+  "kurn_son_of_mogh": {
+    "artist": "Kieran Yanner",
+    "scryfall_id": "03fcc84d-45cc-4894-ab35-6d5a799b21ef"
   },
   "kwain_itinerant_meddler": {
     "artist": "Mike Burns",
@@ -13907,6 +13979,10 @@
     "artist": "Aaron Miller",
     "scryfall_id": "41ccc31c-9377-4e8a-aede-248d16cd5264"
   },
+  "martok_hero_of_the_empire": {
+    "artist": "Pavel Kolomeyets",
+    "scryfall_id": "0a046a34-0149-41d6-ae6b-e59eb4232643"
+  },
   "martyr_of_dusk": {
     "artist": "Greg Staples",
     "scryfall_id": "d32e68b4-2584-4b1c-9268-642e3678bae7"
@@ -14306,6 +14382,10 @@
   "mikokoro_center_of_the_sea": {
     "artist": "John Avon",
     "scryfall_id": "3ec81982-d1d2-4bea-b94b-e05f1305a462"
+  },
+  "militant_angel": {
+    "artist": "Victor Adame Minguez",
+    "scryfall_id": "762fa38f-a760-4e84-bdd5-c14cbc21db72"
   },
   "millennial_gargoyle": {
     "artist": "Seb McKinnon",
@@ -16232,6 +16312,10 @@
     "artist": "Julia Metzger",
     "scryfall_id": "6d6eae8b-73de-4d79-bbe5-2921db1987b2"
   },
+  "own_the_day": {
+    "artist": "Tom\u00e1\u0161 Honz",
+    "scryfall_id": "558edfb8-eaf1-4d8e-927c-85a43d2a01d7"
+  },
   "ox_2_2_w": {
     "artist": "Nanna Marie Steffensen",
     "scryfall_id": "4db2ad28-a2d9-41ba-811b-bde40a870675"
@@ -16527,6 +16611,10 @@
   "pest_1_1_bg": {
     "artist": "Nino Vecia",
     "scryfall_id": "c72ceae7-72d6-41dc-82cc-b86e845d7aa6"
+  },
+  "pest_control": {
+    "artist": "Carlos C Diaz",
+    "scryfall_id": "e7a56859-1946-47bc-8316-07ab7d0554ec"
   },
   "pest_infestation": {
     "artist": "Brian Valeza",
@@ -17429,6 +17517,10 @@
   "qasali_pridemage": {
     "artist": "Chris Rahn",
     "scryfall_id": "a103646d-b363-4896-a48f-0527d746587e"
+  },
+  "qo_nos_quartermaster": {
+    "artist": "Lordigan",
+    "scryfall_id": "97573bde-6f45-4487-a8bf-db15cc3c8835"
   },
   "quagnoth": {
     "artist": "Thomas M. Baxa",
@@ -18477,6 +18569,10 @@
   "rite_of_flame": {
     "artist": "Dany Orizio",
     "scryfall_id": "cbd00730-3137-4a75-a061-0508d1882eff"
+  },
+  "rite_of_oblivion": {
+    "artist": "Tom\u00e1\u0161 Honz",
+    "scryfall_id": "a3f5ef77-84c2-46c9-a457-27d2e04bda28"
   },
   "rite_of_replication": {
     "artist": "Matt Cavotta",
@@ -20390,6 +20486,10 @@
     "artist": "Peter Polach",
     "scryfall_id": "5358b87a-1a29-426d-b165-40c97da2c14d"
   },
+  "sins_of_the_father": {
+    "artist": "Peter Diamond",
+    "scryfall_id": "ebd459db-bde4-4410-b0f4-4ef6bffd956b"
+  },
   "siona_captain_of_the_pyleas": {
     "artist": "Chris Rallis",
     "scryfall_id": "9adb1528-dc72-4ec7-bcb4-a043bcd8d9d2"
@@ -22174,6 +22274,10 @@
     "artist": "Alex Ross",
     "scryfall_id": "908770e0-5927-486a-b99b-64f165da4d90"
   },
+  "sword_of_light_and_shadow": {
+    "artist": "Julia Metzger",
+    "scryfall_id": "c129ca9f-f9e1-4a6f-9601-8beab332d033"
+  },
   "sword_of_the_animist": {
     "artist": "Domenico Cava",
     "scryfall_id": "450697f9-4584-4a4b-b52c-1766b2af7048"
@@ -22943,6 +23047,10 @@
     "artist": "Rudy Siswanto",
     "scryfall_id": "2a3fcfdc-f2cf-42d8-8bb4-7308bc12746e"
   },
+  "the_beacon_of_kahless": {
+    "artist": "Colin Searle",
+    "scryfall_id": "371cc003-0c2c-47a5-83a4-bca6581a0974"
+  },
   "the_beamtown_bullies": {
     "artist": "Tyler Jacobson",
     "scryfall_id": "087edfc0-4d57-4c2d-95a6-e52ed8f78327"
@@ -23141,6 +23249,10 @@
     "artist": "Zoltan Boros",
     "scryfall_id": "2e474c23-22d3-4249-b678-254b178ddf6f"
   },
+  "the_promise_of_kahless": {
+    "artist": "Zezhou Chen",
+    "scryfall_id": "a88d16b6-c241-48a4-b35a-c219b4bfd750"
+  },
   "the_queen_of_dale": {
     "artist": "Ashley Mackenzie",
     "scryfall_id": "4cff1878-3f23-4a0a-ad79-28a44921cca8"
@@ -23188,6 +23300,10 @@
   "the_swarmlord": {
     "artist": "Antonio Jos\u00e9 Manzanedo",
     "scryfall_id": "1a87e989-0756-4db8-b7f7-b39d5a5fd4e9"
+  },
+  "the_sword_of_kahless": {
+    "artist": "Enora Mercier",
+    "scryfall_id": "26cc1c3a-28ea-4f62-8382-2e5aaf9c1d61"
   },
   "the_ten_rings": {
     "artist": "Arthur Yuan",
@@ -24056,6 +24172,10 @@
   "triarch_stalker": {
     "artist": "JB Casacop",
     "scryfall_id": "531ea7e2-71ca-4290-8a8b-45a8edf5ab1f"
+  },
+  "tribble_1_1_w_cant_block": {
+    "artist": "Kevin Glint",
+    "scryfall_id": "81d2498f-ee5e-4d8d-80f8-eb71c3755faa"
   },
   "tributary_instructor": {
     "artist": "Christina Kraus",
@@ -24941,6 +25061,10 @@
     "artist": "Nicholas Gregory",
     "scryfall_id": "33bf267b-f41c-447a-aa35-0c01aad8a489"
   },
+  "vault_of_champions": {
+    "artist": "Pavel Kolomeyets",
+    "scryfall_id": "0365631c-8b38-4cc6-a237-a049daad67a8"
+  },
   "vault_of_the_archangel": {
     "artist": "John Avon",
     "scryfall_id": "3fb781da-2b8b-44c6-999f-5038e79a7d57"
@@ -25393,6 +25517,10 @@
     "artist": "Pig Hands",
     "scryfall_id": "e1033640-5676-4f19-acea-2a69a549c8b3"
   },
+  "voq_torchbearer": {
+    "artist": "R\u00e9mi Jacquot",
+    "scryfall_id": "0b4d2344-d615-4982-b656-44419565121a"
+  },
   "voracious_bibliophile": {
     "artist": "Camille Alquier",
     "scryfall_id": "77d2c30b-3130-4d9d-bd3d-484fe6dc306d"
@@ -25660,6 +25788,10 @@
   "warkite_marauder": {
     "artist": "Victor Adame Minguez",
     "scryfall_id": "be9c4e92-7a20-4070-96b2-57f310d27c12"
+  },
+  "warleader_s_call": {
+    "artist": "Wero Gallo",
+    "scryfall_id": "11eee731-bf2e-4b95-90ed-b91237c9c696"
   },
   "warlord_s_axe": {
     "artist": "Franz Vohwinkel",
@@ -26413,6 +26545,10 @@
     "artist": "Ariel Orea",
     "scryfall_id": "ced54aa6-c8ee-451f-91cd-967fe766ec13"
   },
+  "worf_defiant_commander": {
+    "artist": "Flavio Greco Paglia",
+    "scryfall_id": "63020954-9d2b-4521-8292-bd1a71dad006"
+  },
   "worf_son_of_mogh": {
     "artist": "Borja Pindado",
     "scryfall_id": "c15be084-e71b-4525-8e63-67d991c25b15"
@@ -26420,6 +26556,10 @@
   "workshop_elders": {
     "artist": "Iain McCaig",
     "scryfall_id": "0058a848-cb55-408a-a500-d97f573588f5"
+  },
+  "world_at_war": {
+    "artist": "Evan Shipard",
+    "scryfall_id": "a16cc7c1-733c-479a-83d7-67152191ca8b"
   },
   "world_breaker": {
     "artist": "Jaime Jones",

@@ -1,0 +1,16 @@
+{
+  "card_id": "rite_of_ascension",
+  "name": "Rite of Ascension",
+  "oracle_text": "Battlefront — Whenever you attack, for each opponent you attacked this turn, create a tapped and attacking 2/1 red Klingon Warrior creature token with haste.",
+  "blocked_sentences": [
+    "Battlefront — Whenever you attack, for each opponent you attacked this turn, create a tapped and attacking 2/1 red Klingon Warrior creature token with haste."
+  ],
+  "needs": [{
+    "capability": "attacking_tokens_per_opponent_attacked",
+    "kind": "selector",
+    "what": "a player spec naming each opponent the controller attacked this turn (every combat, off the turn ledger), e.g. {\"attacked_this_turn_by_player\": \"you\"}, usable as for_each_player.players so each iteration can create_token klingon_warrior_2_1_r_haste with tapped: true and attacking: {\"binding\": \"each_player\"}, making each token attack THAT opponent",
+    "why_existing_wont_do": "The value opponents_attacked_this_turn gives only a count, so create_token with that amount cannot say which player each token attacks; the player spec attacked_by accepts only \"self\" (seats the ability's source creature attacked), and this enchantment never attacks; for_each_player over each_opponent would also create tokens for unattacked opponents"
+  }],
+  "closest_existing": ["opponents_attacked_this_turn", "attacked_by", "for_each_player", "create_token.attacking"],
+  "confidence": "high"
+}

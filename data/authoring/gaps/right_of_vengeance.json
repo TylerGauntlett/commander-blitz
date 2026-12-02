@@ -1,0 +1,18 @@
+{
+  "card_id": "right_of_vengeance",
+  "name": "Right of Vengeance",
+  "oracle_text": "Until end of turn, whenever a creature deals combat damage to you, destroy that creature and create a 2/1 red Klingon Warrior creature token with haste.",
+  "blocked_sentences": [
+    "Until end of turn, whenever a creature deals combat damage to you, destroy that creature and create a 2/1 red Klingon Warrior creature token with haste."
+  ],
+  "needs": [
+    {
+      "capability": "delayed_trigger_defending",
+      "kind": "trigger_event",
+      "what": "a delayed_trigger on deals_combat_damage_to_player scoped to the player who was HIT being the delayed ability's controller (\"whenever a creature deals combat damage to you\") -- i.e. accept the hosted trigger's `defending` key (or an equivalent `damaged_player: \"you\"`) in DELAYED_TRIGGER_KEYS and check event.player against delayed.controller in triggers._delayed_matches",
+      "why_existing_wont_do": "DELAYED_TRIGGER_KEYS is only event/controller/condition/subject/recipient. `controller` on deals_combat_damage_to_player is compared against the DEALER's controller (triggers._actor), so controller: \"opponent\" also fires when an opponent's creature hits another opponent in multiplayer. `recipient` is allowed only for deals_combat_damage_to_planeswalker (RECIPIENT_KEYS). No condition_key or value_key compares the event_player binding with \"you\", so the condition cannot narrow it either."
+    }
+  ],
+  "closest_existing": ["delayed_trigger", "deals_combat_damage_to_player", "klingon_warrior_2_1_r_haste"],
+  "confidence": "high"
+}

@@ -51,7 +51,7 @@ each heading; this table is generated from them.
 | Item | Effort | Impact | Depends on | Unlocks |
 |---|---|---|---|---:|
 | [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) | M | high | Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number | 0 |
-| [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) | L | high | nothing | 0 |
+| [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) | L | high | Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number | 0 |
 | [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) | L | high | nothing | 0 |
 | [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) | L | high | nothing | 0 |
 | [Lorehold Spirit (Secrets of Strixhaven Commander)](#lorehold-spirit-secrets-of-strixhaven-commander) | L | high | Voting: will of the council and council's dilemma | 0 |
@@ -125,8 +125,8 @@ each heading; this table is generated from them.
 | [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) | M | medium | nothing | 5 |
 | [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) | M | medium | nothing | 4 |
 | [Secret choices](#secret-choices) | M | medium | nothing | 4 |
+| [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) | M | medium | nothing | 4 |
 | [Experience counters](#experience-counters) | M | medium | nothing | 3 |
-| [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) | M | medium | nothing | 3 |
 | [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) | M | medium | nothing | 2 |
 | [Distributing counters from a spell](#distributing-counters-from-a-spell) | M | medium | nothing | 2 |
 | [Every creature type means every creature type](#every-creature-type-means-every-creature-type) | M | medium | nothing | 2 |
@@ -160,56 +160,56 @@ same list, and `/extend-roadmap` starts at the top of it.
 
 **Ready now, best first:**
 
-1. [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) — L, high
-2. [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) — L, high
-3. [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — L, high
-4. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
-5. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
-6. [The Ring tempts you](#the-ring-tempts-you) — M, high
-7. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
-8. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
-9. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
-10. [Difficulty](#difficulty) — S, medium
-11. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
-12. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
-13. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
-14. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
-15. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
-16. [Why a press is refused](#why-a-press-is-refused) — S, medium
-17. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
-18. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
-19. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
-20. [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) — M, medium
-21. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
-22. [Secret choices](#secret-choices) — M, medium
+1. [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) — L, high
+2. [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — L, high
+3. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
+4. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
+5. [The Ring tempts you](#the-ring-tempts-you) — M, high
+6. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
+7. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
+8. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
+9. [Difficulty](#difficulty) — S, medium
+10. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
+11. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
+12. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
+13. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
+14. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
+15. [Why a press is refused](#why-a-press-is-refused) — S, medium
+16. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
+17. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
+18. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
+19. [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) — M, medium
+20. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
+21. [Secret choices](#secret-choices) — M, medium
+22. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
 23. [Experience counters](#experience-counters) — M, medium
-24. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
-25. [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) — M, medium
-26. [Distributing counters from a spell](#distributing-counters-from-a-spell) — M, medium
-27. [Every creature type means every creature type](#every-creature-type-means-every-creature-type) — M, medium
-28. [Outcomes as data](#outcomes-as-data) — M, medium
-29. [Rad counters](#rad-counters) — M, medium
-30. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
-31. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
-32. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
-33. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
-34. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
-35. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
-36. [Replays and sharing](#replays-and-sharing) — M, medium
-37. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
-38. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
-39. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
-40. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
-41. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
-42. [Archidekt import](#archidekt-import) — S, low
-43. [Sound](#sound) — S, low
-44. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
-45. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
-46. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
+24. [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) — M, medium
+25. [Distributing counters from a spell](#distributing-counters-from-a-spell) — M, medium
+26. [Every creature type means every creature type](#every-creature-type-means-every-creature-type) — M, medium
+27. [Outcomes as data](#outcomes-as-data) — M, medium
+28. [Rad counters](#rad-counters) — M, medium
+29. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
+30. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
+31. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
+32. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
+33. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
+34. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
+35. [Replays and sharing](#replays-and-sharing) — M, medium
+36. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
+37. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
+38. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
+39. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
+40. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
+41. [Archidekt import](#archidekt-import) — S, low
+42. [Sound](#sound) — S, low
+43. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
+44. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
+45. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
 
 **Blocked, and by what:**
 
 - [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) — [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number)
+- [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) — [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number)
 - [Lorehold Spirit (Secrets of Strixhaven Commander)](#lorehold-spirit-secrets-of-strixhaven-commander) — [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma)
 - [Prismari Artistry (Secrets of Strixhaven Commander)](#prismari-artistry-secrets-of-strixhaven-commander) — [Divided damage that may hit players](#divided-damage-that-may-hit-players)
 - [Quandrix Unlimited (Secrets of Strixhaven Commander)](#quandrix-unlimited-secrets-of-strixhaven-commander) — [Distributing counters from a spell](#distributing-counters-from-a-spell)
@@ -1184,70 +1184,6 @@ Expert-Level Safe passes its six gates, and the generated DSL reference
   because it is an additive op. Yes, if it adds per-seat redaction of game
   state, because that is a rule the views would be built around from then on.
 
-### Experience counters
-
-Effort **M** · Impact **medium**, every experience-counter commander waits on it, Meren of Clan Nel Toth and Ezuri, Claw of Progress among them · Depends on nothing · Awaiting decisions.
-
-#### Today
-
-A player's counters are the kinds in `player.PLAYER_COUNTER_KINDS`, which
-lists poison and energy only. Each kind has its own funnel in
-`primitives` (`add_poison`, `add_energy`), its own field on `PlayerState`,
-its own event (`EventType.ENERGY_ADDED` for energy) and its own readers: `values` reads poison through `max_poison_of`, and
-`Cost.pay_energy` spends energy. `ops_combat_flags` (proliferate) and
-`ops_life.op_lose_all_player_counters` walk `PLAYER_COUNTER_KINDS`, so a new
-kind reaches both once it is listed and funnelled.
-[rules-coverage.md](rules-coverage.md#not-implemented) lists "Experience
-counters (122.1)" as not implemented.
-
-So no card can give a player an experience counter or read how many they
-have. Meren of Clan Nel Toth, the Sultai Arisen precon's card that found it,
-does both; its gap record is `data/authoring/gaps/meren_of_clan_nel_toth.json`.
-The catalog's other experience-counter cards (Ezuri, Claw of Progress,
-Mizzix, Kalemne, Daxos, the Avatar benders) are the same two sentences.
-
-#### The change
-
-1. `experience` joins `PLAYER_COUNTER_KINDS`, with a field on `PlayerState`,
-   an `add_experience` funnel in `primitives` in `add_energy`'s shape (counter
-   replacements applied, then an event of its own), and a key beside poison
-   and energy in the player's serialized view.
-2. An op that gives a player experience counters ("you get an experience
-   counter"), in the shape of `add_energy`.
-3. A value that reads a player's experience counters ("the number of
-   experience counters you have"), usable wherever a value is, in a
-   condition comparing a card's mana value with it (Meren) and in an
-   amount (Ezuri).
-4. Proliferate and "lose all counters" pick the kind up through
-   `PLAYER_COUNTER_KINDS`; a test pins that they do.
-5. Harvest: Meren, then the catalog's other experience-counter cards through
-   one `/author-cards` wave.
-
-It does not add any other player counter kind (rad, ticket), and nothing
-spends experience counters, because no card does.
-
-#### Gate
-
-A unit test under `tests/unit/` for experience counters: the op adds them,
-the value reads them, a mana-value comparison against them resolves both
-ways, proliferate adds one to a player who has any, and losing all counters
-removes them. Meren's six gates pass, and the generated DSL reference
-(`tests/cards/test_dsl_reference.py`) lists the new op and value.
-
-#### Open questions
-
-- **How the counter is stored.** A field of its own on `PlayerState` beside
-  `poison` and `energy`, or a general `counters` mapping on the player that
-  poison and energy later move into? Recommended: a field of its own, the
-  shape the two existing kinds have, so the change stays additive and the
-  general mapping is its own refactor if a fourth kind ever arrives.
-- **Where the client shows it.** Recommended: the same player-counter readout
-  that shows poison and energy, hidden at zero, with no new component; a
-  surface beyond that would need its story and floor (ADR 0013).
-- **Is it an ADR.** Recommended: no; it is one more kind under an existing
-  rule (122.1), and its line moves from "not implemented" to the
-  implemented table in rules-coverage.md.
-
 ### Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number
 
 Effort **M** · Impact **medium**, every Spacecraft in Edge of Eternities waits on it, two in the Counter Intelligence precon and two in World Shaper, whose commander is one · Depends on nothing · Awaiting decisions.
@@ -1330,6 +1266,70 @@ gates.
 - **Scope of the harvest.** The two precon cards only, or every Spacecraft
   the template tier and one wave reach? Recommended: one template-tier
   `--retry` and one `/author-cards` wave, the precon items' convention.
+
+### Experience counters
+
+Effort **M** · Impact **medium**, every experience-counter commander waits on it, Meren of Clan Nel Toth and Ezuri, Claw of Progress among them · Depends on nothing · Awaiting decisions.
+
+#### Today
+
+A player's counters are the kinds in `player.PLAYER_COUNTER_KINDS`, which
+lists poison and energy only. Each kind has its own funnel in
+`primitives` (`add_poison`, `add_energy`), its own field on `PlayerState`,
+its own event (`EventType.ENERGY_ADDED` for energy) and its own readers: `values` reads poison through `max_poison_of`, and
+`Cost.pay_energy` spends energy. `ops_combat_flags` (proliferate) and
+`ops_life.op_lose_all_player_counters` walk `PLAYER_COUNTER_KINDS`, so a new
+kind reaches both once it is listed and funnelled.
+[rules-coverage.md](rules-coverage.md#not-implemented) lists "Experience
+counters (122.1)" as not implemented.
+
+So no card can give a player an experience counter or read how many they
+have. Meren of Clan Nel Toth, the Sultai Arisen precon's card that found it,
+does both; its gap record is `data/authoring/gaps/meren_of_clan_nel_toth.json`.
+The catalog's other experience-counter cards (Ezuri, Claw of Progress,
+Mizzix, Kalemne, Daxos, the Avatar benders) are the same two sentences.
+
+#### The change
+
+1. `experience` joins `PLAYER_COUNTER_KINDS`, with a field on `PlayerState`,
+   an `add_experience` funnel in `primitives` in `add_energy`'s shape (counter
+   replacements applied, then an event of its own), and a key beside poison
+   and energy in the player's serialized view.
+2. An op that gives a player experience counters ("you get an experience
+   counter"), in the shape of `add_energy`.
+3. A value that reads a player's experience counters ("the number of
+   experience counters you have"), usable wherever a value is, in a
+   condition comparing a card's mana value with it (Meren) and in an
+   amount (Ezuri).
+4. Proliferate and "lose all counters" pick the kind up through
+   `PLAYER_COUNTER_KINDS`; a test pins that they do.
+5. Harvest: Meren, then the catalog's other experience-counter cards through
+   one `/author-cards` wave.
+
+It does not add any other player counter kind (rad, ticket), and nothing
+spends experience counters, because no card does.
+
+#### Gate
+
+A unit test under `tests/unit/` for experience counters: the op adds them,
+the value reads them, a mana-value comparison against them resolves both
+ways, proliferate adds one to a player who has any, and losing all counters
+removes them. Meren's six gates pass, and the generated DSL reference
+(`tests/cards/test_dsl_reference.py`) lists the new op and value.
+
+#### Open questions
+
+- **How the counter is stored.** A field of its own on `PlayerState` beside
+  `poison` and `energy`, or a general `counters` mapping on the player that
+  poison and energy later move into? Recommended: a field of its own, the
+  shape the two existing kinds have, so the change stays additive and the
+  general mapping is its own refactor if a fourth kind ever arrives.
+- **Where the client shows it.** Recommended: the same player-counter readout
+  that shows poison and energy, hidden at zero, with no new component; a
+  surface beyond that would need its story and floor (ADR 0013).
+- **Is it an ADR.** Recommended: no; it is one more kind under an existing
+  rule (122.1), and its line moves from "not implemented" to the
+  implemented table in rules-coverage.md.
 
 ### Distributing counters from a spell
 
@@ -2044,7 +2044,7 @@ whole-game test able to draw the deck.
 
 ### Klingon Fury (Star Trek Commander)
 
-Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
+Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number).
 
 #### Today
 
