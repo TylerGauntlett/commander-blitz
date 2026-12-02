@@ -6032,9 +6032,9 @@
     },
     "Alexander, Ship's Fool": {
       "edhrec_rank": 25824,
-      "gate": null,
+      "gate": "template",
       "name": "Alexander, Ship's Fool",
-      "reason": "",
+      "reason": "no template for: {T}: Each player reveals the top card of their library, then draws a card. Alexander deals",
       "scryfall_id": "7a6d3f42-dffb-4c01-aa9c-8e68351bbba6",
       "source": "",
       "status": "pending",
@@ -14958,7 +14958,7 @@
       "scryfall_id": "7110cae6-b0ed-4495-9f36-751ce25c9538",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Ashling, the Extinguisher": {
       "edhrec_rank": 13765,
@@ -14978,7 +14978,7 @@
       "scryfall_id": "5924c01f-2815-4e37-b700-3ba6cc81e0e4",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Ashmouth Hound": {
       "edhrec_rank": 22423,
@@ -28662,9 +28662,9 @@
     },
     "Blood-Sport Champion": {
       "edhrec_rank": 27865,
-      "gate": null,
+      "gate": "template",
       "name": "Blood-Sport Champion",
-      "reason": "",
+      "reason": "no template for: Kicker {2}",
       "scryfall_id": "660cee6d-a942-4595-b6cc-7c2053108944",
       "source": "",
       "status": "pending",
@@ -42618,7 +42618,7 @@
       "scryfall_id": "583b2863-aca1-4dab-9196-ea453b5d9454",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Celestial Sword": {
       "edhrec_rank": 30874,
@@ -44022,9 +44022,9 @@
     },
     "Chancellor Gorkon": {
       "edhrec_rank": 28563,
-      "gate": null,
+      "gate": "template",
       "name": "Chancellor Gorkon",
-      "reason": "",
+      "reason": "no template for: When dies, exile up to two target creatures",
       "scryfall_id": "7a021b9d-9500-48a0-8d38-92f175340eb6",
       "source": "",
       "status": "pending",
@@ -50598,7 +50598,7 @@
       "scryfall_id": "1ec084cc-997d-4079-b445-8f701ec3c277",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Collective Nightmare": {
       "edhrec_rank": 23226,
@@ -59872,9 +59872,9 @@
     },
     "Curzon Dax, Bound by Blood": {
       "edhrec_rank": 27026,
-      "gate": null,
+      "gate": "template",
       "name": "Curzon Dax, Bound by Blood",
-      "reason": "",
+      "reason": "no template for: Whenever another Klingon or Warrior you control dies, Curzon Dax deals 1 damage to each op",
       "scryfall_id": "1335371c-d886-48ed-962c-3bc46f1f9076",
       "source": "",
       "status": "pending",
@@ -94388,7 +94388,7 @@
       "scryfall_id": "a3cb782d-c459-468d-9779-9b5669abc337",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Felling Blow": {
       "edhrec_rank": 11072,
@@ -94806,8 +94806,8 @@
       "name": "Ferocious Colonist",
       "reason": "",
       "scryfall_id": "3cb42c08-b167-40ac-a9be-00630ba31b83",
-      "source": "",
-      "status": "pending",
+      "source": "template:proxy:complete",
+      "status": "done",
       "wanted": false
     },
     "Ferocious Pup": {
@@ -98218,7 +98218,7 @@
       "scryfall_id": "df0affe7-92d8-422f-833d-74089626b829",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Flamerush Rider": {
       "edhrec_rank": 4737,
@@ -104878,7 +104878,7 @@
       "scryfall_id": "932d0fb9-382d-464a-9427-b91fa2398cdb",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Fury Charm": {
       "edhrec_rank": 9632,
@@ -105412,9 +105412,9 @@
     },
     "Gagh Slinger": {
       "edhrec_rank": 24104,
-      "gate": null,
+      "gate": "template",
       "name": "Gagh Slinger",
-      "reason": "",
+      "reason": "no template for: Klingon spells and Warrior spells you cast cost {1} less to cast",
       "scryfall_id": "74d92802-7cca-4892-962b-95758007c719",
       "source": "",
       "status": "pending",
@@ -106002,9 +106002,9 @@
     },
     "Galvanizing Tenor": {
       "edhrec_rank": 26478,
-      "gate": null,
+      "gate": "template",
       "name": "Galvanizing Tenor",
-      "reason": "",
+      "reason": "no template for: Battlefront — Whenever this creature attacks, goad up to X target creatures, where X is th",
       "scryfall_id": "6727d111-d99b-4027-ad5d-81568e366b6e",
       "source": "",
       "status": "pending",
@@ -106318,7 +106318,7 @@
       "scryfall_id": "1ed34863-2dca-444e-85ea-70f305b0d32a",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Garenbrig Carver // Shield's Might": {
       "edhrec_rank": 21157,
@@ -112892,9 +112892,9 @@
     },
     "Glory to the Empire!": {
       "edhrec_rank": 25909,
-      "gate": null,
+      "gate": "template",
       "name": "Glory to the Empire!",
-      "reason": "",
+      "reason": "no template for: When this enchantment enters, create a number of 2/1 red Klingon Warrior creature tokens w",
       "scryfall_id": "0bb3c5ef-257f-4505-8781-c6db8e12d59a",
       "source": "",
       "status": "pending",
@@ -113272,9 +113272,9 @@
     },
     "Gnarling Targ": {
       "edhrec_rank": 27443,
-      "gate": null,
+      "gate": "template",
       "name": "Gnarling Targ",
-      "reason": "",
+      "reason": "no template for: Whenever you attack, Klingons and Warriors you control get +2/+0 and gain trample until en",
       "scryfall_id": "19537ae7-01ea-4a03-975c-9230f3f3ae4b",
       "source": "",
       "status": "pending",
@@ -119422,9 +119422,9 @@
     },
     "Grilka, Widowed Warrior": {
       "edhrec_rank": 25878,
-      "gate": null,
+      "gate": "template",
       "name": "Grilka, Widowed Warrior",
-      "reason": "",
+      "reason": "no template for: When Grilka enters, gain control of target creature an opponent controls until end of turn",
       "scryfall_id": "63d3add3-be3f-4ced-85c5-a7d4891b11f5",
       "source": "",
       "status": "pending",
@@ -125048,7 +125048,7 @@
       "scryfall_id": "203ddc5e-3824-4a97-b97d-aeda7b82c704",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Haunting Wind": {
       "edhrec_rank": 25125,
@@ -134132,9 +134132,9 @@
     },
     "I.K.S. Negh'Var, Imperial Flagship": {
       "edhrec_rank": 25829,
-      "gate": null,
+      "gate": "template",
       "name": "I.K.S. Negh'Var, Imperial Flagship",
-      "reason": "",
+      "reason": "no template for: Klingons and Warriors you control have vigilance",
       "scryfall_id": "1a9b48d4-3954-4073-a629-a4e31b9bc962",
       "source": "",
       "status": "pending",
@@ -136142,9 +136142,9 @@
     },
     "Imperial Hullbreachers": {
       "edhrec_rank": 26384,
-      "gate": null,
+      "gate": "template",
       "name": "Imperial Hullbreachers",
-      "reason": "",
+      "reason": "no template for: Squad {2}",
       "scryfall_id": "67d6472b-383e-4ad4-aeb6-7dd6fb9bbd23",
       "source": "",
       "status": "pending",
@@ -137212,9 +137212,9 @@
     },
     "Indelicate Healer": {
       "edhrec_rank": 26342,
-      "gate": null,
+      "gate": "template",
       "name": "Indelicate Healer",
-      "reason": "",
+      "reason": "no template for: Whenever this creature or another Klingon or Warrior you control enters, creatures you con",
       "scryfall_id": "39da1e17-d5d1-4252-bdd7-42e6541e6ab6",
       "source": "",
       "status": "pending",
@@ -144078,7 +144078,7 @@
       "scryfall_id": "79ec30d9-daf7-4f1d-ac16-4d11e8160d97",
       "source": "template:companion",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Jelenn Sphinx": {
       "edhrec_rank": 23844,
@@ -144178,7 +144178,7 @@
       "scryfall_id": "22dd493f-e481-4563-8f87-c5bdbfd54fdd",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Jenson Carthalion, Druid Exile": {
       "edhrec_rank": 7723,
@@ -146512,9 +146512,9 @@
     },
     "K'Vort-Class Raider": {
       "edhrec_rank": 20898,
-      "gate": null,
+      "gate": "template",
       "name": "K'Vort-Class Raider",
-      "reason": "",
+      "reason": "no template for: During your turn, this Spacecraft and creatures you control have hexproof",
       "scryfall_id": "9e2ad655-5206-4832-a350-ebfffdc180ff",
       "source": "",
       "status": "pending",
@@ -146532,9 +146532,9 @@
     },
     "K't'inga-Class Battle Cruiser": {
       "edhrec_rank": 26806,
-      "gate": null,
+      "gate": "template",
       "name": "K't'inga-Class Battle Cruiser",
-      "reason": "",
+      "reason": "no template for: Whenever this Spacecraft enters or attacks, one or two target Klingons and/or Warriors you",
       "scryfall_id": "1e7f2f10-3eb4-47ac-8a0e-0821b5e7084c",
       "source": "",
       "status": "pending",
@@ -147472,9 +147472,9 @@
     },
     "Kang, Suspicious Captain": {
       "edhrec_rank": 25495,
-      "gate": null,
+      "gate": "template",
       "name": "Kang, Suspicious Captain",
-      "reason": "",
+      "reason": "no template for: When Kang enters, choose target creature an opponent controls. Kang and that creature are ",
       "scryfall_id": "3dccf6b9-2971-41e0-9ff8-4eff09480eae",
       "source": "",
       "status": "pending",
@@ -153092,9 +153092,9 @@
     },
     "Koloth, Tribble Hunter": {
       "edhrec_rank": 22136,
-      "gate": null,
+      "gate": "template",
       "name": "Koloth, Tribble Hunter",
-      "reason": "",
+      "reason": "no template for: At the beginning of your end step, each player creates two 1/1 white Tribble creature toke",
       "scryfall_id": "33bfbd68-fc0f-41ce-b033-975fe9ba960a",
       "source": "",
       "status": "pending",
@@ -153482,9 +153482,9 @@
     },
     "Kor, Cause of Vengeance": {
       "edhrec_rank": 25614,
-      "gate": null,
+      "gate": "template",
       "name": "Kor, Cause of Vengeance",
-      "reason": "",
+      "reason": "no template for: Whenever you attack, you may sacrifice another creature. If you do, draw a card, then Klin",
       "scryfall_id": "9e4364a4-6dac-4eea-be75-9f8ce1b3e334",
       "source": "",
       "status": "pending",
@@ -153522,9 +153522,9 @@
     },
     "Korok, Liberated Rage": {
       "edhrec_rank": 20108,
-      "gate": null,
+      "gate": "template",
       "name": "Korok, Liberated Rage",
-      "reason": "",
+      "reason": "no template for: Battlefront — Whenever Korok attacks, creatures you control get +X/+X until end of turn, w",
       "scryfall_id": "4a861490-8541-40fe-af7b-f7e242372b69",
       "source": "",
       "status": "pending",
@@ -155072,9 +155072,9 @@
     },
     "Kurn, Son of Mogh": {
       "edhrec_rank": 23958,
-      "gate": null,
+      "gate": "template",
       "name": "Kurn, Son of Mogh",
-      "reason": "",
+      "reason": "no template for: Battlefront — Whenever Kurn attacks, you draw X cards and lose X life, where X is the numb",
       "scryfall_id": "03fcc84d-45cc-4894-ab35-6d5a799b21ef",
       "source": "",
       "status": "pending",
@@ -170342,9 +170342,9 @@
     },
     "Martok, Hero of the Empire": {
       "edhrec_rank": 26122,
-      "gate": null,
+      "gate": "template",
       "name": "Martok, Hero of the Empire",
-      "reason": "",
+      "reason": "no template for: Battlefront — Whenever you attack, put a +1/+1 counter on each of up to X target creatures",
       "scryfall_id": "0a046a34-0149-41d6-ae6b-e59eb4232643",
       "source": "",
       "status": "pending",
@@ -173372,9 +173372,9 @@
     },
     "Merciful Mandate": {
       "edhrec_rank": 20646,
-      "gate": null,
+      "gate": "template",
       "name": "Merciful Mandate",
-      "reason": "",
+      "reason": "no template for: Untap all creatures you control. If it's a combat phase, you may end the combat phase",
       "scryfall_id": "30bfd653-fd11-415e-906d-b005edd3b811",
       "source": "",
       "status": "pending",
@@ -182808,7 +182808,7 @@
       "scryfall_id": "705b4d97-2f50-47f7-9053-d748f4337553",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Mulldrifter": {
       "edhrec_rank": 584,
@@ -194728,7 +194728,7 @@
       "scryfall_id": "f29ce8f9-42a3-43fa-8197-666cc26e2c76",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Omni-Cheese Pizza": {
       "edhrec_rank": 14223,
@@ -198682,9 +198682,9 @@
     },
     "Own the Day": {
       "edhrec_rank": 24500,
-      "gate": null,
+      "gate": "template",
       "name": "Own the Day",
-      "reason": "",
+      "reason": "no template for: Battlefront — This spell costs {1} less to cast for each opponent you attacked this turn",
       "scryfall_id": "558edfb8-eaf1-4d8e-927c-85a43d2a01d7",
       "source": "",
       "status": "pending",
@@ -213622,9 +213622,9 @@
     },
     "Qo'noS Quartermaster": {
       "edhrec_rank": 25436,
-      "gate": null,
+      "gate": "template",
       "name": "Qo'noS Quartermaster",
-      "reason": "",
+      "reason": "no template for: Whenever this creature attacks, add one mana of any color. Until end of turn, you don't lo",
       "scryfall_id": "97573bde-6f45-4487-a8bf-db15cc3c8835",
       "source": "",
       "status": "pending",
@@ -223238,7 +223238,7 @@
       "scryfall_id": "98308586-5ac3-4130-878b-d235b9e1343c",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Repopulate": {
       "edhrec_rank": 19828,
@@ -226312,9 +226312,9 @@
     },
     "Right of Vengeance": {
       "edhrec_rank": 27551,
-      "gate": null,
+      "gate": "template",
       "name": "Right of Vengeance",
-      "reason": "",
+      "reason": "no template for: Until end of turn, whenever a creature deals combat damage to you, destroy that creature a",
       "scryfall_id": "695c6c58-0301-4c79-a1a2-75b130ad7527",
       "source": "",
       "status": "pending",
@@ -227662,9 +227662,9 @@
     },
     "Rite of Ascension": {
       "edhrec_rank": 25502,
-      "gate": null,
+      "gate": "template",
       "name": "Rite of Ascension",
-      "reason": "",
+      "reason": "no template for: Battlefront — Whenever you attack, for each opponent you attacked this turn, create a tapp",
       "scryfall_id": "03932c24-ffdc-4593-b223-342d68a1533c",
       "source": "",
       "status": "pending",
@@ -247278,7 +247278,7 @@
       "scryfall_id": "214e78f9-5364-49ab-b17e-0c76549c583e",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Shinewend": {
       "edhrec_rank": 19177,
@@ -251342,9 +251342,9 @@
     },
     "Sins of the Father": {
       "edhrec_rank": 27548,
-      "gate": null,
+      "gate": "template",
       "name": "Sins of the Father",
-      "reason": "",
+      "reason": "no template for: I — Each opponent sacrifices a nontoken creature of their choice",
       "scryfall_id": "ebd459db-bde4-4410-b0f4-4ef6bffd956b",
       "source": "",
       "status": "pending",
@@ -283122,9 +283122,9 @@
     },
     "The Beacon of Kahless": {
       "edhrec_rank": 24799,
-      "gate": null,
+      "gate": "template",
       "name": "The Beacon of Kahless",
-      "reason": "",
+      "reason": "no template for: Battlefront — {T}: Choose a color. Add an amount of mana of that color equal to the number",
       "scryfall_id": "371cc003-0c2c-47a5-83a4-bca6581a0974",
       "source": "",
       "status": "pending",
@@ -285362,9 +285362,9 @@
     },
     "The Promise of Kahless": {
       "edhrec_rank": 26162,
-      "gate": null,
+      "gate": "template",
       "name": "The Promise of Kahless",
-      "reason": "",
+      "reason": "no template for: You may sacrifice a Klingon or Warrior. If you do, return all other Klingon and Warrior cr",
       "scryfall_id": "a88d16b6-c241-48a4-b35a-c219b4bfd750",
       "source": "",
       "status": "pending",
@@ -285872,9 +285872,9 @@
     },
     "The Sword of Kahless": {
       "edhrec_rank": 25759,
-      "gate": null,
+      "gate": "template",
       "name": "The Sword of Kahless",
-      "reason": "",
+      "reason": "no template for: Equipped creature gets +2/+2 and has \"Whenever this creature attacks, look at the top five",
       "scryfall_id": "26cc1c3a-28ea-4f62-8382-2e5aaf9c1d61",
       "source": "",
       "status": "pending",
@@ -298418,7 +298418,7 @@
       "scryfall_id": "5fc9f409-3aef-4403-bf17-6e9a72ecfada",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Twinflame Tyrant": {
       "edhrec_rank": 822,
@@ -311522,9 +311522,9 @@
     },
     "Voq, Torchbearer": {
       "edhrec_rank": 25134,
-      "gate": null,
+      "gate": "template",
       "name": "Voq, Torchbearer",
-      "reason": "",
+      "reason": "no template for: ChoH'a' — You may have Voq enter as a copy of a creature card in a graveyard, except he's ",
       "scryfall_id": "0b4d2344-d615-4982-b656-44419565121a",
       "source": "",
       "status": "pending",
@@ -321098,7 +321098,7 @@
       "scryfall_id": "280eb666-e918-4640-9c43-19bc71af06b6",
       "source": "agent",
       "status": "done",
-      "wanted": true
+      "wanted": false
     },
     "Wit's End": {
       "edhrec_rank": 21031,
@@ -322652,9 +322652,9 @@
     },
     "Worf, Defiant Commander": {
       "edhrec_rank": 25313,
-      "gate": null,
+      "gate": "template",
       "name": "Worf, Defiant Commander",
-      "reason": "",
+      "reason": "no template for: When Worf enters, create a 2/1 red Klingon Warrior creature token with haste",
       "scryfall_id": "63020954-9d2b-4521-8292-bd1a71dad006",
       "source": "",
       "status": "pending",

@@ -111513,6 +111513,32 @@
     },
     {
       "color_identity": [
+        "R"
+      ],
+      "colors": [
+        "R"
+      ],
+      "id": "ferocious_colonist",
+      "keywords": [
+        "double_strike",
+        "melee"
+      ],
+      "mana_cost": "{1}{R}",
+      "name": "Ferocious Colonist",
+      "oracle_text": "Double strike\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+      "power": 0,
+      "source": "auto",
+      "subtypes": [
+        "Klingon",
+        "Citizen"
+      ],
+      "toughness": 1,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "color_identity": [
         "G"
       ],
       "colors": [
