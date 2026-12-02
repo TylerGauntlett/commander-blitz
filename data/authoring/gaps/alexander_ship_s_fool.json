@@ -1,0 +1,18 @@
+{
+  "card_id": "alexander_ship_s_fool",
+  "name": "Alexander, Ship's Fool",
+  "oracle_text": "Vigilance, haste\n{T}: Each player reveals the top card of their library, then draws a card. Alexander deals X damage to a random opponent, where X is the greatest mana value among cards revealed this way.",
+  "blocked_sentences": [
+    "{T}: Each player reveals the top card of their library, then draws a card. Alexander deals X damage to a random opponent, where X is the greatest mana value among cards revealed this way."
+  ],
+  "needs": [
+    {
+      "capability": "reveal_top_each_player",
+      "kind": "value",
+      "what": "a binding that accumulates the top card revealed from EACH player's library (one set across all players, surviving the subsequent draw into hand), so a later value can read the greatest mana value among all of them -- e.g. `reveal`/`snapshot` with an `append`-style `as` inside `for_each_player`, or a selector meaning \"the top card of each player's library\" that `reveal` can take outside the loop",
+      "why_existing_wont_do": "Haunting Imitation's shape (`for_each_player` + `snapshot` of `{player: each_player, zone: library}` + `reveal`) rebinds `as` on every iteration, and `snapshot` captures only one object, so after the loop only the last player's card is known; `extreme_value` over a binding then sees one card, not the greatest among all players' reveals. The selector language has no 'top card of library' key, so a single `reveal` over all libraries would reveal whole libraries. Damage to a random opponent itself is expressible (`choose_player` with `random: true`, then `damage`)."
+    }
+  ],
+  "closest_existing": ["for_each_player", "snapshot", "reveal", "extreme_value", "choose_player"],
+  "confidence": "low"
+}

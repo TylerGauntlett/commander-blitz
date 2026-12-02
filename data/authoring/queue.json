@@ -28662,12 +28662,12 @@
     },
     "Blood-Sport Champion": {
       "edhrec_rank": 27865,
-      "gate": "template",
+      "gate": null,
       "name": "Blood-Sport Champion",
-      "reason": "no template for: Kicker {2}",
+      "reason": "",
       "scryfall_id": "660cee6d-a942-4595-b6cc-7c2053108944",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Blood-Toll Harpy": {
@@ -43372,12 +43372,12 @@
     },
     "Cha'DIch Investigator": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Cha'DIch Investigator",
-      "reason": "no template for: When this creature enters, create a 2/1 red Klingon Warrior creature token with haste",
+      "reason": "",
       "scryfall_id": "16281200-4660-4871-afd2-d4720e6a3197",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chain Assassination": {
@@ -44022,12 +44022,12 @@
     },
     "Chancellor Gorkon": {
       "edhrec_rank": 28563,
-      "gate": "template",
+      "gate": null,
       "name": "Chancellor Gorkon",
-      "reason": "no template for: When dies, exile up to two target creatures",
+      "reason": "",
       "scryfall_id": "7a021b9d-9500-48a0-8d38-92f175340eb6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chancellor of Tales": {
@@ -59872,12 +59872,12 @@
     },
     "Curzon Dax, Bound by Blood": {
       "edhrec_rank": 27026,
-      "gate": "template",
+      "gate": null,
       "name": "Curzon Dax, Bound by Blood",
-      "reason": "no template for: Whenever another Klingon or Warrior you control dies, Curzon Dax deals 1 damage to each op",
+      "reason": "",
       "scryfall_id": "1335371c-d886-48ed-962c-3bc46f1f9076",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Custodi Lich": {

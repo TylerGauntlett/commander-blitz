@@ -35273,6 +35273,62 @@
     {
       "abilities": [
         {
+          "effects": [
+            {
+              "keywords": [
+                "deathtouch"
+              ],
+              "objects": {
+                "controller": "you",
+                "count": "all",
+                "exclude_self": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              },
+              "op": "grant_keyword"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, if it was kicked, other creatures you control gain deathtouch until end of turn.",
+          "trigger": {
+            "condition": {
+              "kicked": true
+            },
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "colors": [
+        "B"
+      ],
+      "id": "blood_sport_champion",
+      "keywords": [
+        "deathtouch"
+      ],
+      "kicker": "{2}",
+      "mana_cost": "{1}{B}",
+      "name": "Blood-Sport Champion",
+      "oracle_text": "Kicker {2} (You may pay an additional {2} as you cast this spell.)\nDeathtouch\nWhen this creature enters, if it was kicked, other creatures you control gain deathtouch until end of turn.",
+      "power": 2,
+      "source": "auto",
+      "subtypes": [
+        "Klingon",
+        "Warrior"
+      ],
+      "toughness": 2,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
           "active_zones": [
             "stack"
           ],
@@ -54059,6 +54115,48 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "create_token",
+              "player": "you",
+              "token": "klingon_warrior_2_1_r_haste"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a 2/1 red Klingon Warrior creature token with haste.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "colors": [
+        "B"
+      ],
+      "id": "cha_dich_investigator",
+      "mana_cost": "{4}{B}",
+      "name": "Cha'DIch Investigator",
+      "oracle_text": "When this creature enters, create a 2/1 red Klingon Warrior creature token with haste.",
+      "power": 4,
+      "source": "auto",
+      "subtypes": [
+        "Klingon",
+        "Warrior"
+      ],
+      "toughness": 4,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
       "color_identity": [
         "R"
       ],
@@ -54769,6 +54867,69 @@
         "Soldier"
       ],
       "toughness": 6,
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "target": "t1"
+              },
+              "op": "exile"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 2,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "any",
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              },
+              "up_to": true
+            }
+          ],
+          "text": "When Chancellor Gorkon dies, exile up to two target creatures.",
+          "trigger": {
+            "event": "dies",
+            "source": "self"
+          }
+        }
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "colors": [
+        "B",
+        "W"
+      ],
+      "id": "chancellor_gorkon",
+      "keywords": [
+        "vigilance"
+      ],
+      "mana_cost": "{3}{W}{B}",
+      "name": "Chancellor Gorkon",
+      "oracle_text": "Vigilance\nWhen Chancellor Gorkon dies, exile up to two target creatures.",
+      "power": 5,
+      "source": "auto",
+      "subtypes": [
+        "Klingon",
+        "Noble"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 3,
       "types": [
         "Creature"
       ]
@@ -73313,6 +73474,108 @@
       "source": "auto",
       "types": [
         "Artifact"
+      ]
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "damage",
+              "player": "each_opponent"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever another Klingon or Warrior you control dies, Curzon Dax deals 1 damage to each opponent.",
+          "trigger": {
+            "controller": "you",
+            "event": "creature_dies",
+            "filter": {
+              "exclude_self": true,
+              "subtypes": [
+                "Klingon",
+                "Warrior"
+              ]
+            }
+          }
+        },
+        {
+          "effects": [
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "mana_value": {
+                    "op": "<=",
+                    "value": {
+                      "const": 3
+                    }
+                  },
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "hand"
+                }
+              },
+              "effects": [
+                {
+                  "objects": {
+                    "chooser": "controller",
+                    "controller": "you",
+                    "count": 1,
+                    "mana_value": {
+                      "op": "<=",
+                      "value": {
+                        "const": 3
+                      }
+                    },
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "hand"
+                  },
+                  "op": "put_onto_battlefield"
+                }
+              ],
+              "op": "may",
+              "prompt": "Put a creature card with mana value 3 or less from your hand onto the battlefield?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When Curzon Dax dies, you may put a creature card with mana value 3 or less from your hand onto the battlefield.",
+          "trigger": {
+            "event": "dies",
+            "source": "self"
+          }
+        }
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "colors": [
+        "R",
+        "W"
+      ],
+      "id": "curzon_dax_bound_by_blood",
+      "mana_cost": "{2}{R}{W}",
+      "name": "Curzon Dax, Bound by Blood",
+      "oracle_text": "Whenever another Klingon or Warrior you control dies, Curzon Dax deals 1 damage to each opponent.\nWhen Curzon Dax dies, you may put a creature card with mana value 3 or less from your hand onto the battlefield.",
+      "power": 4,
+      "source": "auto",
+      "subtypes": [
+        "Trill",
+        "Warrior"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "toughness": 3,
+      "types": [
+        "Creature"
       ]
     },
     {

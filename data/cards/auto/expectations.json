@@ -2928,6 +2928,16 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "blood_sport_champion": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 3,
+      "keywords": [
+        "deathtouch"
+      ]
+    },
+    "zone": "battlefield"
+  },
   "bloodbraid_challenger": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -4418,6 +4428,14 @@
   "cerodon_yearling": {
     "zone": "battlefield"
   },
+  "cha_dich_investigator": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 1,
+      "id": "klingon_warrior_2_1_r_haste"
+    },
+    "zone": "battlefield"
+  },
   "chain_reaction": {
     "life": {
       "0": 40,
@@ -4475,6 +4493,10 @@
     "zone": "battlefield"
   },
   "champions_of_minas_tirith": {
+    "zone": "battlefield"
+  },
+  "chancellor_gorkon": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "chandra_s_ignition": {
@@ -6001,6 +6023,13 @@
       "keywords": [
         "haste"
       ]
+    },
+    "zone": "battlefield"
+  },
+  "curzon_dax_bound_by_blood": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
     },
     "zone": "battlefield"
   },

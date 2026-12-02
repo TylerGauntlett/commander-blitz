@@ -1,0 +1,16 @@
+{
+  "card_id": "concerted_effort",
+  "name": "Concerted Effort",
+  "oracle_text": "At the beginning of each upkeep, creatures you control gain flying until end of turn if a creature you control has flying. The same is true for fear, first strike, double strike, landwalk, protection, trample, and vigilance.",
+  "blocked_sentences": [
+    "The same is true for fear, first strike, double strike, landwalk, protection, trample, and vigilance."
+  ],
+  "needs": [{
+    "capability": "share_keyword_instances",
+    "kind": "op",
+    "what": "an op that grants a set of objects every instance of a keyword family that any creature in a reference set has -- for landwalk, each landwalk variant present (forestwalk, nonbasic landwalk, ...), and for protection, each 'protection from <quality>' present with its exact quality (color, type, subtype, everything, a player), until end of turn",
+    "why_existing_wont_do": "grant_keyword can cover flying, fear, first strike, double strike, trample and vigilance (each an upkeep `if` on `exists` with `keywords`), and the fixed landwalk keywords could be enumerated, but grant_protection takes only printed from_colors/from_types/from_subtypes/from_everything and cannot read which protection qualities another creature currently has; there is no value or binding that copies a creature's protection instances, so the protection clause (and landwalk variants outside the keyword list) cannot be said exactly"
+  }],
+  "closest_existing": ["grant_keyword", "grant_protection", "keywords_had"],
+  "confidence": "high"
+}

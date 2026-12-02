@@ -1,0 +1,40 @@
+{
+  "card": {
+    "id": "glory_to_the_empire",
+    "name": "Glory to the Empire!",
+    "oracle_text": "When this enchantment enters, create a number of 2/1 red Klingon Warrior creature tokens with haste equal to the number of opponents you have.\nCreatures you control have melee. (Whenever a creature with melee attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+    "mana_cost": "{5}{R}",
+    "types": ["Enchantment"],
+    "colors": ["R"],
+    "color_identity": ["R"],
+    "abilities": [
+      {
+        "kind": "triggered",
+        "text": "When this enchantment enters, create a number of 2/1 red Klingon Warrior creature tokens with haste equal to the number of opponents you have.",
+        "trigger": {"event": "self_enters"},
+        "effects": [
+          {
+            "op": "for_each_player",
+            "players": "each_opponent",
+            "effects": [
+              {"op": "create_token", "token": "klingon_warrior_2_1_r_haste", "amount": {"const": 1}, "controller": "you"}
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "static",
+        "text": "Creatures you control have melee.",
+        "effect": "grant_keyword",
+        "affects": {"controller": "you", "types": ["Creature"]},
+        "keywords": ["melee"]
+      }
+    ]
+  },
+  "expectation": {
+    "zone": "battlefield",
+    "tokens": {"id": "klingon_warrior_2_1_r_haste", "count": 1},
+    "battlefield_count": 34,
+    "granted": {"keywords": ["melee"], "count": 3}
+  }
+}
