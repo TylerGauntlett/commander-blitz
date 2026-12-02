@@ -158,53 +158,54 @@ on is still on this page, and the ready items are ranked by impact, then
 rank, then effort, then what they unlock. `python scripts/roadmap.py --next` prints the
 same list, and `/extend-roadmap` starts at the top of it.
 
+**In progress:** [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander).
+
 **Ready now, best first:**
 
-1. [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) — L, high
-2. [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — L, high
-3. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
-4. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
-5. [The Ring tempts you](#the-ring-tempts-you) — M, high
-6. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
-7. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
-8. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
-9. [Difficulty](#difficulty) — S, medium
-10. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
-11. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
-12. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
-13. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
-14. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
-15. [Why a press is refused](#why-a-press-is-refused) — S, medium
-16. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
-17. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
-18. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
-19. [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) — M, medium
-20. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
-21. [Secret choices](#secret-choices) — M, medium
-22. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
-23. [Experience counters](#experience-counters) — M, medium
-24. [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) — M, medium
-25. [Distributing counters from a spell](#distributing-counters-from-a-spell) — M, medium
-26. [Every creature type means every creature type](#every-creature-type-means-every-creature-type) — M, medium
-27. [Outcomes as data](#outcomes-as-data) — M, medium
-28. [Rad counters](#rad-counters) — M, medium
-29. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
-30. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
-31. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
-32. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
-33. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
-34. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
-35. [Replays and sharing](#replays-and-sharing) — M, medium
-36. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
-37. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
-38. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
-39. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
-40. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
-41. [Archidekt import](#archidekt-import) — S, low
-42. [Sound](#sound) — S, low
-43. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
-44. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
-45. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
+1. [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — L, high
+2. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
+3. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
+4. [The Ring tempts you](#the-ring-tempts-you) — M, high
+5. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
+6. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
+7. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
+8. [Difficulty](#difficulty) — S, medium
+9. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
+10. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
+11. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
+12. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
+13. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
+14. [Why a press is refused](#why-a-press-is-refused) — S, medium
+15. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
+16. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
+17. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
+18. [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) — M, medium
+19. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
+20. [Secret choices](#secret-choices) — M, medium
+21. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
+22. [Experience counters](#experience-counters) — M, medium
+23. [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) — M, medium
+24. [Distributing counters from a spell](#distributing-counters-from-a-spell) — M, medium
+25. [Every creature type means every creature type](#every-creature-type-means-every-creature-type) — M, medium
+26. [Outcomes as data](#outcomes-as-data) — M, medium
+27. [Rad counters](#rad-counters) — M, medium
+28. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
+29. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
+30. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
+31. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
+32. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
+33. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
+34. [Replays and sharing](#replays-and-sharing) — M, medium
+35. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
+36. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
+37. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
+38. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
+39. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
+40. [Archidekt import](#archidekt-import) — S, low
+41. [Sound](#sound) — S, low
+42. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
+43. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
+44. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
 
 **Blocked, and by what:**
 
@@ -2097,7 +2098,7 @@ whole-game test able to draw the deck.
 
 ### Landing Party (Star Trek Commander)
 
-Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
+Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing · **In progress**.
 
 #### Today
 
