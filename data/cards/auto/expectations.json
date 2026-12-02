@@ -16215,6 +16215,23 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "locutus_of_borg": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "lifelink"
+      ]
+    },
+    "zone": "battlefield"
+  },
+  "locutus_the_one_who_speaks": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "lokhust_heavy_destroyer": {
     "battlefield_count": 32,
     "graveyard_size": {
@@ -17304,6 +17321,11 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "maturation_chamber": {
+    "battlefield_count": 33,
+    "opponent_battlefield_count": 6,
+    "zone": "battlefield"
+  },
   "maul_of_the_skyclaves": {
     "battlefield_count": 33,
     "granted": {
@@ -18175,6 +18197,13 @@
     "zone": "battlefield"
   },
   "moriok_reaver": {
+    "zone": "battlefield"
+  },
+  "morphic_pool": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "morska_undersea_sleuth": {
@@ -19582,6 +19611,20 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "one_borg_evolved": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "flying",
+        "double_strike",
+        "vigilance",
+        "menace",
+        "lifelink"
+      ]
+    },
+    "zone": "battlefield"
+  },
   "one_with_the_kami": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -19647,6 +19690,10 @@
     "hand_size": {
       "0": 5
     }
+  },
+  "optimization_annex": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
   },
   "opulent_palace": {
     "zone": "battlefield"

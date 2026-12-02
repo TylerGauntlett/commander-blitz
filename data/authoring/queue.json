@@ -162452,22 +162452,22 @@
     },
     "Locutus of Borg": {
       "edhrec_rank": 14175,
-      "gate": "template",
+      "gate": null,
       "name": "Locutus of Borg",
-      "reason": "no template for: Artifact creatures you control have \"Whenever this creature deals combat damage to a playe",
+      "reason": "",
       "scryfall_id": "1b2e5971-d31c-4f6d-9bee-4b13a402e798",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Locutus, the One Who Speaks": {
       "edhrec_rank": 16060,
-      "gate": "template",
+      "gate": null,
       "name": "Locutus, the One Who Speaks",
-      "reason": "no template for: Artifact creatures you control get +1/+1",
+      "reason": "",
       "scryfall_id": "15387ef2-c761-4906-8909-4cf7dddefd9b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Lodestone Bauble": {
@@ -171562,12 +171562,12 @@
     },
     "Maturation Chamber": {
       "edhrec_rank": 16960,
-      "gate": "template",
+      "gate": null,
       "name": "Maturation Chamber",
-      "reason": "no template for: Whenever you cast an artifact spell, put a charge counter on this artifact",
+      "reason": "",
       "scryfall_id": "541f6458-1d63-49c7-91a5-b4b3dcf80da3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Matzalantli, the Great Door // The Core": {
@@ -181572,12 +181572,12 @@
     },
     "Morphic Pool": {
       "edhrec_rank": 139,
-      "gate": "template",
+      "gate": null,
       "name": "Morphic Pool",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "48e40927-dd87-42ed-b805-0ae8ba81f5fb",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Morphling": {
@@ -195122,12 +195122,12 @@
     },
     "One, Borg Evolved": {
       "edhrec_rank": 13730,
-      "gate": "template",
+      "gate": null,
       "name": "One, Borg Evolved",
-      "reason": "no template for: Artifact creatures you control have flying, double strike, vigilance, menace, lifelink, an",
+      "reason": "",
       "scryfall_id": "16bde88c-6e7a-4149-9893-c767a763af9c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "One-Eyed Scarecrow": {
@@ -195722,12 +195722,12 @@
     },
     "Optimization Annex": {
       "edhrec_rank": 18669,
-      "gate": "template",
+      "gate": null,
       "name": "Optimization Annex",
-      "reason": "no template for: If one or more charge counters would be put on an artifact you control, that many plus one",
+      "reason": "",
       "scryfall_id": "68024cc0-7728-470f-86d3-3440724717f3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Optimus Prime, Hero // Optimus Prime, Autobot Leader": {
