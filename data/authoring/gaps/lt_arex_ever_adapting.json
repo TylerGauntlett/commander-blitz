@@ -1,0 +1,22 @@
+{
+  "card_id": "lt_arex_ever_adapting",
+  "name": "Lt. Arex, Ever-Adapting",
+  "oracle_text": "Trample\nStrange new worlds — Lt. Arex's power and toughness are each equal to the number of differently named lands you control.\nWhen Lt. Arex enters, draw three cards. You may put up to three land cards from your hand onto the battlefield tapped.",
+  "blocked_sentences": [
+    "Strange new worlds — Lt. Arex's power and toughness are each equal to the number of differently named lands you control."
+  ],
+  "needs": [
+    {
+      "capability": "distinct_names_static_value",
+      "kind": "value",
+      "what": "a static (characteristic-defining set_pt) magnitude counting the distinct names among permanents on the battlefield matching a filter -- {\"distinct\": {\"of\": \"name\", \"objects\": {\"controller\": \"you\", \"types\": [\"Land\"]}}} read in a static's power/toughness",
+      "why_existing_wont_do": "static_value_keys has `distinct`, but loader/statics.py `_validate_static_distinct` allows only `of: card_type` over a zone other than the battlefield; the effect-side `distinct` supports `of: name` but is read once (a pump/one-shot), not a continuously updating */* P/T. `count` counts lands, not differently named ones, so 30 basics of 5 names would read 30 instead of 5"
+    }
+  ],
+  "closest_existing": [
+    "distinct",
+    "set_pt",
+    "count"
+  ],
+  "confidence": "high"
+}

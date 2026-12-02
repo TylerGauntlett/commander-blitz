@@ -1,0 +1,23 @@
+{
+  "card_id": "s_s_botany_bay",
+  "name": "S.S. Botany Bay",
+  "oracle_text": "{T}: Each opponent exiles a card from their graveyard. You may exile a card from your graveyard.\nStation\n8+ | Flying\nWhenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield.",
+  "blocked_sentences": [
+    "Station",
+    "8+ | Flying",
+    "Whenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield."
+  ],
+  "needs": [
+    {
+      "capability": "station",
+      "kind": "engine",
+      "what": "Station (721): tapping another creature to add charge counters equal to its power, sorcery-speed, and the Spacecraft being an artifact creature with its printed P/T and the striation's keywords and abilities only at the threshold",
+      "why_existing_wont_do": "Ability.threshold is accepted only on activated abilities, and nothing gates a Spacecraft becoming an artifact creature at N+; a counters-conditioned set_types static would approximate rule 721 rather than implement it"
+    }
+  ],
+  "closest_existing": [
+    "threshold",
+    "tap_permanents"
+  ],
+  "confidence": "high"
+}

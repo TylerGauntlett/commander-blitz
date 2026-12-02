@@ -1,0 +1,22 @@
+{
+  "card_id": "u_s_s_farragut_bold_explorer",
+  "name": "U.S.S. Farragut, Bold Explorer",
+  "oracle_text": "Landfall \u2014 Whenever a land you control enters, you may put a creature card from your hand onto the battlefield. That creature gains haste. At the beginning of the next end step, put it on the bottom of your library. When you do, draw a card.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying",
+  "blocked_sentences": [
+    "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)",
+    "7+ | Flying"
+  ],
+  "needs": [
+    {
+      "capability": "station",
+      "kind": "engine",
+      "what": "Station (721): tapping another creature to add charge counters equal to its power, sorcery-speed, and the Spacecraft being an artifact creature with its printed P/T and the striation's keywords and abilities only at the threshold",
+      "why_existing_wont_do": "Ability.threshold is accepted only on activated abilities, and nothing gates a Spacecraft becoming an artifact creature at N+; a counters-conditioned set_types static would approximate rule 721 rather than implement it"
+    }
+  ],
+  "closest_existing": [
+    "threshold",
+    "tap_permanents"
+  ],
+  "confidence": "high"
+}

@@ -1,0 +1,23 @@
+{
+  "card_id": "starfleet_communicator",
+  "name": "Starfleet Communicator",
+  "oracle_text": "When you cast this spell, copy it. (The copy becomes a token.)\nEquipped creature has \"Whenever this creature attacks, draw X cards, then you may put up to X land cards from your hand onto the battlefield tapped, where X is the number of other creatures you control with a Communicator attached to them.\"\nEquip {1}",
+  "blocked_sentences": [
+    "Equipped creature has \"Whenever this creature attacks, draw X cards, then you may put up to X land cards from your hand onto the battlefield tapped, where X is the number of other creatures you control with a Communicator attached to them.\""
+  ],
+  "needs": [
+    {
+      "capability": "equipped_by",
+      "kind": "selector",
+      "what": "a selector key matching a creature by the Equipment attached to it, filtered on that Equipment's characteristics (e.g. {\"equipped_by\": {\"subtypes\": [\"Communicator\"]}}), so \"other creatures you control with a Communicator attached to them\" counts each such creature once, with exclude_self read against the granted ability's source creature",
+      "why_existing_wont_do": "`equipped` is a bare bool (any Equipment, so a creature wearing a non-Communicator Equipment would count); `enchanted_by` only accepts a controller filter and only sees Auras; counting the Communicators themselves with `attached_to` {Creature, you} counts a creature wearing two Communicators twice and cannot exclude the attacking creature's own host cleanly; `distinct` has no 'host' axis"
+    }
+  ],
+  "closest_existing": [
+    "equipped",
+    "enchanted_by",
+    "attached_to",
+    "grant_ability"
+  ],
+  "confidence": "high"
+}

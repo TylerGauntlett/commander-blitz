@@ -7086,8 +7086,8 @@
       "name": "Amanda Grayson, Logic's Link",
       "reason": "",
       "scryfall_id": "2cf064eb-7d6c-4961-962b-3d7e68f8e73e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Amarant Coral": {
@@ -19416,8 +19416,8 @@
       "name": "Balance of Terror",
       "reason": "",
       "scryfall_id": "2fc3e03e-29bd-4d69-b1c1-438183f39eb5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Balancing Act": {
@@ -39852,12 +39852,12 @@
     },
     "Captain Kirk, Boldly Going": {
       "edhrec_rank": 31433,
-      "gate": "template",
+      "gate": null,
       "name": "Captain Kirk, Boldly Going",
-      "reason": "no template for: Spacecraft creatures you control get +3/+3",
+      "reason": "",
       "scryfall_id": "6b5d9bd2-cc78-4c30-b6ee-65b76c60a588",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Captain Lannery Storm": {
@@ -45776,8 +45776,8 @@
       "name": "Chief Kyle, Transporter Tech",
       "reason": "",
       "scryfall_id": "7a310a62-836b-4ed9-99b1-a09c9079ab43",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chief Magistrate of Mercadia": {
@@ -45802,9 +45802,9 @@
     },
     "Chief Montgomery Scott": {
       "edhrec_rank": 23029,
-      "gate": null,
+      "gate": "template",
       "name": "Chief Montgomery Scott",
-      "reason": "",
+      "reason": "no template for: Strange new worlds — {6}, {T}: You may put a creature or Spacecraft card from your hand on",
       "scryfall_id": "825fe7dd-2767-407d-b74e-20425d8b23f3",
       "source": "",
       "status": "pending",
@@ -46636,8 +46636,8 @@
       "name": "Christine Chapel, Combat Medic",
       "reason": "",
       "scryfall_id": "65a688e8-6427-4997-8712-46a4ff43d47b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chromanticore": {
@@ -50402,12 +50402,12 @@
     },
     "Cold-Blooded Crew": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Cold-Blooded Crew",
-      "reason": "no template for: When this creature enters, put two +1/+1 counters on target creature",
+      "reason": "",
       "scryfall_id": "4f2d1830-baea-4735-b029-cb8c0b538d83",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Cold-Eyed Selkie": {
@@ -50802,9 +50802,9 @@
     },
     "Colossal Clone Master": {
       "edhrec_rank": 21883,
-      "gate": null,
+      "gate": "template",
       "name": "Colossal Clone Master",
-      "reason": "",
+      "reason": "no template for: Strange new worlds — You may have this creature enter as a copy of any creature on the bat",
       "scryfall_id": "1eadfff4-1e89-4ff2-a91c-d45389b80d69",
       "source": "",
       "status": "pending",
@@ -51266,8 +51266,8 @@
       "name": "Command Chair",
       "reason": "",
       "scryfall_id": "20a04275-384b-403f-b2a3-a999341259fd",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Command Decision": {
@@ -51416,8 +51416,8 @@
       "name": "Commander Spock",
       "reason": "",
       "scryfall_id": "cf114392-a38d-4117-aa41-911d6dc1051b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Commander William Riker": {
@@ -79416,8 +79416,8 @@
       "name": "Earth, Sector 001",
       "reason": "",
       "scryfall_id": "5278d354-97c4-4c21-a902-2f9252b151eb",
-      "source": "",
-      "status": "pending",
+      "source": "template:etb:^you gain (?P<n>\\d+|a|an|one|two|three|f",
+      "status": "done",
       "wanted": false
     },
     "Earth-Cult Elemental": {
@@ -80022,12 +80022,12 @@
     },
     "Echo of Eons": {
       "edhrec_rank": 2656,
-      "gate": "template",
+      "gate": null,
       "name": "Echo of Eons",
-      "reason": "no template for: Each player shuffles their hand and graveyard into their library, then draws seven cards",
+      "reason": "",
       "scryfall_id": "eabe1af2-d26e-4086-a71d-f818fb41fa25",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Echo, Perceptive Prodigy": {
@@ -98916,8 +98916,8 @@
       "name": "Fleet Captain Christopher Pike",
       "reason": "",
       "scryfall_id": "0e9c7fbf-fe01-43b1-834f-3c6ba2bbd217",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Fleet Swallower": {
@@ -109896,8 +109896,8 @@
       "name": "Giant Space Amoeba",
       "reason": "",
       "scryfall_id": "6b49ed91-0898-4d03-8f5f-e5f39813e3ef",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Giant Spectacle": {
@@ -143626,8 +143626,8 @@
       "name": "Janice Rand, Essential Aide",
       "reason": "",
       "scryfall_id": "92925156-ffd3-4f8a-8592-ccbd935ab894",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Janjeet Sentry": {
@@ -144066,8 +144066,8 @@
       "name": "Jefferies Tube",
       "reason": "",
       "scryfall_id": "6b81db51-ae7e-4f4b-9071-afabc72f61c0",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Jegantha, the Wellspring": {
@@ -159466,8 +159466,8 @@
       "name": "Lieutenant Hikaru Sulu",
       "reason": "",
       "scryfall_id": "57c92aae-f0c1-46f9-a99e-66a6419c8b38",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Lieutenant Kirtar": {
@@ -159486,8 +159486,8 @@
       "name": "Lieutenant Nyota Uhura",
       "reason": "",
       "scryfall_id": "4f932b20-3f3e-4f59-ab82-46733e3f54b9",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Lieutenants of the Guard": {
@@ -164362,9 +164362,9 @@
     },
     "Lt. Arex, Ever-Adapting": {
       "edhrec_rank": 22264,
-      "gate": null,
+      "gate": "template",
       "name": "Lt. Arex, Ever-Adapting",
-      "reason": "",
+      "reason": "no template for: Strange new worlds — Lt. Arex's power and toughness are each equal to the number of differ",
       "scryfall_id": "16787d1c-3a1c-4c72-a986-9cea0371fd75",
       "source": "",
       "status": "pending",
@@ -165646,8 +165646,8 @@
       "name": "M'Ress, Crew Coordinator",
       "reason": "",
       "scryfall_id": "870e5f5c-502e-42d8-92cb-827ea09a83f4",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "M.O.D.O.K.": {
@@ -172006,8 +172006,8 @@
       "name": "McCoy, Not a Bricklayer",
       "reason": "",
       "scryfall_id": "23417c1d-5878-4cf1-bb50-888694876183",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Me, the Immortal": {
@@ -201192,9 +201192,9 @@
     },
     "Pavel Chekov, First Posting": {
       "edhrec_rank": 23308,
-      "gate": null,
+      "gate": "template",
       "name": "Pavel Chekov, First Posting",
-      "reason": "",
+      "reason": "no template for: If you would draw a card, you may instead choose land or nonland and reveal cards from the",
       "scryfall_id": "4015cb79-b698-4f3b-85b7-083cc4ab1e3c",
       "source": "",
       "status": "pending",
@@ -206256,8 +206256,8 @@
       "name": "Planet Killer",
       "reason": "",
       "scryfall_id": "3e488b00-6488-4342-b71e-edd9137b8a01",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Planetarium of Wan Shi Tong": {
@@ -227236,8 +227236,8 @@
       "name": "Risa",
       "reason": "",
       "scryfall_id": "c89e7680-9868-4fea-9aaf-6af03bfa0692",
-      "source": "",
-      "status": "pending",
+      "source": "template:etb:^you gain (?P<n>\\d+|a|an|one|two|three|f",
+      "status": "done",
       "wanted": false
     },
     "Rise // Fall": {
@@ -232952,9 +232952,9 @@
     },
     "S.S. Botany Bay": {
       "edhrec_rank": 22891,
-      "gate": null,
+      "gate": "template",
       "name": "S.S. Botany Bay",
-      "reason": "",
+      "reason": "no template for: {T}: Each opponent exiles a card from their graveyard. You may exile a card from your grav",
       "scryfall_id": "67ab2c2a-0bc7-4672-bf50-53c96e126859",
       "source": "",
       "status": "pending",
@@ -234496,8 +234496,8 @@
       "name": "Sam Kirk, Xenoanthropologist",
       "reason": "",
       "scryfall_id": "b2ffe160-1860-41ba-86a5-487211889804",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sam's Desperate Rescue": {
@@ -240282,12 +240282,12 @@
     },
     "Sea of Clouds": {
       "edhrec_rank": 163,
-      "gate": "template",
+      "gate": null,
       "name": "Sea of Clouds",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "da77a3e1-9f6f-4494-9430-40c7071fa767",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sea's Claim": {
@@ -247842,9 +247842,9 @@
     },
     "Shore Leave Planet": {
       "edhrec_rank": 14099,
-      "gate": null,
+      "gate": "template",
       "name": "Shore Leave Planet",
-      "reason": "",
+      "reason": "no template for: {4}{U}: This land becomes a copy of target creature you control until end of turn, except ",
       "scryfall_id": "54cbe3ca-9a18-4297-aff4-9d13670fefb0",
       "source": "",
       "status": "pending",
@@ -248762,9 +248762,9 @@
     },
     "Shuttlecraft Galileo": {
       "edhrec_rank": 17743,
-      "gate": null,
+      "gate": "template",
       "name": "Shuttlecraft Galileo",
-      "reason": "",
+      "reason": "no template for: Landfall — Whenever a land you control enters, create a 1/1 red Officer creature token",
       "scryfall_id": "1c0e8838-1293-41bd-bdeb-df06b3e4bc6b",
       "source": "",
       "status": "pending",
@@ -265712,9 +265712,9 @@
     },
     "Starfleet Communicator": {
       "edhrec_rank": 21031,
-      "gate": null,
+      "gate": "template",
       "name": "Starfleet Communicator",
-      "reason": "",
+      "reason": "no template for: When you cast this spell, copy it",
       "scryfall_id": "14d54778-344c-43c4-99a9-85a2361f8982",
       "source": "",
       "status": "pending",
@@ -265982,9 +265982,9 @@
     },
     "Starship Enterprise": {
       "edhrec_rank": 14262,
-      "gate": null,
+      "gate": "template",
       "name": "Starship Enterprise",
-      "reason": "",
+      "reason": "no template for: Landfall — Whenever a land you control enters, put four charge counters on",
       "scryfall_id": "66fa6995-4857-466d-8068-508f2904805b",
       "source": "",
       "status": "pending",
@@ -276082,12 +276082,12 @@
     },
     "Syndicate Liquidators": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Syndicate Liquidators",
-      "reason": "no template for: Landfall — Whenever a land you control enters, put two +1/+1 counters on target creature y",
+      "reason": "",
       "scryfall_id": "18bb2edd-8dee-4714-a707-6542b6ebbd53",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Syndicate Messenger": {
@@ -276486,8 +276486,8 @@
       "name": "T'Pring, Never Parted",
       "reason": "",
       "scryfall_id": "3179b18f-fe7a-4c9e-beae-8191b61f04b3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "T-45 Power Armor": {
@@ -284406,8 +284406,8 @@
       "name": "The Guardian of Forever",
       "reason": "",
       "scryfall_id": "b682a918-4f3a-41ce-90d9-f7acca9acfde",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Haunt of Hightower": {
@@ -296126,8 +296126,8 @@
       "name": "Tribble Cluster",
       "reason": "",
       "scryfall_id": "1012e618-327e-48a8-9b0b-8a8681bf4442",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tribune of Rot": {
@@ -299192,9 +299192,9 @@
     },
     "U.S.S. Defiant, Mirror Migrant": {
       "edhrec_rank": 18449,
-      "gate": null,
+      "gate": "template",
       "name": "U.S.S. Defiant, Mirror Migrant",
-      "reason": "",
+      "reason": "no template for: When U.S.S. Defiant enters, it and up to one target creature you control phase out",
       "scryfall_id": "1ceaa12d-b249-42e8-ada1-ccadf3a36b61",
       "source": "",
       "status": "pending",
@@ -299272,9 +299272,9 @@
     },
     "U.S.S. Farragut, Bold Explorer": {
       "edhrec_rank": 20642,
-      "gate": null,
+      "gate": "template",
       "name": "U.S.S. Farragut, Bold Explorer",
-      "reason": "",
+      "reason": "no template for: Landfall — Whenever a land you control enters, you may put a creature card from your hand ",
       "scryfall_id": "312f5ad3-6184-4213-ac6c-4a74c7e4e9d2",
       "source": "",
       "status": "pending",
@@ -312226,8 +312226,8 @@
       "name": "Vulcan",
       "reason": "",
       "scryfall_id": "4103795c-dbb8-414f-b580-6b0084b8e212",
-      "source": "",
-      "status": "pending",
+      "source": "template:etb:^you gain (?P<n>\\d+|a|an|one|two|three|f",
+      "status": "done",
       "wanted": false
     },
     "Vulcan Mind-Meld": {
