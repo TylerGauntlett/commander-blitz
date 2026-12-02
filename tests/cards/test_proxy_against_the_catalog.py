@@ -41,6 +41,10 @@ STRIDE = 40
 #: breaking, which would drive it to zero without any test failing.
 MIN_FULL_RATE = 0.02
 
+#: The note `proxy._mana_rider` records when it drops a mana line whose rider it
+#: cannot model.
+RIDER_REFUSAL = "mana ability not generated; its rider is "
+
 
 @pytest.fixture(scope="module")
 def sample():
@@ -115,15 +119,20 @@ class TestTheGeneratedCardsAreUsable:
 
         A 37-land mana base that produces nothing is a deck that cannot cast its
         own commander, and nothing about the board would say why.
+
+        The one excused miss is a land whose rider the generator refused and
+        recorded (``_mana_rider``): generating the mana without the drawback
+        would make the card strictly better than the printed one.
         """
         missed = [
             entry.name
-            for entry, _, card, _ in generated
+            for entry, result, card, _ in generated
             if card
             and "Land" in card.types
             and entry.produced_list()
             and "{T}: Add" in entry.oracle_text
             and not any(a.is_mana_ability for a in card.abilities)
+            and not any(n.startswith(RIDER_REFUSAL) for n in result.notes)
         ]
         assert missed == [], f"lands that lost their mana: {missed[:10]}"
 
