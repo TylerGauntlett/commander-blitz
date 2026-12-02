@@ -22464,6 +22464,13 @@
     "opponent_battlefield_count": 6,
     "zone": "graveyard"
   },
+  "rite_of_oblivion": {
+    "battlefield_count": 31,
+    "graveyard_size": {
+      "0": 4
+    },
+    "zone": "graveyard"
+  },
   "rite_of_replication": {
     "battlefield_count": 37,
     "zone": "graveyard"
@@ -24679,6 +24686,15 @@
     "opponent_battlefield_count": 5,
     "zone": "graveyard"
   },
+  "sins_of_the_father": {
+    "battlefield_count": 33,
+    "counters": {
+      "amount": 1,
+      "kind": "lore"
+    },
+    "opponent_battlefield_count": 5,
+    "zone": "battlefield"
+  },
   "siona_captain_of_the_pyleas": {
     "hand_size": {
       "0": 1
@@ -26729,6 +26745,13 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "sword_of_light_and_shadow": {
+    "battlefield_count": 33,
+    "life": {
+      "0": 40
+    },
+    "zone": "battlefield"
+  },
   "sword_of_the_animist": {
     "battlefield_count": 33,
     "hand_size": {
@@ -27657,6 +27680,10 @@
     },
     "zone": "battlefield"
   },
+  "the_beacon_of_kahless": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "the_beamtown_bullies": {
     "battlefield_count": 33,
     "granted": {
@@ -27938,6 +27965,13 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "the_promise_of_kahless": {
+    "library_size": {
+      "0": 40
+    },
+    "opponent_battlefield_count": 6,
+    "zone": "graveyard"
+  },
   "the_queen_of_dale": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -27998,6 +28032,10 @@
     "hand_size": {
       "0": 1
     },
+    "zone": "battlefield"
+  },
+  "the_sword_of_kahless": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "the_ten_rings": {
@@ -30204,6 +30242,10 @@
   "vault_87_forced_evolution": {
     "zone": "battlefield"
   },
+  "vault_of_champions": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "vault_of_the_archangel": {
     "battlefield_count": 33,
     "hand_size": {
@@ -30771,6 +30813,13 @@
     },
     "zone": "battlefield"
   },
+  "voq_torchbearer": {
+    "battlefield_count": 33,
+    "graveyard_size": {
+      "0": 2
+    },
+    "zone": "battlefield"
+  },
   "voracious_bibliophile": {
     "battlefield_count": 33,
     "hand_size": {
@@ -31053,6 +31102,13 @@
   },
   "warkite_marauder": {
     "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "warleader_s_call": {
+    "battlefield_count": 33,
+    "life": {
+      "1": 40
+    },
     "zone": "battlefield"
   },
   "warlord_s_axe": {
@@ -31899,6 +31955,14 @@
     "zone": "battlefield"
   },
   "worf_chief_tactical_officer": {
+    "zone": "battlefield"
+  },
+  "worf_defiant_commander": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 1,
+      "id": "klingon_warrior_2_1_r_haste"
+    },
     "zone": "battlefield"
   },
   "worf_son_of_mogh": {

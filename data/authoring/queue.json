@@ -227712,12 +227712,12 @@
     },
     "Rite of Oblivion": {
       "edhrec_rank": 3742,
-      "gate": "template",
+      "gate": null,
       "name": "Rite of Oblivion",
-      "reason": "no template for: As an additional cost to cast this spell, sacrifice a nonland permanent",
+      "reason": "",
       "scryfall_id": "30215aed-3dfa-44d0-88ca-86905a7e0d5e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Rite of Passage": {
@@ -251342,12 +251342,12 @@
     },
     "Sins of the Father": {
       "edhrec_rank": 27548,
-      "gate": "template",
+      "gate": null,
       "name": "Sins of the Father",
-      "reason": "no template for: I — Each opponent sacrifices a nontoken creature of their choice",
+      "reason": "",
       "scryfall_id": "ebd459db-bde4-4410-b0f4-4ef6bffd956b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sins of the Past": {
@@ -275302,12 +275302,12 @@
     },
     "Sword of Light and Shadow": {
       "edhrec_rank": 2219,
-      "gate": "template",
+      "gate": null,
       "name": "Sword of Light and Shadow",
-      "reason": "no template for: Equipped creature gets +2/+2 and has protection from white and from black",
+      "reason": "",
       "scryfall_id": "0ef2d91d-97fc-4523-8471-511e6376ce64",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sword of Once and Future": {
@@ -283122,12 +283122,12 @@
     },
     "The Beacon of Kahless": {
       "edhrec_rank": 24799,
-      "gate": "template",
+      "gate": null,
       "name": "The Beacon of Kahless",
-      "reason": "no template for: Battlefront — {T}: Choose a color. Add an amount of mana of that color equal to the number",
+      "reason": "",
       "scryfall_id": "371cc003-0c2c-47a5-83a4-bca6581a0974",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Beamtown Bullies": {
@@ -285362,12 +285362,12 @@
     },
     "The Promise of Kahless": {
       "edhrec_rank": 26162,
-      "gate": "template",
+      "gate": null,
       "name": "The Promise of Kahless",
-      "reason": "no template for: You may sacrifice a Klingon or Warrior. If you do, return all other Klingon and Warrior cr",
+      "reason": "",
       "scryfall_id": "a88d16b6-c241-48a4-b35a-c219b4bfd750",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Prydwen, Steel Flagship": {
@@ -285872,12 +285872,12 @@
     },
     "The Sword of Kahless": {
       "edhrec_rank": 25759,
-      "gate": "template",
+      "gate": null,
       "name": "The Sword of Kahless",
-      "reason": "no template for: Equipped creature gets +2/+2 and has \"Whenever this creature attacks, look at the top five",
+      "reason": "",
       "scryfall_id": "26cc1c3a-28ea-4f62-8382-2e5aaf9c1d61",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "The Tabernacle at Pendrell Vale": {
@@ -305402,12 +305402,12 @@
     },
     "Vault of Champions": {
       "edhrec_rank": 170,
-      "gate": "template",
+      "gate": null,
       "name": "Vault of Champions",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "0be7c23e-312d-4b20-9bb7-0344a73acac9",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Vault of Whispers": {
@@ -311522,12 +311522,12 @@
     },
     "Voq, Torchbearer": {
       "edhrec_rank": 25134,
-      "gate": "template",
+      "gate": null,
       "name": "Voq, Torchbearer",
-      "reason": "no template for: ChoH'a' — You may have Voq enter as a copy of a creature card in a graveyard, except he's ",
+      "reason": "",
       "scryfall_id": "0b4d2344-d615-4982-b656-44419565121a",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Voracious Bibliophile": {
@@ -314702,12 +314702,12 @@
     },
     "Warleader's Call": {
       "edhrec_rank": 892,
-      "gate": "template",
+      "gate": null,
       "name": "Warleader's Call",
-      "reason": "no template for: Creatures you control get +1/+1",
+      "reason": "",
       "scryfall_id": "b98c57b1-6138-49a2-884a-995828cf4c50",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Warleader's Helix": {
@@ -322652,12 +322652,12 @@
     },
     "Worf, Defiant Commander": {
       "edhrec_rank": 25313,
-      "gate": "template",
+      "gate": null,
       "name": "Worf, Defiant Commander",
-      "reason": "no template for: When Worf enters, create a 2/1 red Klingon Warrior creature token with haste",
+      "reason": "",
       "scryfall_id": "63020954-9d2b-4521-8292-bd1a71dad006",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Worf, Honor-Bound Warrior": {
