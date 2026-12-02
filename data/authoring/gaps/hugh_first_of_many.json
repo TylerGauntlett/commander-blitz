@@ -1,0 +1,18 @@
+{
+  "card_id": "hugh_first_of_many",
+  "name": "Hugh, First of Many",
+  "oracle_text": "Artifact spells you cast have replicate {2}{U}. (Whenever you cast an artifact spell, copy it for each time you paid its replicate cost. Each copy becomes a token.)",
+  "blocked_sentences": [
+    "Artifact spells you cast have replicate {2}{U}"
+  ],
+  "needs": [
+    {
+      "capability": "replicate",
+      "kind": "static_effect",
+      "what": "a static that grants replicate {2}{U} to spells you cast matching a spell filter (types: [\"Artifact\"]): an additional cost of {2}{U} payable any number of times as the spell is cast, and on cast a trigger copies the spell once per payment, with each copy of a permanent spell resolving into a token",
+      "why_existing_wont_do": "No replicate exists anywhere in the reference: card_level_cost_keys has additional_repeatable and multikicker, but those are a card's own printed costs and cannot be granted to other spells; no static effect grants an additional or repeatable cost to spells (grant_evoke, grant_warp, grant_blitz, grant_miracle, granted_alternative_cost and cast_gains_keywords cover other mechanics); a spell_cast trigger with a may-pay and copy_spell would move the payment from casting to resolution of a trigger, and nothing makes a copied artifact spell become a token"
+    }
+  ],
+  "closest_existing": ["additional_repeatable", "multikicker", "copy_spell", "granted_alternative_cost"],
+  "confidence": "high"
+}

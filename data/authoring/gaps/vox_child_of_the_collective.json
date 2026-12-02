@@ -1,0 +1,18 @@
+{
+  "card_id": "vox_child_of_the_collective",
+  "name": "Võx, Child of the Collective",
+  "oracle_text": "When Võx enters and at the beginning of your first main phase, the next artifact creature spell and the next Spacecraft spell you cast this turn have undaunted. (They cost {1} less to cast for each opponent.)",
+  "blocked_sentences": [
+    "When Võx enters and at the beginning of your first main phase, the next artifact creature spell and the next Spacecraft spell you cast this turn have undaunted. (They cost {1} less to cast for each opponent.)"
+  ],
+  "needs": [
+    {
+      "capability": "undaunted",
+      "kind": "op",
+      "what": "a one-shot 'next spell you cast this turn' discount (or undaunted grant) whose spell filter is a full spell selector: all-of card types (\"artifact creature spell\" = Artifact AND Creature) and a subtype (\"Spacecraft spell\"), with the discount equal to the number of opponents counted as the spell is cast",
+      "why_existing_wont_do": "next_spell_cost_reduction takes only `types`, matched as ANY of them (Artifact or Creature would discount any artifact or any creature spell), has no `subtypes` key so 'Spacecraft' cannot be named, and reads its amount at resolution rather than as undaunted at cast time; no undaunted keyword or grant exists in `keywords` or `static_effects`"
+    }
+  ],
+  "closest_existing": ["next_spell_cost_reduction", "spell_cost_reduction"],
+  "confidence": "high"
+}

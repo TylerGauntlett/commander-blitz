@@ -53,7 +53,7 @@ each heading; this table is generated from them.
 | [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) | M | high | Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number | 0 |
 | [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) | L | high | Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number | 0 |
 | [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) | L | high | Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number | 0 |
-| [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) | L | high | nothing | 0 |
+| [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) | L | high | Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number | 0 |
 | [Lorehold Spirit (Secrets of Strixhaven Commander)](#lorehold-spirit-secrets-of-strixhaven-commander) | L | high | Voting: will of the council and council's dilemma | 0 |
 | [Prismari Artistry (Secrets of Strixhaven Commander)](#prismari-artistry-secrets-of-strixhaven-commander) | L | high | Divided damage that may hit players | 0 |
 | [Quandrix Unlimited (Secrets of Strixhaven Commander)](#quandrix-unlimited-secrets-of-strixhaven-commander) | L | high | Distributing counters from a spell | 0 |
@@ -122,8 +122,8 @@ each heading; this table is generated from them.
 | [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) | M | medium | nothing | 11 |
 | [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) | M | medium | nothing | 6 |
 | [Divided damage that may hit players](#divided-damage-that-may-hit-players) | M | medium | nothing | 6 |
+| [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) | M | medium | nothing | 6 |
 | [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) | M | medium | nothing | 5 |
-| [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) | M | medium | nothing | 5 |
 | [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) | M | medium | nothing | 4 |
 | [Secret choices](#secret-choices) | M | medium | nothing | 4 |
 | [Experience counters](#experience-counters) | M | medium | nothing | 3 |
@@ -160,56 +160,56 @@ same list, and `/extend-roadmap` starts at the top of it.
 
 **Ready now, best first:**
 
-1. [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — L, high
-2. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
-3. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
-4. [The Ring tempts you](#the-ring-tempts-you) — M, high
-5. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
-6. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
-7. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
-8. [Difficulty](#difficulty) — S, medium
-9. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
-10. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
-11. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
-12. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
-13. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
-14. [Why a press is refused](#why-a-press-is-refused) — S, medium
-15. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
-16. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
-17. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
+1. [Blight Curse (Lorwyn Eclipsed Commander)](#blight-curse-lorwyn-eclipsed-commander) — L, high
+2. [Upgrades Unleashed (Neon Dynasty Commander)](#upgrades-unleashed-neon-dynasty-commander) — L, high
+3. [The Ring tempts you](#the-ring-tempts-you) — M, high
+4. [Every precon native, one at a time, then every import](#every-precon-native-one-at-a-time-then-every-import) — L, continuous, high
+5. [A land that sacrifices itself on entering](#a-land-that-sacrifices-itself-on-entering) — S, medium
+6. [Time Lord as one creature type](#time-lord-as-one-creature-type) — S, medium
+7. [Difficulty](#difficulty) — S, medium
+8. [A step trigger scoped to its own permanent fires](#a-step-trigger-scoped-to-its-own-permanent-fires) — S, medium
+9. [Gate the debug endpoint](#gate-the-debug-endpoint) — S, medium
+10. [Granted flashback permissions without a per-turn cap](#granted-flashback-permissions-without-a-per-turn-cap) — S, medium
+11. [The CPU attacks with defenders that may attack](#the-cpu-attacks-with-defenders-that-may-attack) — S, medium
+12. [The stack reads in order from the panel](#the-stack-reads-in-order-from-the-panel) — S, medium
+13. [Why a press is refused](#why-a-press-is-refused) — S, medium
+14. [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma) — M, medium
+15. [A trigger for cards put into a graveyard](#a-trigger-for-cards-put-into-a-graveyard) — M, medium
+16. [Divided damage that may hit players](#divided-damage-that-may-hit-players) — M, medium
+17. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
 18. [Divided damage from a triggered or activated ability](#divided-damage-from-a-triggered-or-activated-ability) — M, medium
-19. [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number) — M, medium
-20. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
-21. [Secret choices](#secret-choices) — M, medium
-22. [Experience counters](#experience-counters) — M, medium
-23. [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) — M, medium
-24. [Distributing counters from a spell](#distributing-counters-from-a-spell) — M, medium
-25. [Every creature type means every creature type](#every-creature-type-means-every-creature-type) — M, medium
-26. [Outcomes as data](#outcomes-as-data) — M, medium
-27. [Rad counters](#rad-counters) — M, medium
-28. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
-29. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
-30. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
-31. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
-32. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
-33. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
-34. [Replays and sharing](#replays-and-sharing) — M, medium
-35. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
-36. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
-37. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
-38. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
-39. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
-40. [Archidekt import](#archidekt-import) — S, low
-41. [Sound](#sound) — S, low
-42. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
-43. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
-44. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
+19. [Rooms: two doors on one permanent, and the unlock action](#rooms-two-doors-on-one-permanent-and-the-unlock-action) — M, medium
+20. [Secret choices](#secret-choices) — M, medium
+21. [Experience counters](#experience-counters) — M, medium
+22. [A fixed target count is exact, not a ceiling](#a-fixed-target-count-is-exact-not-a-ceiling) — M, medium
+23. [Distributing counters from a spell](#distributing-counters-from-a-spell) — M, medium
+24. [Every creature type means every creature type](#every-creature-type-means-every-creature-type) — M, medium
+25. [Outcomes as data](#outcomes-as-data) — M, medium
+26. [Rad counters](#rad-counters) — M, medium
+27. [A type-setting static ordered against later animations](#a-type-setting-static-ordered-against-later-animations) — M, medium
+28. [Brackets, derived from the list](#brackets-derived-from-the-list) — M, medium
+29. [CPU takeover and reconnection](#cpu-takeover-and-reconnection) — M, medium
+30. [Cycling granted to cards in hand](#cycling-granted-to-cards-in-hand) — M, medium
+31. [Distributing counters from a triggered ability](#distributing-counters-from-a-triggered-ability) — M, medium
+32. [Encore, granted to cards in a graveyard](#encore-granted-to-cards-in-a-graveyard) — M, medium
+33. [Replays and sharing](#replays-and-sharing) — M, medium
+34. [The authoring sandbox resolves a card's own triggers](#the-authoring-sandbox-resolves-a-cards-own-triggers) — M, medium
+35. [A mark, a wordmark, and the surfaces that carry them](#a-mark-a-wordmark-and-the-surfaces-that-carry-them) — M, medium
+36. [Compressed art, shipped for offline precon play](#compressed-art-shipped-for-offline-precon-play) — M, medium
+37. [Site imports follow their owner to the Deck](#site-imports-follow-their-owner-to-the-deck) — M, medium
+38. [Viewing a deck's list](#viewing-a-decks-list) — M, medium
+39. [Archidekt import](#archidekt-import) — S, low
+40. [Sound](#sound) — S, low
+41. [Target tapped creature" is not "enters tapped](#target-tapped-creature-is-not-enters-tapped) — S, low
+42. [A draw replaced by something other than more draws](#a-draw-replaced-by-something-other-than-more-draws) — M, low
+43. [Planechase: the planar deck and planeswalking](#planechase-the-planar-deck-and-planeswalking) — L, low
 
 **Blocked, and by what:**
 
 - [Federation Fleet (Star Trek Commander)](#federation-fleet-star-trek-commander) — [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number)
 - [Klingon Fury (Star Trek Commander)](#klingon-fury-star-trek-commander) — [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number)
 - [Landing Party (Star Trek Commander)](#landing-party-star-trek-commander) — [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number)
+- [We Are the Borg (Star Trek Commander)](#we-are-the-borg-star-trek-commander) — [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number)
 - [Lorehold Spirit (Secrets of Strixhaven Commander)](#lorehold-spirit-secrets-of-strixhaven-commander) — [Voting: will of the council and council's dilemma](#voting-will-of-the-council-and-councils-dilemma)
 - [Prismari Artistry (Secrets of Strixhaven Commander)](#prismari-artistry-secrets-of-strixhaven-commander) — [Divided damage that may hit players](#divided-damage-that-may-hit-players)
 - [Quandrix Unlimited (Secrets of Strixhaven Commander)](#quandrix-unlimited-secrets-of-strixhaven-commander) — [Distributing counters from a spell](#distributing-counters-from-a-spell)
@@ -936,82 +936,6 @@ gates pass.
   (601.2d) without changing what is announced or when, and the line in
   rules-coverage.md moves from "not implemented" to the implemented table.
 
-### Divided damage from a triggered or activated ability
-
-Effort **M** · Impact **medium**, every creature whose enters or attack trigger divides its damage waits on it, Fury and Inferno Titan among them · Depends on nothing · Awaiting decisions.
-
-#### Today
-
-Divided damage (601.2d) is announced on one line only: as a spell is cast.
-`Game._ask_damage_division` reads `engine.division.divided_damage(card)`,
-which walks `card.spell_effects`, and is called from `Game._cast`; the split
-rides on the stack item's `bindings["distribution"]` and
-`effects.ops_life._damage_divided` deals it on resolution.
-`cards.loader._check_division_homes` refuses `damage` with `divided` anywhere
-else ("only supported as a top-level effect of a spell"), and
-[rules-coverage.md](rules-coverage.md#not-implemented) lists dividing
-damage "on an ability" as not implemented.
-
-The ability-level twin already exists for counters: `distribute_counters` on
-an activated ability is divided by `Game._ask_distribution` at activation
-(602.2b applying 601.2d), composed from `ask_objects` with no decision kind of
-its own. A triggered ability chooses its modes and targets in
-`stack._choose_trigger_targets` as it is put on the stack (603.3d), and
-nothing there asks for a division.
-
-So "When this creature enters, it deals 4 damage divided as you choose among
-any number of target creatures and/or planeswalkers" is unwritable. Fury, in
-the Dance of the Elements precon, is the card that found it; its gap record is
-`data/authoring/gaps/fury.json`.
-
-#### The change
-
-1. The trigger line divides. Where `stack` puts a triggered ability on the
-   stack and has chosen its targets, a `damage` effect with `divided` among
-   the ability's top-level effects is divided over the targets just declared,
-   through the same walk `_ask_damage_division` uses, and stored on the stack
-   item's `bindings["distribution"]` so `_damage_divided` resolves it
-   unchanged. The amount is read then (601.2d via 603.3d).
-2. The activation line divides damage the way it already divides counters:
-   `Game._ask_distribution` takes divided `damage` beside
-   `distribute_counters`.
-3. `_check_division_homes` accepts divided damage as a top-level effect of a
-   triggered or activated ability whose spec targets objects, and still
-   refuses it nested in a branch, where no announcement exists.
-4. The verifier's auto-answer table answers the division on the trigger line,
-   or `/author-cards` hangs on Fury.
-5. Harvest: Fury (which also waits on evoke with a non-mana cost) and the
-   catalog's other divided-damage triggers through the template tier with
-   `--retry` and one `/author-cards` wave.
-
-It does not let the division include players: that is
-[divided-damage-any-target](divided-damage-any-target.md), which this item
-neither needs nor blocks. Inferno Titan needs both.
-
-#### Gate
-
-A unit test under `tests/unit/` for divided damage on a trigger and on an
-activation: the division asked as the trigger goes on the stack and before a
-response is possible, each share dealt on resolution, an illegal target's share
-lost (608.2b), the forced split asking nothing, and the loader accepting the
-top-level ability home while still refusing a nested one. The verifier's
-auto-answer test covers the trigger-line question, and the harvested cards pass
-their six gates.
-
-#### Open questions
-
-- **Where the trigger's division is asked.** In `stack` beside
-  `_choose_trigger_targets`, or by handing the trigger to the same
-  `Game` helper the cast and activation lines use? Recommended: one shared
-  helper called from all three lines, because the walk and its purpose tag are
-  already shared and a third copy would drift.
-- **Is it an ADR.** Recommended: no; it applies the existing announcement
-  (601.2d) on the two lines 602.2b and 603.3d already send it to, and the
-  rules-coverage.md line moves to the implemented table.
-- **Scope of the harvest.** Fury only, or every divided-damage trigger the
-  template tier can then read? Recommended: one template-tier `--retry` and
-  one `/author-cards` wave, the precon items' convention.
-
 ### Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number
 
 Effort **M** · Impact **medium**, every Spacecraft in Edge of Eternities waits on it, two in the Counter Intelligence precon and two in World Shaper, whose commander is one · Depends on nothing · Awaiting decisions.
@@ -1094,6 +1018,82 @@ gates.
 - **Scope of the harvest.** The two precon cards only, or every Spacecraft
   the template tier and one wave reach? Recommended: one template-tier
   `--retry` and one `/author-cards` wave, the precon items' convention.
+
+### Divided damage from a triggered or activated ability
+
+Effort **M** · Impact **medium**, every creature whose enters or attack trigger divides its damage waits on it, Fury and Inferno Titan among them · Depends on nothing · Awaiting decisions.
+
+#### Today
+
+Divided damage (601.2d) is announced on one line only: as a spell is cast.
+`Game._ask_damage_division` reads `engine.division.divided_damage(card)`,
+which walks `card.spell_effects`, and is called from `Game._cast`; the split
+rides on the stack item's `bindings["distribution"]` and
+`effects.ops_life._damage_divided` deals it on resolution.
+`cards.loader._check_division_homes` refuses `damage` with `divided` anywhere
+else ("only supported as a top-level effect of a spell"), and
+[rules-coverage.md](rules-coverage.md#not-implemented) lists dividing
+damage "on an ability" as not implemented.
+
+The ability-level twin already exists for counters: `distribute_counters` on
+an activated ability is divided by `Game._ask_distribution` at activation
+(602.2b applying 601.2d), composed from `ask_objects` with no decision kind of
+its own. A triggered ability chooses its modes and targets in
+`stack._choose_trigger_targets` as it is put on the stack (603.3d), and
+nothing there asks for a division.
+
+So "When this creature enters, it deals 4 damage divided as you choose among
+any number of target creatures and/or planeswalkers" is unwritable. Fury, in
+the Dance of the Elements precon, is the card that found it; its gap record is
+`data/authoring/gaps/fury.json`.
+
+#### The change
+
+1. The trigger line divides. Where `stack` puts a triggered ability on the
+   stack and has chosen its targets, a `damage` effect with `divided` among
+   the ability's top-level effects is divided over the targets just declared,
+   through the same walk `_ask_damage_division` uses, and stored on the stack
+   item's `bindings["distribution"]` so `_damage_divided` resolves it
+   unchanged. The amount is read then (601.2d via 603.3d).
+2. The activation line divides damage the way it already divides counters:
+   `Game._ask_distribution` takes divided `damage` beside
+   `distribute_counters`.
+3. `_check_division_homes` accepts divided damage as a top-level effect of a
+   triggered or activated ability whose spec targets objects, and still
+   refuses it nested in a branch, where no announcement exists.
+4. The verifier's auto-answer table answers the division on the trigger line,
+   or `/author-cards` hangs on Fury.
+5. Harvest: Fury (which also waits on evoke with a non-mana cost) and the
+   catalog's other divided-damage triggers through the template tier with
+   `--retry` and one `/author-cards` wave.
+
+It does not let the division include players: that is
+[divided-damage-any-target](divided-damage-any-target.md), which this item
+neither needs nor blocks. Inferno Titan needs both.
+
+#### Gate
+
+A unit test under `tests/unit/` for divided damage on a trigger and on an
+activation: the division asked as the trigger goes on the stack and before a
+response is possible, each share dealt on resolution, an illegal target's share
+lost (608.2b), the forced split asking nothing, and the loader accepting the
+top-level ability home while still refusing a nested one. The verifier's
+auto-answer test covers the trigger-line question, and the harvested cards pass
+their six gates.
+
+#### Open questions
+
+- **Where the trigger's division is asked.** In `stack` beside
+  `_choose_trigger_targets`, or by handing the trigger to the same
+  `Game` helper the cast and activation lines use? Recommended: one shared
+  helper called from all three lines, because the walk and its purpose tag are
+  already shared and a third copy would drift.
+- **Is it an ADR.** Recommended: no; it applies the existing announcement
+  (601.2d) on the two lines 602.2b and 603.3d already send it to, and the
+  rules-coverage.md line moves to the implemented table.
+- **Scope of the harvest.** Fury only, or every divided-damage trigger the
+  template tier can then read? Recommended: one template-tier `--retry` and
+  one `/author-cards` wave, the precon items' convention.
 
 ### Rooms: two doors on one permanent, and the unlock action
 
@@ -2150,7 +2150,7 @@ whole-game test able to draw the deck.
 
 ### We Are the Borg (Star Trek Commander)
 
-Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on nothing.
+Effort **L** · Impact **high**, a coming-soon tile on the shelf becomes a deck a player can pick · Depends on [Station on Spacecraft: gated triggers, keywords and statics, and the creature at its number](#station-on-spacecraft-gated-triggers-keywords-and-statics-and-the-creature-at-its-number).
 
 #### Today
 

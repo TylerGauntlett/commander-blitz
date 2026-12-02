@@ -732,6 +732,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "ambulatory_reactor": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "ambush_party": {
     "zone": "battlefield"
   },
@@ -1080,6 +1084,10 @@
     "zone": "battlefield"
   },
   "ant_man_elusive_avenger": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "antagonist_incorporator": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -1720,6 +1728,14 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "assembly_specialist": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 1,
+      "id": "borg_1_1_c_artifact"
+    },
+    "zone": "battlefield"
+  },
   "astral_cornucopia": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -2327,6 +2343,14 @@
       "0": 1
     },
     "zone": "battlefield"
+  },
+  "battle_of_wolf_359": {
+    "battlefield_count": 32,
+    "graveyard_size": {
+      "0": 3
+    },
+    "opponent_battlefield_count": 6,
+    "zone": "graveyard"
   },
   "battle_screech": {
     "battlefield_count": 34,
@@ -3293,6 +3317,14 @@
   "boreas_charger": {
     "battlefield_count": 33,
     "zone": "battlefield"
+  },
+  "borg_incursion": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 2,
+      "id": "borg_1_1_c_artifact"
+    },
+    "zone": "graveyard"
   },
   "boromir_gondor_s_hope": {
     "battlefield_count": 33,
@@ -5025,6 +5057,13 @@
     },
     "zone": "battlefield"
   },
+  "co_option_adjutant": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "coalition_relic": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -5114,6 +5153,16 @@
       "0": 1
     },
     "zone": "battlefield"
+  },
+  "collective_override": {
+    "battlefield_count": 32,
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 40
+    },
+    "zone": "graveyard"
   },
   "collective_resistance": {
     "opponent_battlefield_count": 5,
@@ -5229,6 +5278,16 @@
     "battlefield_count": 33,
     "hand_size": {
       "0": 1
+    },
+    "zone": "battlefield"
+  },
+  "command_subadjunct": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "vigilance"
+      ]
     },
     "zone": "battlefield"
   },
@@ -5428,6 +5487,10 @@
     "zone": "graveyard"
   },
   "conqueror_s_flail": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "conquest_mission": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -6852,6 +6915,17 @@
   "delighted_halfling": {
     "battlefield_count": 33,
     "zone": "battlefield"
+  },
+  "deliver_from_chaos": {
+    "battlefield_count": 36,
+    "graveyard_size": {
+      "0": 3
+    },
+    "tokens": {
+      "count": 5,
+      "id": "borg_1_1_c_artifact"
+    },
+    "zone": "graveyard"
   },
   "deluge_of_doom": {
     "hand_size": {
@@ -8348,6 +8422,16 @@
     },
     "zone": "graveyard"
   },
+  "emergency_regeneration": {
+    "granted": {
+      "count": 0,
+      "keywords": [
+        "hexproof",
+        "indestructible"
+      ]
+    },
+    "zone": "graveyard"
+  },
   "emergent_woodwurm": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -9141,6 +9225,16 @@
       "0": 39
     },
     "zone": "graveyard"
+  },
+  "extraction_integrant": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "menace"
+      ]
+    },
+    "zone": "battlefield"
   },
   "extravagant_replication": {
     "battlefield_count": 33,
@@ -12955,6 +13049,16 @@
   "hitchclaw_recluse": {
     "zone": "battlefield"
   },
+  "hive_mind_coprocessor": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "life": {
+      "0": 40
+    },
+    "zone": "battlefield"
+  },
   "hoard_smelter_dragon": {
     "battlefield_count": 33,
     "opponent_battlefield_count": 6,
@@ -14288,6 +14392,15 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "join_the_collective": {
+    "battlefield_count": 34,
+    "opponent_battlefield_count": 4,
+    "tokens": {
+      "count": 4,
+      "id": "borg_1_1_c_artifact"
+    },
+    "zone": "graveyard"
+  },
   "jolene_the_plunder_queen": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -14418,6 +14531,10 @@
     "zone": "battlefield"
   },
   "junktown": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "jurati_cordial_queen": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -16110,6 +16227,23 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "locutus_of_borg": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "lifelink"
+      ]
+    },
+    "zone": "battlefield"
+  },
+  "locutus_the_one_who_speaks": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "lokhust_heavy_destroyer": {
     "battlefield_count": 32,
     "graveyard_size": {
@@ -17199,6 +17333,11 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "maturation_chamber": {
+    "battlefield_count": 33,
+    "opponent_battlefield_count": 6,
+    "zone": "battlefield"
+  },
   "maul_of_the_skyclaves": {
     "battlefield_count": 33,
     "granted": {
@@ -18070,6 +18209,13 @@
     "zone": "battlefield"
   },
   "moriok_reaver": {
+    "zone": "battlefield"
+  },
+  "morphic_pool": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "morska_undersea_sleuth": {
@@ -19477,6 +19623,20 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "one_borg_evolved": {
+    "battlefield_count": 33,
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "flying",
+        "double_strike",
+        "vigilance",
+        "menace",
+        "lifelink"
+      ]
+    },
+    "zone": "battlefield"
+  },
   "one_with_the_kami": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -19542,6 +19702,10 @@
     "hand_size": {
       "0": 5
     }
+  },
+  "optimization_annex": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
   },
   "opulent_palace": {
     "zone": "battlefield"
@@ -21865,6 +22029,10 @@
     },
     "zone": "graveyard"
   },
+  "reclamation_specialist": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "reconnaissance_mission": {
     "battlefield_count": 33,
     "hand_size": {
@@ -21872,6 +22040,14 @@
     },
     "library_size": {
       "0": 40
+    },
+    "zone": "battlefield"
+  },
+  "reconnaissance_partition": {
+    "battlefield_count": 33,
+    "counters": {
+      "amount": 2,
+      "kind": "charge"
     },
     "zone": "battlefield"
   },
@@ -26381,6 +26557,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "stratagem_emulator": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "straw_soldiers": {
     "zone": "battlefield"
   },
@@ -26755,6 +26935,10 @@
     "zone": "battlefield"
   },
   "superior_foes_of_spider_man": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "supplementation_node": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -27630,6 +27814,10 @@
     "library_size": {
       "0": 39
     },
+    "zone": "battlefield"
+  },
+  "tenacious_drone": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "tendershoot_dryad": {
@@ -30085,6 +30273,10 @@
       "battlefield",
       "graveyard"
     ]
+  },
+  "unwinding_clock": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
   },
   "up_the_beanstalk": {
     "battlefield_count": 33,

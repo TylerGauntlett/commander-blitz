@@ -1,0 +1,18 @@
+{
+  "card_id": "the_borg_queen",
+  "name": "The Borg Queen",
+  "oracle_text": "Artifact creatures you control get +2/+2.\nWhenever The Borg Queen enters or attacks, target opponent exiles cards from the top of their library until they exile a creature card. Assimilate that card. They put the rest on the bottom in a random order. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)",
+  "blocked_sentences": [
+    "Whenever The Borg Queen enters or attacks, target opponent exiles cards from the top of their library until they exile a creature card. Assimilate that card. They put the rest on the bottom in a random order. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)"
+  ],
+  "needs": [
+    {
+      "capability": "assimilate",
+      "kind": "op",
+      "what": "An op (or a put_onto_battlefield option) that puts the card exiled from the target opponent's library onto the battlefield under your control with a +1/+1 counter and, as it enters and with no duration, makes it an artifact in addition to its other card types and sets its creature subtypes to exactly Borg (removing all other creature types while keeping its other card types, supertypes, colors, printed P/T and abilities)",
+      "why_existing_wont_do": "reveal_until can exile from a library until a creature card, and put_onto_battlefield covers the controller and the counter, but nothing changes the types as it enters: add_subtype only adds Borg without removing other creature types, and animate either only adds types or (with exact) replaces card types/colors wholesale and overwrites printed P/T. Nothing replaces only the creature-type subset of subtypes."
+    }
+  ],
+  "closest_existing": ["reveal_until", "put_onto_battlefield", "animate", "add_subtype"],
+  "confidence": "high"
+}

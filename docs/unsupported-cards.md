@@ -10,13 +10,13 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**580 cards** blocked by **467** capabilities.
+**593 cards** blocked by **470** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
 | [rad-counters](#rad-counters) | 22 | 2709 | engine |
+| [station](#station) | 22 | 1695 | engine |
 | [council-s-dilemma](#council-s-dilemma) | 18 | 3539 | decision, op, trigger_event |
-| [station](#station) | 17 | 1695 | engine |
 | [combat-only-permanent-shield](#combat-only-permanent-shield) | 15 | 540 | op |
 | [prevent-damage-by-source](#prevent-damage-by-source) | 11 | 2713 | op, replacement, static_effect |
 | [planechase](#planechase) | 10 | 5666 | engine |
@@ -26,6 +26,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [rooms](#rooms) | 6 | 4163 | engine |
 | [the-ring-tempts-you](#the-ring-tempts-you) | 6 | 1136 | engine, op |
 | [x-in-mana-cost-trigger-filter](#x-in-mana-cost-trigger-filter) | 6 | 2672 | selector, trigger_event |
+| [assimilate](#assimilate) | 5 | 14480 | op, selector |
 | [self-sacrificing-permanent-gate](#self-sacrificing-permanent-gate) | 5 | 714 | engine |
 | [unlock-door](#unlock-door) | 5 | 4163 | trigger_event |
 | [face-down-characteristics](#face-down-characteristics) | 4 | 5733 | op |
@@ -43,6 +44,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [secret-choice](#secret-choice) | 3 | 3483 | decision |
 | [targets-only-self](#targets-only-self) | 3 | 8216 | trigger_event |
 | [token-halfling-1-1-w](#token-halfling-1-1-w) | 3 | 2910 | token |
+| [undaunted](#undaunted) | 3 | 3405 | op, value |
 | [adventure](#adventure) | 2 | 8561 | engine |
 | [alien-token](#alien-token) | 2 | 5885 | token |
 | [all-creature-types](#all-creature-types) | 2 | 958 | static_effect |
@@ -72,6 +74,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [pay-energy-x](#pay-energy-x) | 2 | 5122 | cost |
 | [plot](#plot) | 2 | 1873 | op |
 | [prevent-damage-to-controlled-permanents](#prevent-damage-to-controlled-permanents) | 2 | 3254 | op |
+| [replicate](#replicate) | 2 | 12791 | static_effect |
 | [reveal-until-rest-to-graveyard](#reveal-until-rest-to-graveyard) | 2 | 1606 | op |
 | [revolt](#revolt) | 2 | 8154 | value |
 | [robot-token-3-3](#robot-token-3-3) | 2 | 5966 | token |
@@ -84,7 +87,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [targeted-discard](#targeted-discard) | 2 | 11817 | op |
 | [training](#training) | 2 | 8710 | keyword |
 | [turn-face-down](#turn-face-down) | 2 | 4820 | op |
-| [undaunted](#undaunted) | 2 | 3405 | value |
 | [venture](#venture) | 2 | 19644 | engine |
 | [wall-0-3-w-defender-token](#wall-0-3-w-defender-token) | 2 | 4347 | token |
 | [wraith-token](#wraith-token) | 2 | 3658 | token |
@@ -126,6 +128,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [blocked-by-source](#blocked-by-source) | 1 | 21010 | selector |
 | [blocking-equipped-creature](#blocking-equipped-creature) | 1 | 8137 | selector |
 | [bloodthirst](#bloodthirst) | 1 | 6438 | keyword |
+| [cant-activate-loyalty-abilities](#cant-activate-loyalty-abilities) | 1 | 2567 | static_effect |
 | [cant-attack-this-turn](#cant-attack-this-turn) | 1 | 2358 | op |
 | [cant-be-countered](#cant-be-countered) | 1 | 717 | static_effect |
 | [cant-block](#cant-block) | 1 | 7526 | op |
@@ -400,13 +403,13 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [replace-dies-link](#replace-dies-link) | 1 | 2740 | replacement |
 | [replace-enters-battlefield](#replace-enters-battlefield) | 1 | 18834 | replacement |
 | [replace-graveyard-with-counter](#replace-graveyard-with-counter) | 1 | 386 | replacement |
-| [replicate](#replicate) | 1 | 12791 | static_effect |
 | [retrace](#retrace) | 1 | 5451 | engine |
 | [return-with-new-creature-types](#return-with-new-creature-types) | 1 | 19485 | op |
 | [reveal-from-hand](#reveal-from-hand) | 1 | 3623 | cost |
 | [reveal-secret-choice](#reveal-secret-choice) | 1 | 9335 | cost |
 | [reveal-top-each-player](#reveal-top-each-player) | 1 | 25824 | value |
 | [reveal-top-of-library](#reveal-top-of-library) | 1 | 12729 | selector |
+| [reveal-until-choose-one-across-players](#reveal-until-choose-one-across-players) | 1 | 20325 | op |
 | [sacrificed-source-counters](#sacrificed-source-counters) | 1 | 2403 | value |
 | [sacrificed-this-turn](#sacrificed-this-turn) | 1 | 4225 | value |
 | [same-target-for-each-target-word](#same-target-for-each-target-word) | 1 | 5003 | engine |
@@ -547,6 +550,114 @@ Blocks **22** cards.
 
 </details>
 
+## station
+
+Blocks **22** cards.
+
+- **(engine)** Station (721): tapping another creature to add charge counters equal to its power, sorcery-speed, and the Spacecraft being an artifact creature with its printed P/T and the striation's keywords and abilities only at the threshold
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities, and nothing gates a Spacecraft becoming an artifact creature at N+; a counters-conditioned set_types static would approximate rule 721 rather than implement it
+- **(engine)** Station symbols (721) on a static ability (3+ additional land drop) and a keyword (8+ Flying), plus the Spacecraft rule that it is an artifact creature with its printed P/T only at 8+ and a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
+- **(engine)** Station symbols (721) on keywords: an `8+ | Flying, vigilance, haste` line the permanent HAS only at 8+ charge counters, plus the Spacecraft rule that it is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it. Its 2+ activated ability is expressible with Ability.threshold today
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
+- **(engine)** Station (721): tapping another creature to add charge counters equal to its power, sorcery-speed, and the Spacecraft being an artifact creature with its printed P/T and the striation's keywords only at the threshold
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities, and nothing gates a Spacecraft becoming an artifact creature at N+; a counters-conditioned set_types static would approximate rule 721 rather than implement it
+- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (1+ begin-combat trigger) or a keyword (8+ Flying) only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword pair (5+ Flying, hexproof) gated at 5+ charge counters, and the Spacecraft becoming a 4/6 artifact creature only at 5+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (3+ Flying) gated at 3+ charge counters, and the Spacecraft becoming an artifact creature only at 3+ (its dies trigger only fires as a creature) (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword pair (8+ Flying, vigilance) gated at 8+ charge counters, and the Spacecraft becoming an artifact creature only at 8+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (4+ Flying) and a triggered ability (8+ combat damage to an opponent) gated at their charge-counter numbers, and the Spacecraft becoming an artifact creature only at 4+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (6+ Flying) and an attack trigger (6+ Picard Maneuver) gated at 6+ charge counters, and the Spacecraft becoming an artifact creature only at 6+ (721.2b), a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
+- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (3+ 'whenever you cast an artifact spell' trigger), a keyword (12+ Flying) and a static self-buff (12+ '+1/+0 for each artifact you control') only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T (0/8) only at its highest station threshold (12+) and a noncreature artifact below it
+  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (the packet notes: 'Activated abilities only'); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the notes forbid for striations; and nothing gates the Spacecraft becoming a 0/8 artifact creature at 12+ -- a counters-conditioned set_types static would approximate rule 721 rather than implement station. The Station activation itself is expressible (tap_permanents with `as` + add_counters power_of), but the card is only partly expressible
+
+<details><summary>Cards waiting on this</summary>
+
+- **Exploration Broodship** (rank 1695) — `exploration_broodship`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 3+ | You may play an additional land on each of your turns.
+  - 8+ | Flying
+- **Uthros Research Craft** (rank 1881) — `uthros_research_craft`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)
+  - 3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.
+  - 12+ | Flying
+  - This Spacecraft gets +1/+0 for each artifact you control.
+- **Hearthhull, the Worldseed** (rank 3555) — `hearthhull_the_worldseed`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 8+ | Flying, vigilance, haste
+- **Inspirit, Flagship Vessel** (rank 3934) — `inspirit_flagship_vessel`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
+  - 8+ | Flying
+- **Type-03 Borg Vessel** (rank 13417) — `type_03_borg_vessel`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  - 7+ | Flying
+  - Whenever you cast a spell, create a 1/1 colorless Borg artifact creature token.
+- **Starship Enterprise** (rank 14262) — `starship_enterprise`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 16+.)
+  - 16+ | Flying
+  - Whenever Starship Enterprise deals combat damage to a player, draw that many cards.
+- **Borg Scout Sphere** (rank 14887) — `borg_scout_sphere`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
+  - 6+ | Artifact creatures you control have flying.
+- **Class-4 Tactical Cube** (rank 15872) — `class_4_tactical_cube`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  - 7+ | Flying
+  - Artifact creatures you control get +1/+1.
+- **Queen's Diamond** (rank 16033) — `queen_s_diamond`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 8+ | Flying, vigilance, haste
+- **Shuttlecraft Galileo** (rank 17743) — `shuttlecraft_galileo`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
+  - 6+ | Flying
+  - Whenever Shuttlecraft Galileo attacks, up to seven target attacking creatures gain flying until end of turn.
+- **U.S.S. Prometheus, Prototype** (rank 17825) — `u_s_s_prometheus_prototype`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
+  - 4+ | Flying
+  - 8+ | Multivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.
+- **U.S.S. Enterprise-E, Sovereign** (rank 18084) — `u_s_s_enterprise_e_sovereign`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  - 8+ | Flying, vigilance
+- **U.S.S. Defiant, Tough Little Ship** (rank 18288) — `u_s_s_defiant_tough_little_ship`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 5+.)
+  - 5+ | Flying, hexproof
+- **U.S.S. Defiant, Mirror Migrant** (rank 18449) — `u_s_s_defiant_mirror_migrant`
+  - Station
+  - 8+ | Flying
+- **Transwarp Hub** (rank 18964) — `transwarp_hub`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)
+  - 3+ | {T}: Target creature can't be blocked this turn.
+- **U.S.S. Stargazer, Here and There** (rank 19564) — `u_s_s_stargazer_here_and_there`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
+  - 6+ | Flying
+- **U.S.S. Enterprise-C, Time-Tossed** (rank 19875) — `u_s_s_enterprise_c_time_tossed`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 3+.)
+  - 3+ | Flying
+- **U.S.S. Farragut, Bold Explorer** (rank 20642) — `u_s_s_farragut_bold_explorer`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
+  - 7+ | Flying
+- **K'Vort-Class Raider** (rank 20898) — `k_vort_class_raider`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
+  - 4+ | Flying, menace, haste
+- **S.S. Botany Bay** (rank 22891) — `s_s_botany_bay`
+  - Station
+  - 8+ | Flying
+  - Whenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield.
+- **I.K.S. Negh'Var, Imperial Flagship** (rank 25829) — `i_k_s_negh_var_imperial_flagship`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 10+.)
+  - 10+ | Flying, vigilance
+- **K't'inga-Class Battle Cruiser** (rank 26806) — `k_t_inga_class_battle_cruiser`
+  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
+  - 4+ | Flying
+
+</details>
+
 ## council-s-dilemma
 
 Blocks **18** cards.
@@ -638,97 +749,6 @@ Blocks **18** cards.
   - Council's dilemma — Starting with you, each player votes for past or present.
   - You mill a card for each past vote, then Fateful Tempest deals damage to each opponent equal to the total mana value of cards milled this way.
   - Exile the top card of your library for each present vote.
-
-</details>
-
-## station
-
-Blocks **17** cards.
-
-- **(engine)** Station symbols (721) on a static ability (3+ additional land drop) and a keyword (8+ Flying), plus the Spacecraft rule that it is an artifact creature with its printed P/T only at 8+ and a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
-- **(engine)** Station symbols (721) on keywords: an `8+ | Flying, vigilance, haste` line the permanent HAS only at 8+ charge counters, plus the Spacecraft rule that it is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it. Its 2+ activated ability is expressible with Ability.threshold today
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
-- **(engine)** Station (721): tapping another creature to add charge counters equal to its power, sorcery-speed, and the Spacecraft being an artifact creature with its printed P/T and the striation's keywords only at the threshold
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities, and nothing gates a Spacecraft becoming an artifact creature at N+; a counters-conditioned set_types static would approximate rule 721 rather than implement it
-- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (1+ begin-combat trigger) or a keyword (8+ Flying) only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T only at its highest station threshold (8+) and a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (loader _compile_threshold refuses others); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the packet notes forbid for striations; and nothing gates the Spacecraft becoming a 5/5 artifact creature at 8+ -- a counters-conditioned set_types static would be an invented approximation of rule 721 rather than the station mechanic
-- **(engine)** Station (721): tapping another creature to add charge counters equal to its power, sorcery-speed, and the Spacecraft being an artifact creature with its printed P/T and the striation's keywords and abilities only at the threshold
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities, and nothing gates a Spacecraft becoming an artifact creature at N+; a counters-conditioned set_types static would approximate rule 721 rather than implement it
-- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword pair (5+ Flying, hexproof) gated at 5+ charge counters, and the Spacecraft becoming a 4/6 artifact creature only at 5+ (721.2b), a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
-- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (3+ Flying) gated at 3+ charge counters, and the Spacecraft becoming an artifact creature only at 3+ (its dies trigger only fires as a creature) (721.2b), a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
-- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword pair (8+ Flying, vigilance) gated at 8+ charge counters, and the Spacecraft becoming an artifact creature only at 8+ (721.2b), a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
-- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (4+ Flying) and a triggered ability (8+ combat damage to an opponent) gated at their charge-counter numbers, and the Spacecraft becoming an artifact creature only at 4+ (721.2b), a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
-- **(engine)** Station symbols (721) on keywords and triggered abilities: a keyword (6+ Flying) and an attack trigger (6+ Picard Maneuver) gated at 6+ charge counters, and the Spacecraft becoming an artifact creature only at 6+ (721.2b), a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities; a printed keyword has no threshold, and nothing makes a Spacecraft an artifact creature at its number. The station activation itself is expressible (tap_permanents with `as` + add_counters power_of), so the card is only partly expressible
-- **(engine)** Station symbols (721) on triggered and static/keyword abilities: a `threshold: {counter: charge, at_least: N}` that makes the permanent HAVE a triggered ability (3+ 'whenever you cast an artifact spell' trigger), a keyword (12+ Flying) and a static self-buff (12+ '+1/+0 for each artifact you control') only at N+ charge counters, plus the Spacecraft rule that the permanent is an artifact creature with its printed P/T (0/8) only at its highest station threshold (12+) and a noncreature artifact below it
-  <br>Why the existing vocabulary won't do: Ability.threshold is accepted only on activated abilities (the packet notes: 'Activated abilities only'); a trigger `condition` or static `condition` on counters would leave the ability on the permanent, which the notes forbid for striations; and nothing gates the Spacecraft becoming a 0/8 artifact creature at 12+ -- a counters-conditioned set_types static would approximate rule 721 rather than implement station. The Station activation itself is expressible (tap_permanents with `as` + add_counters power_of), but the card is only partly expressible
-
-<details><summary>Cards waiting on this</summary>
-
-- **Exploration Broodship** (rank 1695) — `exploration_broodship`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
-  - 3+ | You may play an additional land on each of your turns.
-  - 8+ | Flying
-- **Uthros Research Craft** (rank 1881) — `uthros_research_craft`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)
-  - 3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.
-  - 12+ | Flying
-  - This Spacecraft gets +1/+0 for each artifact you control.
-- **Hearthhull, the Worldseed** (rank 3555) — `hearthhull_the_worldseed`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
-  - 8+ | Flying, vigilance, haste
-- **Inspirit, Flagship Vessel** (rank 3934) — `inspirit_flagship_vessel`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
-  - 1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
-  - 8+ | Flying
-- **Starship Enterprise** (rank 14262) — `starship_enterprise`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 16+.)
-  - 16+ | Flying
-  - Whenever Starship Enterprise deals combat damage to a player, draw that many cards.
-- **Shuttlecraft Galileo** (rank 17743) — `shuttlecraft_galileo`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
-  - 6+ | Flying
-  - Whenever Shuttlecraft Galileo attacks, up to seven target attacking creatures gain flying until end of turn.
-- **U.S.S. Prometheus, Prototype** (rank 17825) — `u_s_s_prometheus_prototype`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
-  - 4+ | Flying
-  - 8+ | Multivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.
-- **U.S.S. Enterprise-E, Sovereign** (rank 18084) — `u_s_s_enterprise_e_sovereign`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
-  - 8+ | Flying, vigilance
-- **U.S.S. Defiant, Tough Little Ship** (rank 18288) — `u_s_s_defiant_tough_little_ship`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 5+.)
-  - 5+ | Flying, hexproof
-- **U.S.S. Defiant, Mirror Migrant** (rank 18449) — `u_s_s_defiant_mirror_migrant`
-  - Station
-  - 8+ | Flying
-- **U.S.S. Stargazer, Here and There** (rank 19564) — `u_s_s_stargazer_here_and_there`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)
-  - 6+ | Flying
-- **U.S.S. Enterprise-C, Time-Tossed** (rank 19875) — `u_s_s_enterprise_c_time_tossed`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 3+.)
-  - 3+ | Flying
-- **U.S.S. Farragut, Bold Explorer** (rank 20642) — `u_s_s_farragut_bold_explorer`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)
-  - 7+ | Flying
-- **K'Vort-Class Raider** (rank 20898) — `k_vort_class_raider`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
-  - 4+ | Flying, menace, haste
-- **S.S. Botany Bay** (rank 22891) — `s_s_botany_bay`
-  - Station
-  - 8+ | Flying
-  - Whenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield.
-- **I.K.S. Negh'Var, Imperial Flagship** (rank 25829) — `i_k_s_negh_var_imperial_flagship`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 10+.)
-  - 10+ | Flying, vigilance
-- **K't'inga-Class Battle Cruiser** (rank 26806) — `k_t_inga_class_battle_cruiser`
-  - Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 4+.)
-  - 4+ | Flying
 
 </details>
 
@@ -1128,6 +1148,39 @@ Blocks **6** cards.
   - Whenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on Nev.
 - **Lattice Library** (rank 10607) — `lattice_library`
   - When this enchantment enters and whenever you cast your first spell with {X} in its mana cost each turn, create a 0/0 green and blue Fractal creature token. Put a number of +1/+1 counters on it equal to the number of study counters on this enchantment.
+
+</details>
+
+## assimilate
+
+Blocks **5** cards.
+
+- **(op)** an assimilate op (or a put_onto_battlefield rider) that puts the card onto the battlefield under your control with a +1/+1 counter and, permanently from the moment it enters, makes it an artifact creature with creature subtype Borg replacing ALL its other creature types, while keeping its other card types, supertypes, colours and printed power/toughness
+  <br>Why the existing vocabulary won't do: The targeting half is expressible (card_in_graveyard, count any + one_per_player, controller opponent, graveyard_arrival_this_turn [from_battlefield]) and put_onto_battlefield takes controller and counters. But the type change is not: animate without exact only adds types/subtypes so the old creature types stay; animate with exact replaces every card type too (an enchantment creature would lose Enchantment) and, as a creature animation, demands power/toughness because keep_pt is restricted to Vehicles; add_subtype only adds. Nothing removes creature subtypes alone, and none of these apply as the permanent enters
+- **(op)** An op (or a put_onto_battlefield option) that puts a chosen card onto the battlefield under your control with a +1/+1 counter and, as it enters and with no duration, makes it an artifact in addition to its other card types and sets its creature subtypes to exactly Borg (removing all other creature types while keeping its other card types, supertypes, colors, printed P/T and abilities)
+  <br>Why the existing vocabulary won't do: put_onto_battlefield covers the controller and the counter but cannot change types. add_subtype only adds Borg and does not remove the other creature types. animate without `exact` also only adds types/subtypes; animate with `exact` replaces the card types and colors wholesale (an Enchantment Creature would lose Enchantment, colors would need keep_colors) and is a creature animation requiring a base power/toughness, so it would overwrite the card's printed P/T. Nothing replaces only the creature-type subset of subtypes, and applying it after entry rather than as it enters is also subtly different.
+- **(op)** an assimilate op (or a put_onto_battlefield / reveal_until rider) that puts the card onto the battlefield under your control with a +1/+1 counter and, permanently from the moment it enters, makes it an artifact creature with creature subtype Borg replacing ALL its other creature types, while keeping its other card types, supertypes, colours and printed power/toughness
+  <br>Why the existing vocabulary won't do: reveal_until/put_onto_battlefield carry controller and counters, but nothing changes types: animate without exact only adds types/subtypes so the old creature types stay; animate with exact replaces every card type and needs a base P/T; add_subtype only adds Borg; set_creature_types is a static, not something applied to a card as it enters
+- **(op)** an assimilate op on a permanent already on the battlefield: gain control of target creature indefinitely, put a +1/+1 counter on it, and permanently make it an artifact creature whose creature subtypes are replaced by Borg alone, keeping its other card types, supertypes, colours and printed power/toughness; it must also record the assimilated object as linked to the source (so a later chapter can find 'the Borg assimilated with this Saga')
+  <br>Why the existing vocabulary won't do: Gaining control and adding a +1/+1 counter are expressible, but the type change is not: animate without exact only adds types so the old creature types stay; animate with exact replaces every card type and demands power/toughness (keep_pt is Vehicles-only); add_subtype only adds. Nothing removes creature subtypes alone
+- **(selector)** a selector for the object assimilated with this source (linked ability, 607.2), usable by chapter III to exile it and return it to the battlefield under its owner's control
+  <br>Why the existing vocabulary won't do: No selector refers to an object linked to the source by an earlier chapter's effect; choosing by type (e.g. a Borg you control) could pick the wrong object or one not assimilated by this Saga
+- **(op)** An op (or a put_onto_battlefield option) that puts the card exiled from the target opponent's library onto the battlefield under your control with a +1/+1 counter and, as it enters and with no duration, makes it an artifact in addition to its other card types and sets its creature subtypes to exactly Borg (removing all other creature types while keeping its other card types, supertypes, colors, printed P/T and abilities)
+  <br>Why the existing vocabulary won't do: reveal_until can exile from a library until a creature card, and put_onto_battlefield covers the controller and the counter, but nothing changes the types as it enters: add_subtype only adds Borg without removing other creature types, and animate either only adds types or (with exact) replaces card types/colors wholesale and overwrites printed P/T. Nothing replaces only the creature-type subset of subtypes.
+
+<details><summary>Cards waiting on this</summary>
+
+- **The Borg Queen** (rank 14480) — `the_borg_queen`
+  - Whenever The Borg Queen enters or attacks, target opponent exiles cards from the top of their library until they exile a creature card. Assimilate that card. They put the rest on the bottom in a random order. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+- **Assimilation Assessor** (rank 17353) — `assimilation_assessor`
+  - Whenever this creature attacks, assimilate a creature card exiled with it. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+- **Assimilate the Wounded** (rank 18963) — `assimilate_the_wounded`
+  - For each opponent, assimilate up to one target creature card from that player's graveyard that was put there from the battlefield this turn
+- **Gift of Perfection** (rank 20325) — `gift_of_perfection`
+  - Each opponent reveals cards from the top of their library until they reveal a creature card. Assimilate one of the creature cards revealed this way. Then each opponent puts the other cards they revealed this way on the bottom of their library in a random order
+- **The Best of Both Worlds** (rank 23443) — `the_best_of_both_worlds`
+  - I — Assimilate target nonartifact creature an opponent controls
+  - III — Exile the Borg assimilated with this Saga, then return it to the battlefield under its owner's control
 
 </details>
 
@@ -1538,6 +1591,28 @@ Blocks **3** cards.
   - III — Create a 1/1 white Halfling creature token for each Food you control.
 - **Field-Tested Frying Pan** (rank 6851) — `field_tested_frying_pan`
   - When this Equipment enters, create a Food token, then create a 1/1 white Halfling creature token and attach this Equipment to it.
+
+</details>
+
+## undaunted
+
+Blocks **3** cards.
+
+- **(value)** a card-level cost_reduction head that counts players rather than objects: {1} less for each opponent the caster has (e.g. {"opponents": "you"}, or a player_count head in cost_reduction_keys), read at pricing time, so a four-player pod discounts {3}
+  <br>Why the existing vocabulary won't do: cost_reduction_keys (amount, count, distinct_mana_values, energy_spent_this_turn, greatest_count, greatest_mana_value, total_mana_value, total_power) all count objects matched by a filter or a turn ledger; none counts players. `amount` is a flat number, so it would be right only at one pod size. The value leaf `player_count` exists in value_keys but cost_reduction cannot read an arbitrary value.
+- **(value)** a card-level cost_reduction head that counts players rather than objects: {1} less for each opponent the caster has (e.g. {"opponents": "you"}, or a player_count head in cost_reduction_keys), read at pricing time, so a four-player pod discounts {3}
+  <br>Why the existing vocabulary won't do: cost_reduction_keys (amount, count, distinct_mana_values, energy_spent_this_turn, greatest_count, greatest_mana_value, total_mana_value, total_power) all count objects matched by a filter or a turn ledger; none counts players. `amount` is a flat number, so it would be right only at one pod size. The value leaf `player_count` exists in value_keys but cost_reduction cannot read an arbitrary value. The rest of the card (return_to_hand over an up-to-two card_in_graveyard target, exiles_itself) is expressible.
+- **(op)** a one-shot 'next spell you cast this turn' discount (or undaunted grant) whose spell filter is a full spell selector: all-of card types ("artifact creature spell" = Artifact AND Creature) and a subtype ("Spacecraft spell"), with the discount equal to the number of opponents counted as the spell is cast
+  <br>Why the existing vocabulary won't do: next_spell_cost_reduction takes only `types`, matched as ANY of them (Artifact or Creature would discount any artifact or any creature spell), has no `subtypes` key so 'Spacecraft' cannot be named, and reads its amount at resolution rather than as undaunted at cast time; no undaunted keyword or grant exists in `keywords` or `static_effects`
+
+<details><summary>Cards waiting on this</summary>
+
+- **Curtains' Call** (rank 3405) — `curtains_call`
+  - Undaunted (This spell costs {1} less to cast for each opponent.)
+- **Seeds of Renewal** (rank 15147) — `seeds_of_renewal`
+  - Undaunted (This spell costs {1} less to cast for each opponent.)
+- **Võx, Child of the Collective** (rank 18237) — `vox_child_of_the_collective`
+  - When Võx enters and at the beginning of your first main phase, the next artifact creature spell and the next Spacecraft spell you cast this turn have undaunted. (They cost {1} less to cast for each opponent.)
 
 </details>
 
@@ -2069,6 +2144,24 @@ Blocks **2** cards.
 
 </details>
 
+## replicate
+
+Blocks **2** cards.
+
+- **(static_effect)** a static that grants replicate {2}{U} to spells you cast matching a spell filter (types: ["Artifact"]): an additional cost of {2}{U} payable any number of times as the spell is cast, and on cast a trigger copies the spell once per payment, with each copy of a permanent spell resolving into a token
+  <br>Why the existing vocabulary won't do: No replicate exists anywhere in the reference: card_level_cost_keys has additional_repeatable and multikicker, but those are a card's own printed costs and cannot be granted to other spells; no static effect grants an additional or repeatable cost to spells (grant_evoke, grant_warp, grant_blitz, grant_miracle, granted_alternative_cost and cast_gains_keywords cover other mechanics); a spell_cast trigger with a may-pay and copy_spell would move the payment from casting to resolution of a trigger, and nothing makes a copied artifact spell become a token
+- **(static_effect)** a static that grants replicate to spells you cast matching a spell filter (subtypes: ["Saga"]), with the replicate cost equal to that spell's own mana cost: an additional cost payable any number of times on cast, and on cast a trigger copies the spell once per payment, with copies of permanent spells (Sagas) resolving into tokens
+  <br>Why the existing vocabulary won't do: No replicate exists anywhere in the reference: card_level_cost_keys has additional_repeatable and multikicker, but those are a card's own printed costs and cannot be granted to other spells; no static effect grants an additional or repeatable cost to spells (grant_warp, grant_miracle, granted_alternative_cost and cast_gains_keywords cover other mechanics); copy_spell copies a spell but nothing ties it to a count of cost payments, and nothing makes a copied permanent spell become a token
+
+<details><summary>Cards waiting on this</summary>
+
+- **Ian Chesterton** (rank 12791) — `ian_chesterton`
+  - Science Teacher — Each Saga spell you cast has replicate. The replicate cost is equal to its mana cost
+- **Hugh, First of Many** (rank 15448) — `hugh_first_of_many`
+  - Artifact spells you cast have replicate {2}{U}
+
+</details>
+
 ## reveal-until-rest-to-graveyard
 
 Blocks **2** cards.
@@ -2289,24 +2382,6 @@ Blocks **2** cards.
 - **Obscuring Aether** (rank 10947) — `obscuring_aether`
   - Face-down creature spells you cast cost {1} less to cast.
   - {1}{G}: Turn this enchantment face down. (It becomes a 2/2 creature.)
-
-</details>
-
-## undaunted
-
-Blocks **2** cards.
-
-- **(value)** a card-level cost_reduction head that counts players rather than objects: {1} less for each opponent the caster has (e.g. {"opponents": "you"}, or a player_count head in cost_reduction_keys), read at pricing time, so a four-player pod discounts {3}
-  <br>Why the existing vocabulary won't do: cost_reduction_keys (amount, count, distinct_mana_values, energy_spent_this_turn, greatest_count, greatest_mana_value, total_mana_value, total_power) all count objects matched by a filter or a turn ledger; none counts players. `amount` is a flat number, so it would be right only at one pod size. The value leaf `player_count` exists in value_keys but cost_reduction cannot read an arbitrary value.
-- **(value)** a card-level cost_reduction head that counts players rather than objects: {1} less for each opponent the caster has (e.g. {"opponents": "you"}, or a player_count head in cost_reduction_keys), read at pricing time, so a four-player pod discounts {3}
-  <br>Why the existing vocabulary won't do: cost_reduction_keys (amount, count, distinct_mana_values, energy_spent_this_turn, greatest_count, greatest_mana_value, total_mana_value, total_power) all count objects matched by a filter or a turn ledger; none counts players. `amount` is a flat number, so it would be right only at one pod size. The value leaf `player_count` exists in value_keys but cost_reduction cannot read an arbitrary value. The rest of the card (return_to_hand over an up-to-two card_in_graveyard target, exiles_itself) is expressible.
-
-<details><summary>Cards waiting on this</summary>
-
-- **Curtains' Call** (rank 3405) — `curtains_call`
-  - Undaunted (This spell costs {1} less to cast for each opponent.)
-- **Seeds of Renewal** (rank 15147) — `seeds_of_renewal`
-  - Undaunted (This spell costs {1} less to cast for each opponent.)
 
 </details>
 
@@ -2916,6 +2991,20 @@ Blocks **1** card.
 
 - **Twins of Discord** (rank 6438) — `twins_of_discord`
   - Each other colorless creature you control has bloodthirst 2
+
+</details>
+
+## cant-activate-loyalty-abilities
+
+Blocks **1** card.
+
+- **(static_effect)** a player-wide static (affects_player: "any") that forbids activating loyalty abilities (606.3: activated abilities with a loyalty symbol in their cost) of planeswalkers, leaving every other activated ability of those permanents -- mana abilities and abilities granted to an animated planeswalker, for instance -- activatable; e.g. an `affects_abilities: {"loyalty": true}` class honoured by `cant_activate_abilities`
+  <br>Why the existing vocabulary won't do: `cant_activate_abilities` with `affects: {"types": ["Planeswalker"]}` is the closest, but `player_cant_activate` checks only the permanent filter and blocks every activated ability of a matching object; `affects_abilities` is not read by that static and ABILITY_CLASS_KEYS has no loyalty class (only equip, boast, any, non_mana), so the result would be a strictly stronger lock than the printed card
+
+<details><summary>Cards waiting on this</summary>
+
+- **The Immortal Sun** (rank 2567) — `the_immortal_sun`
+  - Players can't activate planeswalkers' loyalty abilities.
 
 </details>
 
@@ -6824,20 +6913,6 @@ Blocks **1** card.
 
 </details>
 
-## replicate
-
-Blocks **1** card.
-
-- **(static_effect)** a static that grants replicate to spells you cast matching a spell filter (subtypes: ["Saga"]), with the replicate cost equal to that spell's own mana cost: an additional cost payable any number of times on cast, and on cast a trigger copies the spell once per payment, with copies of permanent spells (Sagas) resolving into tokens
-  <br>Why the existing vocabulary won't do: No replicate exists anywhere in the reference: card_level_cost_keys has additional_repeatable and multikicker, but those are a card's own printed costs and cannot be granted to other spells; no static effect grants an additional or repeatable cost to spells (grant_warp, grant_miracle, granted_alternative_cost and cast_gains_keywords cover other mechanics); copy_spell copies a spell but nothing ties it to a count of cost payments, and nothing makes a copied permanent spell become a token
-
-<details><summary>Cards waiting on this</summary>
-
-- **Ian Chesterton** (rank 12791) — `ian_chesterton`
-  - Science Teacher — Each Saga spell you cast has replicate. The replicate cost is equal to its mana cost
-
-</details>
-
 ## retrace
 
 Blocks **1** card.
@@ -6921,6 +6996,20 @@ Blocks **1** card.
 
 - **Gandalf, Westward Voyager** (rank 12729) — `gandalf_westward_voyager`
   - Whenever you cast a spell with mana value 5 or greater, each opponent reveals the top card of their library. If any of those cards shares a card type with that spell, copy that spell, you may choose new targets for the copy, and each opponent draws a card. Otherwise, you draw a card
+
+</details>
+
+## reveal-until-choose-one-across-players
+
+Blocks **1** card.
+
+- **(op)** each opponent reveals from the top of their own library until a creature card; the caster then chooses ONE of all the creature cards revealed across every opponent to assimilate, and every other revealed card (including the unchosen creature cards) goes to its owner's library bottom in a random order
+  <br>Why the existing vocabulary won't do: reveal_until wrapped in for_each_player resolves each player's reveal independently with its own destination, so it would put a creature from every opponent onto the battlefield instead of one chosen among all of them, and the unchosen creatures would not go to the bottom
+
+<details><summary>Cards waiting on this</summary>
+
+- **Gift of Perfection** (rank 20325) — `gift_of_perfection`
+  - Each opponent reveals cards from the top of their library until they reveal a creature card. Assimilate one of the creature cards revealed this way. Then each opponent puts the other cards they revealed this way on the bottom of their library in a random order
 
 </details>
 

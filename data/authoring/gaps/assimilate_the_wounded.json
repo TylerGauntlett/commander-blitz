@@ -1,0 +1,16 @@
+{
+  "card_id": "assimilate_the_wounded",
+  "name": "Assimilate the Wounded",
+  "oracle_text": "For each opponent, assimilate up to one target creature card from that player's graveyard that was put there from the battlefield this turn. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)",
+  "blocked_sentences": [
+    "For each opponent, assimilate up to one target creature card from that player's graveyard that was put there from the battlefield this turn"
+  ],
+  "needs": [{
+    "capability": "assimilate",
+    "kind": "op",
+    "what": "an assimilate op (or a put_onto_battlefield rider) that puts the card onto the battlefield under your control with a +1/+1 counter and, permanently from the moment it enters, makes it an artifact creature with creature subtype Borg replacing ALL its other creature types, while keeping its other card types, supertypes, colours and printed power/toughness",
+    "why_existing_wont_do": "The targeting half is expressible (card_in_graveyard, count any + one_per_player, controller opponent, graveyard_arrival_this_turn [from_battlefield]) and put_onto_battlefield takes controller and counters. But the type change is not: animate without exact only adds types/subtypes so the old creature types stay; animate with exact replaces every card type too (an enchantment creature would lose Enchantment) and, as a creature animation, demands power/toughness because keep_pt is restricted to Vehicles; add_subtype only adds. Nothing removes creature subtypes alone, and none of these apply as the permanent enters"
+  }],
+  "closest_existing": ["put_onto_battlefield", "animate", "add_subtype"],
+  "confidence": "high"
+}

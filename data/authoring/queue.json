@@ -7316,8 +7316,8 @@
       "name": "Ambulatory Reactor",
       "reason": "",
       "scryfall_id": "9a81140d-9279-4ca5-be68-ec990cf541a6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ambuscade": {
@@ -9996,8 +9996,8 @@
       "name": "Antagonist Incorporator",
       "reason": "",
       "scryfall_id": "63918e59-0c03-4d98-9216-e58ee157b7ea",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Antagonize": {
@@ -15496,8 +15496,8 @@
       "name": "Assembly Specialist",
       "reason": "",
       "scryfall_id": "a4d339a5-198c-49bd-845e-2632476746e0",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Assembly-Worker": {
@@ -15542,9 +15542,9 @@
     },
     "Assimilate the Wounded": {
       "edhrec_rank": 18963,
-      "gate": null,
+      "gate": "template",
       "name": "Assimilate the Wounded",
-      "reason": "",
+      "reason": "no template for: For each opponent, assimilate up to one target creature card from that player's graveyard ",
       "scryfall_id": "16cb0526-7623-4d02-97d4-b87021d5efc4",
       "source": "",
       "status": "pending",
@@ -15562,9 +15562,9 @@
     },
     "Assimilation Assessor": {
       "edhrec_rank": 17353,
-      "gate": null,
+      "gate": "template",
       "name": "Assimilation Assessor",
-      "reason": "",
+      "reason": "no template for: When this creature enters, exile target opponent's graveyard",
       "scryfall_id": "0d1f1428-a912-4c42-a0bc-4e4cb5bdd1b1",
       "source": "",
       "status": "pending",
@@ -22236,8 +22236,8 @@
       "name": "Battle of Wolf 359",
       "reason": "",
       "scryfall_id": "140808f4-ab95-40cf-86ff-151927105628",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Battle-Mad Ronin": {
@@ -32066,8 +32066,8 @@
       "name": "Borg Incursion",
       "reason": "",
       "scryfall_id": "2b7eed2d-8baa-4be2-a392-e218baaedd50",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Borg Queen, Perfection Manifest": {
@@ -32082,9 +32082,9 @@
     },
     "Borg Scout Sphere": {
       "edhrec_rank": 14887,
-      "gate": null,
+      "gate": "template",
       "name": "Borg Scout Sphere",
-      "reason": "",
+      "reason": "no template for: When this Spacecraft enters, draw a card",
       "scryfall_id": "0813b13e-06a3-403b-ac00-6d6edd74935d",
       "source": "",
       "status": "pending",
@@ -48072,9 +48072,9 @@
     },
     "Class-4 Tactical Cube": {
       "edhrec_rank": 15872,
-      "gate": null,
+      "gate": "template",
       "name": "Class-4 Tactical Cube",
-      "reason": "",
+      "reason": "no template for: When this Spacecraft enters, create two 1/1 colorless Borg artifact creature tokens",
       "scryfall_id": "363d63ce-a9a8-46bf-b5e4-837aa10efca8",
       "source": "",
       "status": "pending",
@@ -49696,8 +49696,8 @@
       "name": "Co-Option Adjutant",
       "reason": "",
       "scryfall_id": "2c66865d-86f0-4ef7-8b08-4a463a2fedae",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Coal Golem": {
@@ -50616,8 +50616,8 @@
       "name": "Collective Override",
       "reason": "",
       "scryfall_id": "a16b9be3-5c17-4f63-9355-8fec2ce803e1",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Collective Resistance": {
@@ -51286,8 +51286,8 @@
       "name": "Command Subadjunct",
       "reason": "",
       "scryfall_id": "853bf74d-0b61-43df-9018-0b40b624a9d1",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Command Tower // Command Tower": {
@@ -52616,8 +52616,8 @@
       "name": "Conquest Mission",
       "reason": "",
       "scryfall_id": "be8d8f65-211e-47d7-973c-f44537b43826",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Conscripted Infantry": {
@@ -66656,8 +66656,8 @@
       "name": "Deliver from Chaos",
       "reason": "",
       "scryfall_id": "2f5b9460-53e8-4a1e-b635-8e6299fa4ae5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Delivery Moogle": {
@@ -83776,8 +83776,8 @@
       "name": "Emergency Regeneration",
       "reason": "",
       "scryfall_id": "2a1b8fcc-df68-4bd1-b2d9-5a41155fbf6e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Emergency Weld": {
@@ -90126,8 +90126,8 @@
       "name": "Extraction Integrant",
       "reason": "",
       "scryfall_id": "957b8417-aad1-4e3c-9908-de155d02333e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Extraction Specialist": {
@@ -110422,9 +110422,9 @@
     },
     "Gift of Perfection": {
       "edhrec_rank": 20325,
-      "gate": null,
+      "gate": "template",
       "name": "Gift of Perfection",
-      "reason": "",
+      "reason": "no template for: Each opponent reveals cards from the top of their library until they reveal a creature car",
       "scryfall_id": "7589eda0-0a0b-4372-9cee-ea379d6a6f61",
       "source": "",
       "status": "pending",
@@ -129892,12 +129892,12 @@
     },
     "Hive Mind Coprocessor": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Hive Mind Coprocessor",
-      "reason": "no template for: Artifact creatures you control have \"Whenever this creature deals combat damage to a playe",
+      "reason": "",
       "scryfall_id": "a4734c59-ff41-47ac-bbb4-c8c3bf052fe6",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Hive Stirrings": {
@@ -132522,9 +132522,9 @@
     },
     "Hugh, First of Many": {
       "edhrec_rank": 15448,
-      "gate": null,
+      "gate": "template",
       "name": "Hugh, First of Many",
-      "reason": "",
+      "reason": "no template for: Artifact spells you cast have replicate {2}{U}",
       "scryfall_id": "4c4fd011-47a0-4f8e-a1c1-5e9a1568b0bc",
       "source": "",
       "status": "pending",
@@ -145146,8 +145146,8 @@
       "name": "Join the Collective",
       "reason": "",
       "scryfall_id": "2f601ac1-92e3-46dd-b9d8-dfb4a7f7eb81",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Join the Dance": {
@@ -146296,8 +146296,8 @@
       "name": "Jurati, Cordial Queen",
       "reason": "",
       "scryfall_id": "8983cc30-d377-4c02-bc53-74e84b41513c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Juri, Master of the Revue": {
@@ -162456,8 +162456,8 @@
       "name": "Locutus of Borg",
       "reason": "",
       "scryfall_id": "1b2e5971-d31c-4f6d-9bee-4b13a402e798",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Locutus, the One Who Speaks": {
@@ -162466,8 +162466,8 @@
       "name": "Locutus, the One Who Speaks",
       "reason": "",
       "scryfall_id": "15387ef2-c761-4906-8909-4cf7dddefd9b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Lodestone Bauble": {
@@ -171566,8 +171566,8 @@
       "name": "Maturation Chamber",
       "reason": "",
       "scryfall_id": "541f6458-1d63-49c7-91a5-b4b3dcf80da3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Matzalantli, the Great Door // The Core": {
@@ -181572,12 +181572,12 @@
     },
     "Morphic Pool": {
       "edhrec_rank": 139,
-      "gate": "template",
+      "gate": null,
       "name": "Morphic Pool",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "48e40927-dd87-42ed-b805-0ae8ba81f5fb",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Morphling": {
@@ -195126,8 +195126,8 @@
       "name": "One, Borg Evolved",
       "reason": "",
       "scryfall_id": "16bde88c-6e7a-4149-9893-c767a763af9c",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "One-Eyed Scarecrow": {
@@ -195726,8 +195726,8 @@
       "name": "Optimization Annex",
       "reason": "",
       "scryfall_id": "68024cc0-7728-470f-86d3-3440724717f3",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Optimus Prime, Hero // Optimus Prime, Autobot Leader": {
@@ -214082,9 +214082,9 @@
     },
     "Queen's Diamond": {
       "edhrec_rank": 16033,
-      "gate": null,
+      "gate": "template",
       "name": "Queen's Diamond",
-      "reason": "",
+      "reason": "no template for: {T}: Choose a color. Add one mana of that color for each charge counter on . Spend this ma",
       "scryfall_id": "18367692-469a-496a-9dbc-bf4adfcdb85c",
       "source": "",
       "status": "pending",
@@ -220596,8 +220596,8 @@
       "name": "Reclamation Specialist",
       "reason": "",
       "scryfall_id": "7a7a48bb-5a47-4210-bb98-ef9208942303",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Reclusive Artificer": {
@@ -220696,8 +220696,8 @@
       "name": "Reconnaissance Partition",
       "reason": "",
       "scryfall_id": "0d62b5d1-b22c-4919-8b3e-19aa3b42e521",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Reconstruct History": {
@@ -269686,8 +269686,8 @@
       "name": "Stratagem Emulator",
       "reason": "",
       "scryfall_id": "6694fd8e-247e-4803-baf7-5fff25824244",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Strategic Betrayal": {
@@ -273466,8 +273466,8 @@
       "name": "Supplementation Node",
       "reason": "",
       "scryfall_id": "2aaab414-d080-4998-8800-6b03dc93071f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Supply // Demand": {
@@ -280966,8 +280966,8 @@
       "name": "Tenacious Drone",
       "reason": "",
       "scryfall_id": "206ae042-09af-4fc1-8441-69cecdd087de",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tenacious Hunter": {
@@ -283172,9 +283172,9 @@
     },
     "The Best of Both Worlds": {
       "edhrec_rank": 23443,
-      "gate": null,
+      "gate": "template",
       "name": "The Best of Both Worlds",
-      "reason": "",
+      "reason": "no template for: I — Assimilate target nonartifact creature an opponent controls",
       "scryfall_id": "3fb0d788-8e6a-4109-bd0a-d245866a6dcb",
       "source": "",
       "status": "pending",
@@ -283292,9 +283292,9 @@
     },
     "The Borg Queen": {
       "edhrec_rank": 14480,
-      "gate": null,
+      "gate": "template",
       "name": "The Borg Queen",
-      "reason": "",
+      "reason": "no template for: Artifact creatures you control get +2/+2",
       "scryfall_id": "8ed939ba-bf8d-4a68-ae9f-f8ca4eb301ab",
       "source": "",
       "status": "pending",
@@ -294862,9 +294862,9 @@
     },
     "Transwarp Hub": {
       "edhrec_rank": 18964,
-      "gate": null,
+      "gate": "template",
       "name": "Transwarp Hub",
-      "reason": "",
+      "reason": "no template for: When this Spacecraft enters, mill five cards. You may put up to two artifact cards from am",
       "scryfall_id": "43a7eb3f-5d46-4fd9-8548-684cb90a8ac6",
       "source": "",
       "status": "pending",
@@ -298872,9 +298872,9 @@
     },
     "Type-03 Borg Vessel": {
       "edhrec_rank": 13417,
-      "gate": null,
+      "gate": "template",
       "name": "Type-03 Borg Vessel",
-      "reason": "",
+      "reason": "no template for: Artifact spells you cast cost {1} less to cast",
       "scryfall_id": "9e70cf0a-82c9-4fa7-b422-dac6a913c63a",
       "source": "",
       "status": "pending",
@@ -302662,12 +302662,12 @@
     },
     "Unwinding Clock": {
       "edhrec_rank": 544,
-      "gate": "template",
+      "gate": null,
       "name": "Unwinding Clock",
-      "reason": "no template for: Untap all artifacts you control during each other player's untap step",
+      "reason": "",
       "scryfall_id": "2cb86d65-15c3-4169-9716-c8394ede4f65",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Unworthy Dead": {
@@ -312442,9 +312442,9 @@
     },
     "Võx, Child of the Collective": {
       "edhrec_rank": 18237,
-      "gate": null,
+      "gate": "template",
       "name": "Võx, Child of the Collective",
-      "reason": "",
+      "reason": "no template for: When Võx enters and at the beginning of your first main phase, the next artifact creature ",
       "scryfall_id": "46f7a693-8b99-49e9-866e-01ddb5b54f3e",
       "source": "",
       "status": "pending",
