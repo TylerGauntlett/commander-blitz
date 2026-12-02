@@ -236855,6 +236855,42 @@
       ]
     },
     {
+      "color_identity": [
+        "R"
+      ],
+      "colors": [
+        "R"
+      ],
+      "cost_reduction": {
+        "opponents_attacked_this_turn": "you"
+      },
+      "id": "own_the_day",
+      "mana_cost": "{4}{R}{R}",
+      "name": "Own the Day",
+      "oracle_text": "Battlefront — This spell costs {1} less to cast for each opponent you attacked this turn.\nUntap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+      "source": "auto",
+      "spell_effects": [
+        {
+          "objects": {
+            "attacked_this_turn": true,
+            "count": "all",
+            "types": [
+              "Creature"
+            ],
+            "zone": "battlefield"
+          },
+          "op": "untap"
+        },
+        {
+          "extra_main": true,
+          "op": "extra_combat"
+        }
+      ],
+      "types": [
+        "Sorcery"
+      ]
+    },
+    {
       "abilities": [
         {
           "affects": {
@@ -382648,6 +382684,125 @@
       "toughness": 4,
       "types": [
         "Creature"
+      ]
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "colors": [
+        "R"
+      ],
+      "id": "world_at_war",
+      "mana_cost": "{3}{R}{R}",
+      "name": "World at War",
+      "oracle_text": "After the second main phase this turn, there's an additional combat phase followed by an additional main phase. At the beginning of that combat, untap all creatures that attacked this turn.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+      "rebound": true,
+      "source": "auto",
+      "spell_effects": [
+        {
+          "condition": {
+            "all": [
+              {
+                "step_is": "postcombat_main"
+              },
+              {
+                "cmp": "==",
+                "left": {
+                  "combats_this_turn": true
+                },
+                "right": {
+                  "const": 1
+                }
+              }
+            ]
+          },
+          "else": [
+            {
+              "condition": {
+                "cmp": "==",
+                "left": {
+                  "combats_this_turn": true
+                },
+                "right": {
+                  "const": 0
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "duration": "once_this_turn",
+                  "effects": [
+                    {
+                      "extra_main": true,
+                      "op": "extra_combat"
+                    },
+                    {
+                      "duration": "once_this_turn",
+                      "effects": [
+                        {
+                          "objects": {
+                            "attacked_this_turn": true,
+                            "count": "all",
+                            "types": [
+                              "Creature"
+                            ],
+                            "zone": "battlefield"
+                          },
+                          "op": "untap"
+                        }
+                      ],
+                      "op": "delayed_trigger",
+                      "text": "At the beginning of that combat, untap all creatures that attacked this turn.",
+                      "trigger": {
+                        "controller": "you",
+                        "event": "begin_combat"
+                      }
+                    }
+                  ],
+                  "op": "delayed_trigger",
+                  "text": "After the second main phase this turn, there's an additional combat phase followed by an additional main phase.",
+                  "trigger": {
+                    "controller": "you",
+                    "event": "postcombat_main"
+                  }
+                }
+              ]
+            }
+          ],
+          "op": "if",
+          "then": [
+            {
+              "extra_main": true,
+              "op": "extra_combat"
+            },
+            {
+              "duration": "once_this_turn",
+              "effects": [
+                {
+                  "objects": {
+                    "attacked_this_turn": true,
+                    "count": "all",
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "op": "untap"
+                }
+              ],
+              "op": "delayed_trigger",
+              "text": "At the beginning of that combat, untap all creatures that attacked this turn.",
+              "trigger": {
+                "controller": "you",
+                "event": "begin_combat"
+              }
+            }
+          ]
+        }
+      ],
+      "types": [
+        "Sorcery"
       ]
     },
     {

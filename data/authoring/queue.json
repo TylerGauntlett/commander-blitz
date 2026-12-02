@@ -198682,12 +198682,12 @@
     },
     "Own the Day": {
       "edhrec_rank": 24500,
-      "gate": "template",
+      "gate": null,
       "name": "Own the Day",
-      "reason": "no template for: Battlefront — This spell costs {1} less to cast for each opponent you attacked this turn",
+      "reason": "",
       "scryfall_id": "558edfb8-eaf1-4d8e-927c-85a43d2a01d7",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Ox Drover": {
@@ -322792,12 +322792,12 @@
     },
     "World at War": {
       "edhrec_rank": 3318,
-      "gate": "template",
+      "gate": null,
       "name": "World at War",
-      "reason": "no template for: After the second main phase this turn, there's an additional combat phase followed by an a",
+      "reason": "",
       "scryfall_id": "3218cd98-dca0-4d42-aa7d-176142386f71",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "World-Weary": {
