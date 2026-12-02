@@ -4228,3 +4228,24 @@ class TestTheTribbleIsAWhiteOneOneThatCantBlock:
         assert list(token.subtypes) == ["Tribble"]
         assert not token.keywords
         assert [a.static.get("effect") for a in token.abilities] == ["cant_block"]
+
+
+class TestTheBorgIsAColorlessArtifactOneOne:
+    """Borg Incursion, Conquest Mission, Locutus of Borg and the rest of We Are
+    the Borg: *"create a **1/1 colorless Borg artifact creature** token."*
+
+    The near misses are `construct_1_1_c_artifact` and `servo_1_1_c`, the right
+    body with the wrong subtype; assimilation reads Borg as a creature type.
+    """
+
+    def test_it_is_a_one_one_colorless_borg_artifact(self, pool):
+        token = pool.get("borg_1_1_c_artifact")
+        assert token is not None and token.is_token and token.is_creature
+        assert (token.power, token.toughness) == (1, 1)
+        assert not token.colors
+        assert "Artifact" in token.types
+        assert list(token.subtypes) == ["Borg"]
+        assert not token.keywords and not token.abilities
+
+    def test_the_construct_is_still_a_separate_token(self, pool):
+        assert list(pool.get("construct_1_1_c_artifact").subtypes) == ["Construct"]

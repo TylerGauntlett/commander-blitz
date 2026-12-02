@@ -921,6 +921,23 @@
       ]
     },
     {
+      "id": "borg_1_1_c_artifact",
+      "name": "Borg Token",
+      "oracle_text": "1/1 colorless Borg artifact creature token.",
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Borg"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "colors": [],
+      "color_identity": [],
+      "is_token": true
+    },
+    {
       "id": "construct_1_1_c_artifact",
       "name": "Construct Token",
       "oracle_text": "1/1 colorless Construct artifact creature token.",
