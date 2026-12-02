@@ -697,6 +697,13 @@
     },
     "zone": "battlefield"
   },
+  "amanda_grayson_logic_s_link": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "amateur_hero": {
     "life": {
       "0": 42
@@ -2060,6 +2067,11 @@
       "0": 2
     },
     "zone": "graveyard"
+  },
+  "balance_of_terror": {
+    "battlefield_count": 33,
+    "opponent_battlefield_count": 5,
+    "zone": "battlefield"
   },
   "baldin_century_herdmaster": {
     "battlefield_count": 33,
@@ -4019,6 +4031,16 @@
     },
     "zone": "battlefield"
   },
+  "captain_kirk_boldly_going": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 2
+    },
+    "library_size": {
+      "0": 39
+    },
+    "zone": "battlefield"
+  },
   "captain_lannery_storm": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -4638,6 +4660,10 @@
     },
     "zone": "graveyard"
   },
+  "chief_kyle_transporter_tech": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "chief_miles_o_brien": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -4683,6 +4709,17 @@
     "zone": "battlefield"
   },
   "choked_estuary": {
+    "zone": "battlefield"
+  },
+  "christine_chapel_combat_medic": {
+    "battlefield_count": 33,
+    "counters": {
+      "amount": 2,
+      "kind": "+1/+1"
+    },
+    "life": {
+      "0": 45
+    },
     "zone": "battlefield"
   },
   "chromanticore": {
@@ -5030,6 +5067,13 @@
   "coin_of_fate": {
     "zone": "battlefield"
   },
+  "cold_blooded_crew": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "cold_eyed_selkie": {
     "battlefield_count": 33,
     "hand_size": {
@@ -5181,6 +5225,13 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "command_chair": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "commander_s_insight": {
     "zone": "graveyard"
   },
@@ -5197,6 +5248,12 @@
       "1": 1
     },
     "opponent_battlefield_count": 6,
+    "zone": "battlefield"
+  },
+  "commander_spock": {
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "commander_william_riker": {
@@ -7870,6 +7927,18 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "echo_of_eons": {
+    "graveyard_size": {
+      "0": 1
+    },
+    "hand_size": {
+      "0": 7
+    },
+    "library_size": {
+      "0": 36
+    },
+    "zone": "graveyard"
+  },
   "echo_perceptive_prodigy": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -9916,6 +9985,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "fleet_captain_christopher_pike": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "fleet_swallower": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -10956,6 +11029,10 @@
     "zone": "battlefield"
   },
   "giant_solifuge": {
+    "zone": "battlefield"
+  },
+  "giant_space_amoeba": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "giant_spectacle": {
@@ -14051,6 +14128,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "janice_rand_essential_aide": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "jarad_golgari_lich_lord": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -14097,6 +14178,13 @@
     "life": {
       "0": 44
     }
+  },
+  "jefferies_tube": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
   },
   "jegantha_the_wellspring": {
     "zone": "battlefield"
@@ -15688,6 +15776,17 @@
     "opponent_battlefield_count": 6,
     "zone": "battlefield"
   },
+  "lieutenant_hikaru_sulu": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
+  "lieutenant_nyota_uhura": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "life_from_the_loam": {
     "graveyard_size": {
       "0": 3
@@ -16371,6 +16470,13 @@
   },
   "m_baku_jabari_chieftain": {
     "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "m_ress_crew_coordinator": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "maccready_lamplight_mayor": {
@@ -17136,6 +17242,20 @@
     "battlefield_count": 33,
     "hand_size": {
       "0": 1
+    },
+    "zone": "battlefield"
+  },
+  "mccoy_not_a_bricklayer": {
+    "battlefield_count": 33,
+    "counters": {
+      "amount": 1,
+      "kind": "+1/+1"
+    },
+    "granted": {
+      "count": 3,
+      "keywords": [
+        "lifelink"
+      ]
     },
     "zone": "battlefield"
   },
@@ -20409,6 +20529,13 @@
     },
     "zone": "battlefield"
   },
+  "planet_killer": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "planetary_annihilation": {
     "battlefield_count": 6,
     "graveyard_size": {
@@ -23073,6 +23200,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "sam_kirk_xenoanthropologist": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "sanctuary_cat": {
     "zone": "battlefield"
   },
@@ -23552,6 +23683,10 @@
     "zone": "graveyard"
   },
   "sea_gate_stormcaller": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "sea_of_clouds": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -26857,6 +26992,10 @@
     },
     "zone": "battlefield"
   },
+  "syndicate_liquidators": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "synth_eradicator": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -29216,6 +29355,10 @@
     "zone": "battlefield"
   },
   "triarch_stalker": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "tribble_cluster": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },

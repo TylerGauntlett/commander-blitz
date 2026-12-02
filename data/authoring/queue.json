@@ -7082,12 +7082,12 @@
     },
     "Amanda Grayson, Logic's Link": {
       "edhrec_rank": 22607,
-      "gate": "template",
+      "gate": null,
       "name": "Amanda Grayson, Logic's Link",
-      "reason": "no template for: Affinity for Vulcans",
+      "reason": "",
       "scryfall_id": "2cf064eb-7d6c-4961-962b-3d7e68f8e73e",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Amarant Coral": {
@@ -19412,12 +19412,12 @@
     },
     "Balance of Terror": {
       "edhrec_rank": 22478,
-      "gate": "template",
+      "gate": null,
       "name": "Balance of Terror",
-      "reason": "no template for: I — Destroy up to one other target artifact or enchantment",
+      "reason": "",
       "scryfall_id": "2fc3e03e-29bd-4d69-b1c1-438183f39eb5",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Balancing Act": {
@@ -39852,12 +39852,12 @@
     },
     "Captain Kirk, Boldly Going": {
       "edhrec_rank": 31433,
-      "gate": "template",
+      "gate": null,
       "name": "Captain Kirk, Boldly Going",
-      "reason": "no template for: Spacecraft creatures you control get +3/+3",
+      "reason": "",
       "scryfall_id": "6b5d9bd2-cc78-4c30-b6ee-65b76c60a588",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Captain Lannery Storm": {
@@ -45772,12 +45772,12 @@
     },
     "Chief Kyle, Transporter Tech": {
       "edhrec_rank": 21525,
-      "gate": "template",
+      "gate": null,
       "name": "Chief Kyle, Transporter Tech",
-      "reason": "no template for: Landfall — Whenever a land you control enters, exile up to one other target creature you c",
+      "reason": "",
       "scryfall_id": "7a310a62-836b-4ed9-99b1-a09c9079ab43",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chief Magistrate of Mercadia": {
@@ -46632,12 +46632,12 @@
     },
     "Christine Chapel, Combat Medic": {
       "edhrec_rank": 31492,
-      "gate": "template",
+      "gate": null,
       "name": "Christine Chapel, Combat Medic",
-      "reason": "no template for: Strange new worlds — When Christine Chapel enters, you gain life equal to the number of di",
+      "reason": "",
       "scryfall_id": "65a688e8-6427-4997-8712-46a4ff43d47b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Chromanticore": {
@@ -50402,12 +50402,12 @@
     },
     "Cold-Blooded Crew": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Cold-Blooded Crew",
-      "reason": "no template for: When this creature enters, put two +1/+1 counters on target creature",
+      "reason": "",
       "scryfall_id": "4f2d1830-baea-4735-b029-cb8c0b538d83",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Cold-Eyed Selkie": {
@@ -51262,12 +51262,12 @@
     },
     "Command Chair": {
       "edhrec_rank": 22740,
-      "gate": "template",
+      "gate": null,
       "name": "Command Chair",
-      "reason": "proxy simplified it: mana clause read loosely: 'three mana of any one color'; mana clause read loosel",
+      "reason": "",
       "scryfall_id": "20a04275-384b-403f-b2a3-a999341259fd",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Command Decision": {
@@ -51412,12 +51412,12 @@
     },
     "Commander Spock": {
       "edhrec_rank": 19483,
-      "gate": "template",
+      "gate": null,
       "name": "Commander Spock",
-      "reason": "no template for: Strange new worlds — Whenever enters or attacks, reveal the top card of your library. You ",
+      "reason": "",
       "scryfall_id": "cf114392-a38d-4117-aa41-911d6dc1051b",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Commander William Riker": {
@@ -80022,12 +80022,12 @@
     },
     "Echo of Eons": {
       "edhrec_rank": 2656,
-      "gate": "template",
+      "gate": null,
       "name": "Echo of Eons",
-      "reason": "no template for: Each player shuffles their hand and graveyard into their library, then draws seven cards",
+      "reason": "",
       "scryfall_id": "eabe1af2-d26e-4086-a71d-f818fb41fa25",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Echo, Perceptive Prodigy": {
@@ -98912,12 +98912,12 @@
     },
     "Fleet Captain Christopher Pike": {
       "edhrec_rank": 24508,
-      "gate": "template",
+      "gate": null,
       "name": "Fleet Captain Christopher Pike",
-      "reason": "no template for: Yes — {1}, {T}: Untap two other target creatures",
+      "reason": "",
       "scryfall_id": "0e9c7fbf-fe01-43b1-834f-3c6ba2bbd217",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Fleet Swallower": {
@@ -109892,12 +109892,12 @@
     },
     "Giant Space Amoeba": {
       "edhrec_rank": 27773,
-      "gate": "template",
+      "gate": null,
       "name": "Giant Space Amoeba",
-      "reason": "no template for: Whenever this creature attacks, target creature defending player controls gets -3/-0 until",
+      "reason": "",
       "scryfall_id": "6b49ed91-0898-4d03-8f5f-e5f39813e3ef",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Giant Spectacle": {
@@ -143622,12 +143622,12 @@
     },
     "Janice Rand, Essential Aide": {
       "edhrec_rank": 21776,
-      "gate": "template",
+      "gate": null,
       "name": "Janice Rand, Essential Aide",
-      "reason": "no template for: Whenever a commander you control enters or attacks, put a +1/+1 counter on it, then reveal",
+      "reason": "",
       "scryfall_id": "92925156-ffd3-4f8a-8592-ccbd935ab894",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Janjeet Sentry": {
@@ -144062,12 +144062,12 @@
     },
     "Jefferies Tube": {
       "edhrec_rank": 21555,
-      "gate": "template",
+      "gate": null,
       "name": "Jefferies Tube",
-      "reason": "no template for: {2}, {T}: Put two charge counters on target artifact",
+      "reason": "",
       "scryfall_id": "6b81db51-ae7e-4f4b-9071-afabc72f61c0",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Jegantha, the Wellspring": {
@@ -159462,12 +159462,12 @@
     },
     "Lieutenant Hikaru Sulu": {
       "edhrec_rank": 23365,
-      "gate": "template",
+      "gate": null,
       "name": "Lieutenant Hikaru Sulu",
-      "reason": "no template for: Whenever Lieutenant Sulu becomes tapped, he explores",
+      "reason": "",
       "scryfall_id": "57c92aae-f0c1-46f9-a99e-66a6419c8b38",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Lieutenant Kirtar": {
@@ -159482,12 +159482,12 @@
     },
     "Lieutenant Nyota Uhura": {
       "edhrec_rank": 23848,
-      "gate": "template",
+      "gate": null,
       "name": "Lieutenant Nyota Uhura",
-      "reason": "no template for: Strange new worlds — {4}, {T}: Target opponent exiles the top X cards of their library, wh",
+      "reason": "",
       "scryfall_id": "4f932b20-3f3e-4f59-ab82-46733e3f54b9",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Lieutenants of the Guard": {
@@ -165642,12 +165642,12 @@
     },
     "M'Ress, Crew Coordinator": {
       "edhrec_rank": 19879,
-      "gate": "template",
+      "gate": null,
       "name": "M'Ress, Crew Coordinator",
-      "reason": "no template for: Landfall — Whenever a land you control enters, create two 1/1 red Officer creature tokens",
+      "reason": "",
       "scryfall_id": "870e5f5c-502e-42d8-92cb-827ea09a83f4",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "M.O.D.O.K.": {
@@ -172002,12 +172002,12 @@
     },
     "McCoy, Not a Bricklayer": {
       "edhrec_rank": 23416,
-      "gate": "template",
+      "gate": null,
       "name": "McCoy, Not a Bricklayer",
-      "reason": "no template for: Whenever McCoy or another Doctor you control enters, put a +1/+1 counter on each creature ",
+      "reason": "",
       "scryfall_id": "23417c1d-5878-4cf1-bb50-888694876183",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Me, the Immortal": {
@@ -206252,12 +206252,12 @@
     },
     "Planet Killer": {
       "edhrec_rank": 18958,
-      "gate": "template",
+      "gate": null,
       "name": "Planet Killer",
-      "reason": "no template for: This creature attacks each combat if able",
+      "reason": "",
       "scryfall_id": "3e488b00-6488-4342-b71e-edd9137b8a01",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Planetarium of Wan Shi Tong": {
@@ -234492,12 +234492,12 @@
     },
     "Sam Kirk, Xenoanthropologist": {
       "edhrec_rank": 24568,
-      "gate": "template",
+      "gate": null,
       "name": "Sam Kirk, Xenoanthropologist",
-      "reason": "no template for: Whenever an opponent casts a creature spell, investigate",
+      "reason": "",
       "scryfall_id": "b2ffe160-1860-41ba-86a5-487211889804",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sam's Desperate Rescue": {
@@ -240282,12 +240282,12 @@
     },
     "Sea of Clouds": {
       "edhrec_rank": 163,
-      "gate": "template",
+      "gate": null,
       "name": "Sea of Clouds",
-      "reason": "proxy simplified it: enters tapped unconditionally; the printed condition is not modelled",
+      "reason": "",
       "scryfall_id": "da77a3e1-9f6f-4494-9430-40c7071fa767",
-      "source": "",
-      "status": "unexpressible",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Sea's Claim": {
@@ -276082,12 +276082,12 @@
     },
     "Syndicate Liquidators": {
       "edhrec_rank": null,
-      "gate": "template",
+      "gate": null,
       "name": "Syndicate Liquidators",
-      "reason": "no template for: Landfall — Whenever a land you control enters, put two +1/+1 counters on target creature y",
+      "reason": "",
       "scryfall_id": "18bb2edd-8dee-4714-a707-6542b6ebbd53",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Syndicate Messenger": {
@@ -296122,12 +296122,12 @@
     },
     "Tribble Cluster": {
       "edhrec_rank": 26975,
-      "gate": "template",
+      "gate": null,
       "name": "Tribble Cluster",
-      "reason": "no template for: At the beginning of combat on your turn, put a +1/+1 counter on this creature",
+      "reason": "",
       "scryfall_id": "1012e618-327e-48a8-9b0b-8a8681bf4442",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tribune of Rot": {
