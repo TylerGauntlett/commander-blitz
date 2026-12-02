@@ -263952,6 +263952,55 @@
     {
       "abilities": [
         {
+          "cost": {
+            "mana": "{1}",
+            "sacrifice": {
+              "controller": "you",
+              "count": 1,
+              "types": [
+                "Artifact",
+                "Creature"
+              ],
+              "zone": "battlefield"
+            }
+          },
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "draw",
+              "player": "you"
+            }
+          ],
+          "kind": "activated",
+          "text": "{1}, Sacrifice an artifact creature: Draw a card."
+        }
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "colors": [
+        "B"
+      ],
+      "id": "reclamation_specialist",
+      "mana_cost": "{2}{B}",
+      "name": "Reclamation Specialist",
+      "oracle_text": "{1}, Sacrifice an artifact creature: Draw a card.",
+      "power": 2,
+      "source": "auto",
+      "subtypes": [
+        "Borg"
+      ],
+      "toughness": 2,
+      "types": [
+        "Artifact",
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
           "effects": [
             {
               "effects": [
@@ -264008,6 +264057,85 @@
       "source": "auto",
       "types": [
         "Enchantment"
+      ]
+    },
+    {
+      "abilities": [
+        {
+          "cost": {
+            "remove_counters_from_among": {
+              "count": 1,
+              "self_only": true
+            },
+            "tap": true
+          },
+          "effects": [
+            {
+              "count": 1,
+              "modes": [
+                {
+                  "effects": [
+                    {
+                      "count": 1,
+                      "destination": "battlefield",
+                      "op": "search_library",
+                      "player": "you",
+                      "selector": {
+                        "supertypes": [
+                          "Basic"
+                        ],
+                        "types": [
+                          "Land"
+                        ]
+                      },
+                      "shuffle": true,
+                      "tapped": true
+                    }
+                  ],
+                  "label": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+                },
+                {
+                  "effects": [
+                    {
+                      "amount": {
+                        "const": 1
+                      },
+                      "op": "draw",
+                      "player": "you"
+                    }
+                  ],
+                  "label": "Draw a card."
+                }
+              ],
+              "op": "choose_mode"
+            }
+          ],
+          "kind": "activated",
+          "text": "{T}, Remove a counter from this creature: Choose one —\n• Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\n• Draw a card."
+        }
+      ],
+      "color_identity": [],
+      "colors": [],
+      "id": "reconnaissance_partition",
+      "mana_cost": "{4}",
+      "name": "Reconnaissance Partition",
+      "oracle_text": "This creature enters with two charge counters on it.\n{T}, Remove a counter from this creature: Choose one —\n• Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\n• Draw a card.",
+      "power": 3,
+      "replacements": [
+        {
+          "amount": 2,
+          "counter": "charge",
+          "event": "self_enters_with_counters"
+        }
+      ],
+      "source": "auto",
+      "subtypes": [
+        "Borg"
+      ],
+      "toughness": 3,
+      "types": [
+        "Artifact",
+        "Creature"
       ]
     },
     {
@@ -316334,6 +316462,47 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "power_had": true
+              },
+              "op": "create_token",
+              "token": "borg_1_1_c_artifact"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature dies, create X 1/1 colorless Borg artifact creature tokens, where X is its power.",
+          "trigger": {
+            "event": "dies",
+            "source": "self"
+          }
+        }
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "colors": [
+        "W"
+      ],
+      "id": "stratagem_emulator",
+      "mana_cost": "{2}{W}",
+      "name": "Stratagem Emulator",
+      "oracle_text": "When this creature dies, create X 1/1 colorless Borg artifact creature tokens, where X is its power.",
+      "power": 2,
+      "source": "auto",
+      "subtypes": [
+        "Borg"
+      ],
+      "toughness": 1,
+      "types": [
+        "Artifact",
+        "Creature"
+      ]
+    },
+    {
       "color_identity": [
         "U"
       ],
@@ -321782,6 +321951,66 @@
       ],
       "toughness": 3,
       "types": [
+        "Creature"
+      ]
+    },
+    {
+      "abilities": [
+        {
+          "ability": 0,
+          "affects": {
+            "controller": "you",
+            "types": [
+              "Artifact",
+              "Creature"
+            ]
+          },
+          "effect": "grant_ability",
+          "kind": "static",
+          "text": "Artifact creatures you control have \"Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\""
+        }
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "colors": [
+        "W"
+      ],
+      "grantable_abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "counter": "+1/+1",
+              "objects": {
+                "self_only": true,
+                "zone": "battlefield"
+              },
+              "op": "add_counters"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+          "trigger": {
+            "event": "deals_combat_damage_to_player",
+            "source": "self"
+          }
+        }
+      ],
+      "id": "supplementation_node",
+      "mana_cost": "{2}{W}",
+      "name": "Supplementation Node",
+      "oracle_text": "Artifact creatures you control have \"Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\"",
+      "power": 2,
+      "source": "auto",
+      "subtypes": [
+        "Borg"
+      ],
+      "toughness": 2,
+      "types": [
+        "Artifact",
         "Creature"
       ]
     },

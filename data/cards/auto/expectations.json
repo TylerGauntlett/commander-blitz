@@ -22017,6 +22017,10 @@
     },
     "zone": "graveyard"
   },
+  "reclamation_specialist": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "reconnaissance_mission": {
     "battlefield_count": 33,
     "hand_size": {
@@ -22024,6 +22028,14 @@
     },
     "library_size": {
       "0": 40
+    },
+    "zone": "battlefield"
+  },
+  "reconnaissance_partition": {
+    "battlefield_count": 33,
+    "counters": {
+      "amount": 2,
+      "kind": "charge"
     },
     "zone": "battlefield"
   },
@@ -26533,6 +26545,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "stratagem_emulator": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "straw_soldiers": {
     "zone": "battlefield"
   },
@@ -26907,6 +26923,10 @@
     "zone": "battlefield"
   },
   "superior_foes_of_spider_man": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "supplementation_node": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },

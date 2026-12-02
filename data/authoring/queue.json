@@ -220592,12 +220592,12 @@
     },
     "Reclamation Specialist": {
       "edhrec_rank": 17635,
-      "gate": "template",
+      "gate": null,
       "name": "Reclamation Specialist",
-      "reason": "no template for: {1}, Sacrifice an artifact creature: Draw a card",
+      "reason": "",
       "scryfall_id": "7a7a48bb-5a47-4210-bb98-ef9208942303",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Reclusive Artificer": {
@@ -220692,12 +220692,12 @@
     },
     "Reconnaissance Partition": {
       "edhrec_rank": 18624,
-      "gate": "template",
+      "gate": null,
       "name": "Reconnaissance Partition",
-      "reason": "no template for: This creature enters with two charge counters on it",
+      "reason": "",
       "scryfall_id": "0d62b5d1-b22c-4919-8b3e-19aa3b42e521",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Reconstruct History": {
@@ -269682,12 +269682,12 @@
     },
     "Stratagem Emulator": {
       "edhrec_rank": 18588,
-      "gate": "template",
+      "gate": null,
       "name": "Stratagem Emulator",
-      "reason": "no template for: When this creature dies, create X 1/1 colorless Borg artifact creature tokens, where X is ",
+      "reason": "",
       "scryfall_id": "6694fd8e-247e-4803-baf7-5fff25824244",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Strategic Betrayal": {
@@ -273462,12 +273462,12 @@
     },
     "Supplementation Node": {
       "edhrec_rank": 16288,
-      "gate": "template",
+      "gate": null,
       "name": "Supplementation Node",
-      "reason": "no template for: Artifact creatures you control have \"Whenever this creature deals combat damage to a playe",
+      "reason": "",
       "scryfall_id": "2aaab414-d080-4998-8800-6b03dc93071f",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Supply // Demand": {
