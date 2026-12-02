@@ -7645,6 +7645,10 @@
     "artist": "Piotr Dura",
     "scryfall_id": "dde15e36-ad2d-4438-9b51-78a04bc80779"
   },
+  "fast_forward": {
+    "artist": "Narendra Bintara Adi",
+    "scryfall_id": "fe07512e-46c1-4f45-a06f-5875acaf8928"
+  },
   "fate_unraveler": {
     "artist": "David Palumbo",
     "scryfall_id": "30250c4d-2c16-4d03-874e-aec39d8e72a9"
@@ -14378,6 +14382,10 @@
   "mikokoro_center_of_the_sea": {
     "artist": "John Avon",
     "scryfall_id": "3ec81982-d1d2-4bea-b94b-e05f1305a462"
+  },
+  "militant_angel": {
+    "artist": "Victor Adame Minguez",
+    "scryfall_id": "762fa38f-a760-4e84-bdd5-c14cbc21db72"
   },
   "millennial_gargoyle": {
     "artist": "Seb McKinnon",

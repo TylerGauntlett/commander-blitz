@@ -9299,6 +9299,11 @@
     },
     "zone": "graveyard"
   },
+  "fast_forward": {
+    "battlefield_count": 32,
+    "opponent_battlefield_count": 6,
+    "zone": "graveyard"
+  },
   "fate_unraveler": {
     "battlefield_count": 33,
     "life": {
@@ -17449,6 +17454,10 @@
     "zone": "battlefield"
   },
   "mikokoro_center_of_the_sea": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "militant_angel": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },

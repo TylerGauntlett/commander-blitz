@@ -92772,12 +92772,12 @@
     },
     "Fast Forward": {
       "edhrec_rank": 9496,
-      "gate": "template",
+      "gate": null,
       "name": "Fast Forward",
-      "reason": "no template for: This spell costs {1} less to cast for each opponent you attacked this turn",
+      "reason": "",
       "scryfall_id": "fe07512e-46c1-4f45-a06f-5875acaf8928",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Fastbond": {
@@ -175332,12 +175332,12 @@
     },
     "Militant Angel": {
       "edhrec_rank": 24729,
-      "gate": "template",
+      "gate": null,
       "name": "Militant Angel",
-      "reason": "no template for: When this creature enters, create a number of 2/2 white Knight creature tokens with vigila",
+      "reason": "",
       "scryfall_id": "762fa38f-a760-4e84-bdd5-c14cbc21db72",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Militant Inquisitor": {
