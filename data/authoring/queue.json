@@ -9992,12 +9992,12 @@
     },
     "Antagonist Incorporator": {
       "edhrec_rank": 18764,
-      "gate": "template",
+      "gate": null,
       "name": "Antagonist Incorporator",
-      "reason": "no template for: Artifact creatures you control have \"Whenever this creature deals combat damage to a playe",
+      "reason": "",
       "scryfall_id": "63918e59-0c03-4d98-9216-e58ee157b7ea",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Antagonize": {
@@ -15492,12 +15492,12 @@
     },
     "Assembly Specialist": {
       "edhrec_rank": 25484,
-      "gate": "template",
+      "gate": null,
       "name": "Assembly Specialist",
-      "reason": "no template for: When this creature enters, create a 1/1 colorless Borg artifact creature token",
+      "reason": "",
       "scryfall_id": "a4d339a5-198c-49bd-845e-2632476746e0",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Assembly-Worker": {
@@ -280962,12 +280962,12 @@
     },
     "Tenacious Drone": {
       "edhrec_rank": 28213,
-      "gate": "template",
+      "gate": null,
       "name": "Tenacious Drone",
-      "reason": "no template for: When this creature dies, create a 1/1 colorless Borg artifact creature token",
+      "reason": "",
       "scryfall_id": "206ae042-09af-4fc1-8441-69cecdd087de",
-      "source": "",
-      "status": "pending",
+      "source": "agent",
+      "status": "done",
       "wanted": false
     },
     "Tenacious Hunter": {

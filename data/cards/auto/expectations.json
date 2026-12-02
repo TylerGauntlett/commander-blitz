@@ -1087,6 +1087,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "antagonist_incorporator": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "anurid_murkdiver": {
     "zone": "battlefield"
   },
@@ -1722,6 +1726,14 @@
   },
   "assemble_the_legion": {
     "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "assembly_specialist": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 1,
+      "id": "borg_1_1_c_artifact"
+    },
     "zone": "battlefield"
   },
   "astral_cornucopia": {
@@ -27802,6 +27814,10 @@
     "library_size": {
       "0": 39
     },
+    "zone": "battlefield"
+  },
+  "tenacious_drone": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "tendershoot_dryad": {
