@@ -6832,6 +6832,60 @@
         "R"
       ],
       "is_token": true
+    },
+    {
+      "id": "klingon_warrior_2_1_r_haste",
+      "name": "Klingon Warrior Token",
+      "oracle_text": "2/1 red Klingon Warrior creature token with haste.",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Klingon",
+        "Warrior"
+      ],
+      "power": 2,
+      "toughness": 1,
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "is_token": true,
+      "keywords": [
+        "haste"
+      ]
+    },
+    {
+      "id": "tribble_1_1_w_cant_block",
+      "name": "Tribble Token",
+      "oracle_text": "1/1 white Tribble creature token with \"This token can't block.\"",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Tribble"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "is_token": true,
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "This token can't block.",
+          "effect": "cant_block",
+          "affects": {
+            "self_only": true
+          }
+        }
+      ]
     }
   ]
 }
