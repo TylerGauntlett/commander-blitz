@@ -732,6 +732,10 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
+  "ambulatory_reactor": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "ambush_party": {
     "zone": "battlefield"
   },
@@ -2327,6 +2331,14 @@
       "0": 1
     },
     "zone": "battlefield"
+  },
+  "battle_of_wolf_359": {
+    "battlefield_count": 32,
+    "graveyard_size": {
+      "0": 3
+    },
+    "opponent_battlefield_count": 6,
+    "zone": "graveyard"
   },
   "battle_screech": {
     "battlefield_count": 34,
@@ -5019,6 +5031,13 @@
     "zone": "battlefield"
   },
   "cmdr_troi_outgoing_empath": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
+  "co_option_adjutant": {
     "battlefield_count": 33,
     "hand_size": {
       "0": 1
