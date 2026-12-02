@@ -499,8 +499,9 @@ def op_damage(ctx: EffectContext, spec: Mapping[str, Any]):
 
     ``divided`` names a target spec whose objects **share** the amount -- "4
     damage divided as you choose among any number of target creatures". The
-    split was announced as the spell was cast (601.2d, `Game._ask_damage_division`)
-    and travels as ``bindings["distribution"]``, so the amount is not read again
+    split was announced as the spell was cast or the trigger was put on the
+    stack (601.2d, 603.3d; `engine.division.ask_damage_division`) and travels
+    as ``bindings["distribution"]``, so the amount is not read again
     here: each still-legal target is dealt its share, and one made illegal in
     response takes its share with it rather than passing it on (608.2b).
 

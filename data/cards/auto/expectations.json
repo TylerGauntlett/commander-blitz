@@ -1626,6 +1626,26 @@
     },
     "zone": "battlefield"
   },
+  "ashling_rekindled_ashling_rimebound": {
+    "battlefield_count": 33,
+    "graveyard_size": {
+      "0": 3
+    },
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 39
+    },
+    "zone": "battlefield"
+  },
+  "ashling_the_limitless": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
+  },
   "ashling_the_pilgrim": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -4334,6 +4354,15 @@
   "celestial_prism": {
     "zone": "battlefield"
   },
+  "celestial_reunion": {
+    "hand_size": {
+      "0": 1
+    },
+    "library_size": {
+      "0": 40
+    },
+    "zone": "graveyard"
+  },
   "celestine_the_living_saint": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -5012,6 +5041,13 @@
   "collective_effort": {
     "opponent_battlefield_count": 5,
     "zone": "graveyard"
+  },
+  "collective_inferno": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
+    "zone": "battlefield"
   },
   "collective_resistance": {
     "opponent_battlefield_count": 5,
@@ -9367,6 +9403,17 @@
   "fell_the_mighty": {
     "zone": "graveyard"
   },
+  "fell_the_profane_fell_mire": {
+    "battlefield_count": 31,
+    "graveyard_size": {
+      "0": 4
+    },
+    "hand_size": {
+      "0": 1
+    },
+    "opponent_battlefield_count": 6,
+    "zone": "graveyard"
+  },
   "fellwar_stone": {
     "zone": "battlefield"
   },
@@ -9750,6 +9797,10 @@
     "zone": "battlefield"
   },
   "flamebraider": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "flamekin_village": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
@@ -10319,6 +10370,15 @@
   "furtive_homunculus": {
     "zone": "battlefield"
   },
+  "fury": {
+    "granted": {
+      "count": 1,
+      "keywords": [
+        "double_strike"
+      ]
+    },
+    "zone": "battlefield"
+  },
   "furycalm_snarl": {
     "zone": "battlefield"
   },
@@ -10474,6 +10534,13 @@
     "zone": "graveyard"
   },
   "gangly_stompling": {
+    "zone": "battlefield"
+  },
+  "gardenize": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "gargoyle_flock": {
@@ -12232,6 +12299,9 @@
     },
     "zone": "hand"
   },
+  "haunting_voyage": {
+    "zone": "graveyard"
+  },
   "haven_of_the_spirit_dragon": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -13938,12 +14008,22 @@
       "0": 44
     }
   },
+  "jegantha_the_wellspring": {
+    "zone": "battlefield"
+  },
   "jenara_asura_of_war": {
     "battlefield_count": 33,
     "zone": "battlefield"
   },
   "jenny_generated_anomaly": {
     "battlefield_count": 33,
+    "zone": "battlefield"
+  },
+  "jenova_ancient_calamity": {
+    "battlefield_count": 33,
+    "hand_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "jenson_carthalion_druid_exile": {
@@ -17931,6 +18011,10 @@
     },
     "zone": "graveyard"
   },
+  "muldrotha_the_gravetide": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "mulldrifter": {
     "battlefield_count": 33,
     "hand_size": {
@@ -19126,6 +19210,10 @@
     "zone": "battlefield"
   },
   "omnath_locus_of_the_void": {
+    "zone": "battlefield"
+  },
+  "omni_changeling": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "on_the_shoulders_of_giants": {
@@ -21788,6 +21876,14 @@
     "opponent_battlefield_count": 6,
     "zone": "graveyard"
   },
+  "replicator": {
+    "battlefield_count": 34,
+    "tokens": {
+      "count": 1,
+      "id": "food_token"
+    },
+    "zone": "battlefield"
+  },
   "reprieve": {
     "hand_size": {
       "0": 2,
@@ -24041,6 +24137,10 @@
     "zone": "battlefield"
   },
   "shineshadow_snarl": {
+    "zone": "battlefield"
+  },
+  "shinestriker": {
+    "battlefield_count": 33,
     "zone": "battlefield"
   },
   "shining_aerosaur": {
@@ -29191,6 +29291,10 @@
     "battlefield_count": 34,
     "zone": "graveyard"
   },
+  "twinflame_travelers": {
+    "battlefield_count": 33,
+    "zone": "battlefield"
+  },
   "twinflame_tyrant": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -31521,6 +31625,11 @@
     "hand_size": {
       "0": 2
     }
+  },
+  "wistfulness": {
+    "battlefield_count": 33,
+    "opponent_battlefield_count": 5,
+    "zone": "battlefield"
   },
   "witch_enchanter_witch_blessed_meadow": {
     "battlefield_count": 33,

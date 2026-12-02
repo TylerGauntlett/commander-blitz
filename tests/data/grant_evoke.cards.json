@@ -1,0 +1,89 @@
+{
+  "_comment": "Cards that exist only for the granted-evoke test (tests/unit/keywords/test_grant_evoke.py). Never part of a deck list; loaded by the test registry fixture alongside data/cards/. `t_evoke_granter` is Ashling, the Limitless's first line on a free body, so the grant can be put on the board without paying for the granter. `t_evoke_warrior_granter` is the same grant to Warriors at {1}, so a printed dash card (Flamerush Rider) can be cast for a granted evoke. `t_evoke_titan` is a {5}{G} Elemental whose enters trigger draws a card; `t_evoke_bear` a {1}{G} creature that is not an Elemental.",
+  "cards": [
+    {
+      "id": "t_evoke_granter",
+      "name": "Test Evoke Granter",
+      "oracle_text": "Elemental permanent spells you cast from your hand gain evoke {4} as you cast them.",
+      "mana_cost": "{0}",
+      "types": ["Creature"],
+      "subtypes": ["Elemental"],
+      "power": 1,
+      "toughness": 1,
+      "colors": [],
+      "color_identity": [],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Elemental permanent spells you cast from your hand gain evoke {4} as you cast them.",
+          "effect": "grant_evoke",
+          "affects_player": "you",
+          "affects_spells": {
+            "controller": "you",
+            "subtypes": ["Elemental"],
+            "not_types": ["Instant", "Sorcery"]
+          },
+          "evoke_cost": "{4}"
+        }
+      ]
+    },
+    {
+      "id": "t_evoke_warrior_granter",
+      "name": "Test Warrior Evoke Granter",
+      "oracle_text": "Warrior permanent spells you cast from your hand gain evoke {1} as you cast them.",
+      "mana_cost": "{0}",
+      "types": ["Creature"],
+      "subtypes": ["Human"],
+      "power": 1,
+      "toughness": 1,
+      "colors": [],
+      "color_identity": [],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Warrior permanent spells you cast from your hand gain evoke {1} as you cast them.",
+          "effect": "grant_evoke",
+          "affects_player": "you",
+          "affects_spells": {
+            "controller": "you",
+            "subtypes": ["Warrior"],
+            "not_types": ["Instant", "Sorcery"]
+          },
+          "evoke_cost": "{1}"
+        }
+      ]
+    },
+    {
+      "id": "t_evoke_titan",
+      "name": "Test Evoke Titan",
+      "oracle_text": "When this creature enters, draw a card.",
+      "mana_cost": "{5}{G}",
+      "types": ["Creature"],
+      "subtypes": ["Elemental"],
+      "power": 6,
+      "toughness": 6,
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "When this creature enters, draw a card.",
+          "trigger": {"event": "self_enters"},
+          "effects": [{"op": "draw", "player": "you", "amount": {"const": 1}}]
+        }
+      ]
+    },
+    {
+      "id": "t_evoke_bear",
+      "name": "Test Evoke Bear",
+      "oracle_text": "",
+      "mana_cost": "{1}{G}",
+      "types": ["Creature"],
+      "subtypes": ["Bear"],
+      "power": 2,
+      "toughness": 2,
+      "colors": ["G"],
+      "color_identity": ["G"]
+    }
+  ]
+}

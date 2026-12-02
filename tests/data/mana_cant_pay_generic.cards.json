@@ -1,0 +1,142 @@
+{
+  "_comment": "Shapes for tests/unit/mana/test_mana_cant_pay_generic.py. t_jegantha_font is Jegantha, the Wellspring's mana line on an artifact, so it taps the turn it is on the battlefield: 'Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.' The spells are one cost shape each -- all coloured pips, all generic, a generic beside a coloured pip, two hybrid pips, and one and two {2/W} monohybrid pips -- and every one does the same thing, so only its cost decides whether the font can pay for it.",
+  "cards": [
+    {
+      "id": "t_jegantha_font",
+      "name": "Test Wellspring Font",
+      "oracle_text": "{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.",
+      "mana_cost": "{4}",
+      "types": [
+        "Artifact"
+      ],
+      "abilities": [
+        {
+          "kind": "activated",
+          "text": "{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.",
+          "cost": {
+            "tap": true
+          },
+          "is_mana_ability": true,
+          "mana_restriction": {
+            "generic": false
+          },
+          "effects": [
+            {
+              "op": "add_mana",
+              "mana": "{W}{U}{B}{R}{G}",
+              "player": "you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_wellspring_wubrg",
+      "name": "Test Five Pip Spell",
+      "oracle_text": "You gain 1 life.",
+      "mana_cost": "{W}{U}{B}{R}{G}",
+      "types": [
+        "Sorcery"
+      ],
+      "spell_effects": [
+        {
+          "op": "gain_life",
+          "amount": {
+            "const": 1
+          },
+          "player": "you"
+        }
+      ]
+    },
+    {
+      "id": "t_wellspring_generic",
+      "name": "Test Generic Five Spell",
+      "oracle_text": "You gain 1 life.",
+      "mana_cost": "{5}",
+      "types": [
+        "Sorcery"
+      ],
+      "spell_effects": [
+        {
+          "op": "gain_life",
+          "amount": {
+            "const": 1
+          },
+          "player": "you"
+        }
+      ]
+    },
+    {
+      "id": "t_wellspring_one_g",
+      "name": "Test One Green Spell",
+      "oracle_text": "You gain 1 life.",
+      "mana_cost": "{1}{G}",
+      "types": [
+        "Sorcery"
+      ],
+      "spell_effects": [
+        {
+          "op": "gain_life",
+          "amount": {
+            "const": 1
+          },
+          "player": "you"
+        }
+      ]
+    },
+    {
+      "id": "t_wellspring_hybrid",
+      "name": "Test Hybrid Spell",
+      "oracle_text": "You gain 1 life.",
+      "mana_cost": "{G/W}{U/B}",
+      "types": [
+        "Sorcery"
+      ],
+      "spell_effects": [
+        {
+          "op": "gain_life",
+          "amount": {
+            "const": 1
+          },
+          "player": "you"
+        }
+      ]
+    },
+    {
+      "id": "t_wellspring_mono",
+      "name": "Test Monohybrid Spell",
+      "oracle_text": "You gain 1 life.",
+      "mana_cost": "{2/W}",
+      "types": [
+        "Sorcery"
+      ],
+      "spell_effects": [
+        {
+          "op": "gain_life",
+          "amount": {
+            "const": 1
+          },
+          "player": "you"
+        }
+      ]
+    },
+    {
+      "id": "t_wellspring_mono_two",
+      "name": "Test Two Monohybrid Spell",
+      "oracle_text": "You gain 1 life.",
+      "mana_cost": "{2/W}{2/W}",
+      "types": [
+        "Sorcery"
+      ],
+      "spell_effects": [
+        {
+          "op": "gain_life",
+          "amount": {
+            "const": 1
+          },
+          "player": "you"
+        }
+      ]
+    }
+  ]
+}

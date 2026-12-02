@@ -11,7 +11,9 @@ from __future__ import annotations
 import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from commanderblitz.engine.enums import ALL_CREATURE_TYPES, CREATURE_TYPES
 
 Strict = ConfigDict(extra="forbid")
 
@@ -197,6 +199,14 @@ class CostModel(BaseModel):
     #: also accepts a matching permanent you control, and not
     #: ``exile_from_hand``: nothing moves.
     reveal_from_hand: dict[str, Any] | None = None
+    #: "As an additional cost to cast this spell, you may **choose a creature
+    #: type and behold two creatures of that type**" -- Celestial Reunion.
+    #: ``"creature_type"``, beside a ``behold`` whose selector's ``subtypes``
+    #: is exactly ``[{"chosen_type_of": "self"}]``. The type is chosen as the
+    #: cost is paid, among those the behold could be paid with, and the
+    #: spell's own ``{"chosen_type_of": "self"}`` reads it back as it
+    #: resolves. Only on a spell's ``additional_cost``.
+    choose_type: str | None = None
     #: "{1}{G}, **Put a card an opponent owns from exile into that player's
     #: graveyard**: ..." -- Void Attendant, the Eldrazi processors. A positive
     #: integer, how many cards: the payer chooses them among the cards in exile
@@ -833,10 +843,14 @@ class AbilityModel(BaseModel):
     #: prohibition ("can't be spent to cast a nonartifact spell", the Vibranium
     #: token) still pays a ward price, a tax or a special action. Omitted, as on
     #: every "spend this mana only to …" card, those payments are refused.
+    #:
+    #: A fourth key, ``"generic"``, takes only ``false``: "This mana can't be
+    #: spent to pay generic mana costs" (Jegantha, the Wellspring). Alone it
+    #: leaves every payment permitted and narrows only which pips the mana pays.
     mana_restriction: (
         str
         | list[str | dict[str, Any] | list[str | dict[str, Any]]]
-        | dict[str, str | list[str | dict[str, Any] | list[str | dict[str, Any]]]]
+        | dict[str, bool | str | list[str | dict[str, Any] | list[str | dict[str, Any]]]]
         | None
     ) = None
     #: "…**and that spell can't be countered**" -- Cavern of Souls, Delighted
@@ -1044,6 +1058,15 @@ class AbilityModel(BaseModel):
     #: printed price alone; the spell goes where it normally would afterwards.
     #: The discard is the rate limit, so the permission needs no `max_per_turn`.
     grants_retrace: bool = False
+    #: ``cast_from_graveyard`` or ``play_lands_from_graveyard``: the permission
+    #: is metered **once per permanent type** each turn -- Muldrotha, the
+    #: Gravetide's "you may play a land and cast a permanent spell of each
+    #: permanent type from your graveyard". Each type is its own use, counted
+    #: per granting permanent; the land play is the land type's use, and a
+    #: card with several types spends exactly one, the one its cast line names
+    #: (`Action.graveyard_type`). Refused beside `static_max_per_turn` (the
+    #: cap is one per type) and beside the self-braking riders.
+    per_permanent_type: bool = False
     #: ``double_triggers``: which EVENT counts as the cause. Veyran's "if **you
     #: casting or copying an instant or sorcery spell** causes a triggered
     #: ability ... to trigger" -- a clause about what happened, not about whose
@@ -1523,6 +1546,10 @@ class AbilityModel(BaseModel):
     #: read only their printed face, and this says what the grant costs, which
     #: is a fact about the granting permanent.
     warp_cost: str | None = None
+    #: ``grant_evoke``: the evoke cost the filtered spells gain -- Ashling,
+    #: the Limitless's ``"{4}"``. Beside `affects_spells` for `warp_cost`'s
+    #: reason.
+    evoke_cost: str | None = None
     #: ``grant_miracle``: the miracle cost the filtered cards in hand gain --
     #: Molecule Man's ``"{0}"``. Beside `affects_spells` for `warp_cost`'s
     #: reason.
@@ -1712,10 +1739,56 @@ class EmblemModel(BaseModel):
     abilities: list[AbilityModel] = Field(default_factory=list)
 
 
+#: The subtype grants that may say "every creature type": the ``effect`` (a
+#: static) or ``op`` (an effect) of the mapping whose ``subtypes`` it is. A copy
+#: exception's ``add_subtypes`` ("…it's every creature type in addition to its
+#: other types") is a grant wherever it is written, so it needs no owner.
+_ALL_TYPES_OWNERS = frozenset({"add_subtype", "animate"})
+
+
+def expand_all_creature_types(node: Any, path: str = "card") -> Any:
+    """``"subtypes": "all_creature_types"`` -> the 205.3m list, before validation.
+
+    Changeling (702.73a) is "every creature type", and so is Mutavault's "with
+    all creature types". One spelling stands for that set in a card file and
+    the loader writes `CREATURE_TYPES` in its place, so the compiled card holds
+    plain names and every reader of a subtype set -- `CardDef.cda_subtypes`, a
+    lord's filter, a behold, "shares a creature type" -- works unchanged.
+
+    Accepted as the whole value of ``subtypes`` on an ``add_subtype`` static
+    or op or an ``animate``, and of a copy exception's ``add_subtypes``.
+    Anywhere else it is refused: a selector's ``subtypes`` would iterate the
+    string as its letters and load as a filter matching nothing.
+    """
+    if isinstance(node, list):
+        return [expand_all_creature_types(item, f"{path}[{i}]") for i, item in enumerate(node)]
+    if not isinstance(node, dict):
+        return node
+    owner = {v for v in (node.get("effect"), node.get("op")) if isinstance(v, str)}
+    out: dict[str, Any] = {}
+    for key, value in node.items():
+        if value == ALL_CREATURE_TYPES:
+            if (key == "subtypes" and owner & _ALL_TYPES_OWNERS) or key == "add_subtypes":
+                out[key] = list(CREATURE_TYPES)
+                continue
+            raise ValueError(
+                f"{path}.{key}: {ALL_CREATURE_TYPES!r} is every creature type on a "
+                f"grant -- the 'subtypes' of an add_subtype static or op or of an "
+                f"animate, or a copy exception's 'add_subtypes' -- not here"
+            )
+        out[key] = expand_all_creature_types(value, f"{path}.{key}")
+    return out
+
+
 class CardModel(BaseModel):
     """One card definition."""
 
     model_config = Strict
+
+    @model_validator(mode="before")
+    @classmethod
+    def _expand_all_creature_types(cls, data: Any) -> Any:
+        return expand_all_creature_types(data)
 
     id: str
     name: str
@@ -2219,6 +2292,16 @@ class CardModel(BaseModel):
     #: sacrifice -- so the card writes none of them. A whole number of at least
     #: 1, on a permanent card.
     vanishing: Any = None
+    #: **Companion** (702.139a): "Companion — No card in your starting deck has
+    #: more than one of the same mana symbol in its mana cost." The condition
+    #: after the dash, verbatim, without the reminder text (Jegantha, the
+    #: Wellspring). Companion functions only outside the game and does nothing
+    #: while the card is in any game zone, so the field has no in-game effect:
+    #: it is what lets the printed line be claimed. Choosing a companion, its
+    #: deck condition and the {3} special action are not modelled -- the engine
+    #: has no outside-the-game zone -- so this is exact only for a card played
+    #: from the deck itself.
+    companion: str | None = None
     #: **Madness** (702.35a): "If you would discard this card, exile it instead.
     #: Then you may cast it for its madness cost." The exile happens whether or
     #: not the cast is taken.

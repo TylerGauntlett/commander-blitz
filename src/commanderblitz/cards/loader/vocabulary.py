@@ -434,6 +434,13 @@ STATIC_EFFECTS = frozenset(
         # the next end step (`stack._place_after_resolution`). Read by
         # `player_statics.granted_blitz` at every cast, from any zone.
         "grant_blitz",
+        # "Elemental permanent spells you cast from your hand gain evoke {4}
+        # as you cast them." Ashling, the Limitless. `grant_warp`'s shape with
+        # evoke's rider: `affects_spells` names the spells and `evoke_cost`
+        # the price, offered from the hand beside the printed line, and the
+        # permanent is sacrificed as it enters (the rules' `EVOKE_SACRIFICE`).
+        # Read by `player_statics.granted_evoke_cost` at every cast.
+        "grant_evoke",
         # "Nonland cards in your hand have miracle {0}." Molecule Man.
         # `grant_warp`'s shape for the draw-time price: `affects_spells` names
         # the cards and `miracle_cost` the price. Not `grant_warp` or
@@ -1061,6 +1068,7 @@ PLAYER_WIDE_STATIC_EFFECTS = frozenset(
         "free_cast_permission",
         "grant_warp",
         "grant_blitz",
+        "grant_evoke",
         "grant_miracle",
         "grant_pay_generic_with",
         "granted_alternative_cost",

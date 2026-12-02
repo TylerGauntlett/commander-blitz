@@ -16,9 +16,13 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any
 
-from .enums import Step, Zone
+from .enums import COLOR_ORDER, Step, Zone
 from .mana import ManaOrigin
 from .structs import AttackMark, CastRider, CastThisWayLink, PermanentShield, TempEffect
+
+#: `GameObject.mana_spent_by_color` before anything was spent: one zero per
+#: colour in `COLOR_ORDER`.
+NO_MANA_BY_COLOR: tuple[int, ...] = (0,) * len(COLOR_ORDER)
 
 #: Counter kinds the engine understands specially.  Anything else is inert data,
 #: except a P/T-modifying spelling (`pt_counter`), which any kind may be.
@@ -93,6 +97,51 @@ GRAVEYARD_ARRIVAL_WAYS = frozenset(
 )
 
 
+#: The fields of a copy effect applied to a permanent -- `GameObject.copying`
+#: and its 707.9b exceptions -- which 707.2 counts among the permanent's
+#: copiable values. `copying_until_eot` is not among them: a copy of a Gogo
+#: copying something until end of turn copies what Gogo is, for as long as
+#: the copy exists. Read and written as a unit by `GameObject.copiable_values`
+#: and `GameObject.apply_copy_effect`.
+COPY_EFFECT_FIELDS = (
+    "copying",
+    "copying_name",
+    "copying_keywords",
+    "copying_remove_supertypes",
+    "copying_add_types",
+    "copying_set_types",
+    "copying_add_subtypes",
+    "copying_colors",
+    "copying_no_mana_cost",
+    "copying_add_supertypes",
+    "copying_power",
+    "copying_toughness",
+    "copying_own_abilities",
+    "copying_add_abilities",
+)
+
+
+@dataclass(frozen=True)
+class CopiableValues:
+    """What a copy of a permanent copies beyond its printed card (707.2, 707.3).
+
+    ``effect`` is the copy effect the permanent was under -- `COPY_EFFECT_FIELDS`
+    by name -- or ``None`` when it was copying nothing; ``overrides`` is the
+    exception its own creating effect set, as `GameObject.live_copy_overrides`
+    answers it. Counters, damage, Auras and every non-copy effect are absent,
+    because 707.2 leaves them out.
+
+    Taken live by `copy_permanent` off a permanent on the battlefield, and
+    snapshotted by `zones.move_object` as a permanent leaves
+    (`GameObject.left_copiable`), because `reset_permanent_state` clears the
+    copy effect on the way out and a copy of the permanent that left uses its
+    copiable values as it last existed on the battlefield (608.2h).
+    """
+
+    effect: Mapping[str, Any] | None = None
+    overrides: Mapping[str, Any] | None = None
+
+
 @dataclass
 class GameObject:
     """A single card, token, or copy, wherever it currently is."""
@@ -147,6 +196,13 @@ class GameObject:
     #: clause on a `spell_cast` trigger: Klaw, Master of Sound's "whenever you
     #: play a card **from exile**".
     cast_from_zone: str | None = None
+    #: Whether this card was **foretold** when it was cast: cast out of exile
+    #: while it was a foretold card (`foretold_by` set, 702.143a). Written by
+    #: `stack.push_spell` beside `cast_from_zone`, the last moment it is
+    #: knowable -- `reset_permanent_state` forgets the foretelling the next
+    #: time the card moves (400.7). The card's history, not the price: read by
+    #: the `foretold` condition, Haunting Voyage's "if this spell was foretold".
+    cast_foretold: bool = False
     #: Which **colours of mana were actually spent** casting this -- sunburst
     #: (702.43a) and converge. Recorded by `pay_mana`, which is the only moment
     #: it is knowable: `ManaPool.spend` decrements six integers and afterwards
@@ -154,6 +210,24 @@ class GameObject:
     #: *generic* part too, which is what both keywords say -- a Sunburst artifact
     #: cast for `{4}` off five different lands enters with five counters.
     colors_spent: frozenset[str] = frozenset()
+    #: **How much** mana of each colour was spent casting this, in
+    #: `COLOR_ORDER`, generic part included -- "if {G}{G} was spent to cast it"
+    #: (Wistfulness, Shadowmoor's "if {R}{R} was spent" cycle), read by the
+    #: ``mana_spent_of_color`` value. `colors_spent` is the set beside it and
+    #: cannot tell one green from two.
+    #:
+    #: Written by `pay_mana`, and zeroed wherever a cast begins -- `costs.pay`
+    #: for a cast's payment, `suspend.cast_for_free` and the madness and
+    #: miracle line in `replacements`, which pay nothing that is recorded -- so
+    #: a card cast again starts over. Zeroed too by `zones._enter_battlefield`
+    #: on any arrival that is not its own resolution: a reanimated or
+    #: flickered permanent is a new object that was never cast (400.7).
+    #:
+    #: **Not** cleared by `reset_permanent_state`, which is where
+    #: `mana_spent_origins` goes: an evoked creature's enters trigger re-checks
+    #: its intervening-if as it resolves (603.4), and the evoke sacrifice may
+    #: have resolved first and put the card in the graveyard.
+    mana_spent_by_color: tuple[int, ...] = NO_MANA_BY_COLOR
     #: How much mana was actually **spent** casting this spell, written by
     #: `pay_mana` beside `colors_spent` and at the same instant, for the same
     #: reason: it is knowable exactly once, while the payment is happening.
@@ -201,6 +275,21 @@ class GameObject:
     #: a permanent that leaves the battlefield stops being a copy of anything --
     #: and it runs during the very move this answer has to survive.
     enters_copy_of: str | None = None
+    #: The copy effect a token copy is created under (`CopiableValues.effect`),
+    #: written by `primitives.create_token` for `copy_permanent`'s copy of a
+    #: permanent that was itself copying something, and applied by
+    #: `zones.move_object` as the token arrives -- before its replacements and
+    #: enters-triggers are read, so the token is never seen as the copier's
+    #: printed card. A field of its own for `enters_copy_of`'s reason: the
+    #: arrival's `reset_permanent_state` clears `copying`.
+    enters_copy_effect: Mapping[str, Any] | None = None
+    #: Whether `copy_overrides` were set by the same effect that set `copying`:
+    #: a token copy of a permanent that was copying something, whose own
+    #: exception ("…except it's 1/1", the copied token's inherited one) sits on
+    #: top of the copy it inherited (707.9b). `live_copy_overrides` keeps such
+    #: overrides while `copying` holds; a later copy effect clears the flag,
+    #: because it overwrites every copiable value (613.2a).
+    copy_overrides_with_copy: bool = False
     #: The name the copy keeps, for the "except its name is…" clause. `None`
     #: takes the copied card's own name, which is the ordinary case.
     copying_name: str | None = None
@@ -639,6 +728,16 @@ class GameObject:
     #: leave-the-battlefield triggers therefore do not look back at it. Written
     #: by `move_object` on every move, so it answers only for the last one.
     left_face_down: bool = False
+    #: The copiable values the departure `left_with` describes had (707.2):
+    #: the copy effect it was under and its creating exception, as
+    #: `copiable_values` answered a moment before `reset_permanent_state`
+    #: cleared them. Read by `copy_permanent`, whose copy of a permanent that
+    #: has left uses them (608.2h): Ashling, the Limitless's "create a token
+    #: that's a copy of **it**" of a sacrificed Omni-Changeling that was
+    #: copying something. Written by `move_object` on every move, so a card
+    #: that has moved again since -- embalm's exile cost, Mimic Vat's exile --
+    #: answers ``None`` and is copied as the card it now is.
+    left_copiable: CopiableValues | None = None
     #: Set once "it becomes monstrous"; the whole point of the word is that it
     #: only happens once, so the ability checks this before doing anything.
     monstrous: bool = False
@@ -999,6 +1098,13 @@ class GameObject:
     #: resolution: a reanimated Overlord was not cast at all, and must not come
     #: back thinking it was cast for its impending cost.
     cast_impending: bool = False
+    #: Whether the spell this permanent resolved from was cast for a **granted**
+    #: evoke cost whose sacrifice the card does not print (702.74a, Ashling,
+    #: the Limitless). `cast_impending`'s contract: written by
+    #: `stack._resolve_spell` just before the permanent lands and cleared by
+    #: `zones._enter_battlefield` on any other arrival, so the rules'
+    #: `EVOKE_SACRIFICE` trigger hears this arrival and no later one.
+    cast_evoke_sacrifice: bool = False
     #: Whether this object **escaped** (702.138c-d): the spell it is, or the
     #: one it resolved from, was cast for the card's own escape cost -- its
     #: `graveyard_cost` slot. `cast_impending`'s contract: written by
@@ -1626,6 +1732,7 @@ class GameObject:
         self.renamed_to = None
         self.lost_all_abilities = False
         self.copying_until_eot = False
+        self.copy_overrides_with_copy = False
         self.monstrous = False
         # A permanent that left and came back is a new object as far as the
         # rules are concerned, so it is no longer renowned either.
@@ -1761,9 +1868,43 @@ class GameObject:
         own printed one, which is why the card prints it. While `copying` is
         set the copy's own exception (`copying_colors` and its siblings) is
         the one that applies, and these values come back when a timed copy
-        ends.
+        ends. The exception is a token copy of something that was copying
+        (`copy_overrides_with_copy`): there the copy and these values were set
+        by the one effect that created it, and both apply.
         """
-        return None if self.copying is not None else self.copy_overrides
+        if self.copying is None or self.copy_overrides_with_copy:
+            return self.copy_overrides
+        return None
+
+    def copiable_values(self) -> CopiableValues:
+        """This object's copiable values beyond its printed card, now (707.2).
+
+        The copy effect it is under, if any, with its exceptions, and the
+        exception its creating effect set. Off the battlefield the copy effect
+        is gone (`reset_permanent_state`), so a card answers with its printed
+        self; `left_copiable` is the answer as it left.
+        """
+        effect = (
+            {name: getattr(self, name) for name in COPY_EFFECT_FIELDS}
+            if self.copying is not None
+            else None
+        )
+        overrides = self.live_copy_overrides
+        return CopiableValues(effect=effect, overrides=dict(overrides) if overrides else None)
+
+    def apply_copy_effect(self, effect: Mapping[str, Any]) -> None:
+        """Write a copied copy effect (`CopiableValues.effect`) onto this object.
+
+        A copy of a permanent that was copying something copies that copy
+        effect and its exceptions (707.2, 707.9b), for as long as the copy
+        exists: `copying_until_eot` stays false whatever the original's was.
+        The overrides the creating effect set stay live beside it.
+        """
+        for name in COPY_EFFECT_FIELDS:
+            setattr(self, name, effect.get(name))
+        self.copying_no_mana_cost = bool(self.copying_no_mana_cost)
+        self.copying_until_eot = False
+        self.copy_overrides_with_copy = True
 
     @property
     def on_battlefield(self) -> bool:

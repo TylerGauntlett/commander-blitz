@@ -17,7 +17,11 @@ from typing import Any
 from commanderblitz.engine.carddef import (
     Cost,
 )
-from commanderblitz.engine.effects.behold import validate_behold_selector
+from commanderblitz.engine.effects.behold import (
+    CHOOSE_TYPE_AXES,
+    names_chosen_type,
+    validate_behold_selector,
+)
 from commanderblitz.engine.effects.selectors import validate_selector
 from commanderblitz.engine.effects.values import (
     validate_counter_kind,
@@ -207,6 +211,16 @@ def _compile_cost(
         validate_selector(exile_hand, f"{where}.cost.exile_from_hand")
     if model.behold is not None:
         validate_behold_selector(model.behold, f"{where}.cost.behold")
+    if model.choose_type is not None:
+        _validate_choose_type(model, where, binds_spell=binds_spell)
+    elif binds_spell and model.behold is not None and names_chosen_type(model.behold):
+        # A spell has chosen nothing while it is being cast, so "of the chosen
+        # type" with no `choose_type` to choose it matches nothing and the
+        # cost could never be paid -- the card would load and never be cast.
+        raise DslError(
+            f"{where}.cost.behold: a spell's behold of the chosen type needs "
+            f"'choose_type': 'creature_type' beside it to choose the type"
+        )
     if model.reveal_from_hand is not None:
         validate_behold_selector(
             model.reveal_from_hand, f"{where}.cost.reveal_from_hand", reveal=True
@@ -491,6 +505,30 @@ def _compile_cost(
     cost = Cost.from_spec(model.model_dump())
     assert cost is not None  # model_dump() is never None
     return cost
+
+
+def _validate_choose_type(model, where: str, *, binds_spell: bool) -> None:
+    """Load-time refusals for a ``choose_type`` cost -- Celestial Reunion's
+    "choose a creature type and behold two creatures of that type".
+
+    Each is a card that would load and do less than printed: a choice only a
+    spell's additional cost keeps (`Game._cast` binds it on the stack item, and
+    nothing else is handed a place to write it), a choice nothing pays a
+    behold with, and a behold that names a literal type and so ignores it.
+    """
+    at = f"{where}.cost.choose_type"
+    if model.choose_type not in CHOOSE_TYPE_AXES:
+        raise DslError(f"{at}: one of {list(CHOOSE_TYPE_AXES)}, got {model.choose_type!r}")
+    if not binds_spell:
+        raise DslError(
+            f"{at}: only a spell's 'additional_cost' (or one of its "
+            f"'additional_cost_options') keeps the chosen type for its effects"
+        )
+    if model.behold is None or not names_chosen_type(model.behold):
+        raise DslError(
+            f"{at}: needs a 'behold' whose 'subtypes' is exactly "
+            f'[{{"chosen_type_of": "self"}}] -- the creatures of the chosen type'
+        )
 
 
 def _validate_remove_counters_x(model, where: str, *, defines_x: bool) -> None:

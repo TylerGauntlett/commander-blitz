@@ -1,0 +1,65 @@
+{
+  "_comment": "Cards that exist only for tests/unit/mana/test_mana_spent_of_color.py. Never part of a deck list. `t_wistful_probe` is Wistfulness's shape: two enters triggers each behind 'if {X}{X} was spent to cast it', on a {3}{G/U}{G/U} creature with evoke {G/U}{G/U}. `t_green_tally` gains life equal to the green mana spent on it, so the count itself is observable, on a cost whose generic part green mana can pay.",
+  "cards": [
+    {
+      "id": "t_wistful_probe",
+      "name": "Test Wistful Probe",
+      "oracle_text": "When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.\nWhen this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.\nEvoke {G/U}{G/U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+      "mana_cost": "{3}{G/U}{G/U}",
+      "evoke": "{G/U}{G/U}",
+      "types": ["Creature"],
+      "subtypes": ["Elemental"],
+      "colors": ["G", "U"],
+      "color_identity": ["G", "U"],
+      "power": 6,
+      "toughness": 5,
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self",
+            "condition": {"cmp": ">=", "left": {"mana_spent_of_color": "G"}, "right": {"const": 2}}
+          },
+          "targets": [
+            {"id": "t1", "kind": "permanent", "count": 1,
+             "selector": {"any_types": ["Artifact", "Enchantment"], "controller": "opponent", "zone": "battlefield"}}
+          ],
+          "effects": [{"op": "exile", "objects": {"target": "t1"}}]
+        },
+        {
+          "kind": "triggered",
+          "text": "When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self",
+            "condition": {"cmp": ">=", "left": {"mana_spent_of_color": "U"}, "right": {"const": 2}}
+          },
+          "effects": [
+            {"op": "draw", "player": "you", "amount": {"const": 2}},
+            {"op": "discard", "player": "you", "amount": {"const": 1}}
+          ]
+        },
+        {
+          "kind": "triggered",
+          "text": "Evoke {G/U}{G/U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+          "trigger": {"event": "self_enters", "condition": {"evoked": true}},
+          "effects": [{"op": "sacrifice", "objects": {"self_only": true}}]
+        }
+      ]
+    },
+    {
+      "id": "t_green_tally",
+      "name": "Test Green Tally",
+      "oracle_text": "You gain life equal to the amount of green mana spent to cast this spell.",
+      "mana_cost": "{2}{G}",
+      "types": ["Sorcery"],
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "spell_effects": [
+        {"op": "gain_life", "player": "you", "amount": {"mana_spent_of_color": "G"}}
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ from .effects.values import evaluate_value, object_mana_value
 from .enums import Keyword, Zone
 from .events import EventType
 from .mana import OTHER_PAYMENT
-from .objects import FINALITY, GameObject
+from .objects import FINALITY, NO_MANA_BY_COLOR, GameObject
 from .player_statics import counter_placement_replacements, counters_prohibited
 from .structs import CONVOKED_BINDING, CastThisWayLink, LastKnown
 from .temp_effects import end_redirects_to, end_source_bound
@@ -303,6 +303,11 @@ def move_object(
         # face is the trap: a creature Broodmoth returned wears a flying
         # counter, dies with flying, and must not come back again.
         had_keywords = sorted(_seen.keywords)
+        # And its subtypes, derived, for the same look-back: "whenever a
+        # **Mutant** you control dies" (Jenova, Ancient Calamity) is about a
+        # creature an `add_subtype` op made one, which the printed face never
+        # says. See `triggers.departed_subtypes`.
+        had_subtypes = sorted(str(s) for s in _seen.subtypes)
         # And for the same reason, into any record a cost made of this
         # permanent: Station reads "the tapped creature's power" at resolution,
         # as the creature last existed on the battlefield if it has gone. See
@@ -325,6 +330,7 @@ def move_object(
     else:
         had_power = had_toughness = 0
         had_keywords = []
+        had_subtypes = None
     # Who sacrificed it, snapshotted with the rest: `reset_permanent_state` puts
     # control back to the owner on the way out, and "whenever **you** sacrifice"
     # is about the player who did it -- a different answer for a stolen
@@ -351,6 +357,11 @@ def move_object(
     # "when this dies" must not hear its departure (603.10a looks back at the
     # shell). An Ashcloud Phoenix that dies face down stays in the graveyard.
     left_face_down = was_on_battlefield and obj.face_down
+    # And its copiable values (707.2), for the same reason: the copy effect it
+    # was under goes with `reset_permanent_state`, and "create a token that's a
+    # copy of **it**" (Ashling, the Limitless) about a permanent that has left
+    # copies it as it last existed on the battlefield (608.2h).
+    left_copiable = obj.copiable_values() if was_on_battlefield else None
     # "If that mana is spent on a creature spell, **it gains haste until end of
     # turn**" (Arena of Glory). Snapshotted for `left_with`'s reason and carried
     # the other way: `reset_permanent_state` empties it a few lines below, and
@@ -434,6 +445,16 @@ def move_object(
 
     obj.left_with = left_with
     obj.left_face_down = left_face_down
+    obj.left_copiable = left_copiable
+    if to_zone is Zone.BATTLEFIELD and obj.enters_copy_effect is not None:
+        # A token copy of a permanent that was copying something arrives as
+        # that copy (707.2): after the reset, which clears `copying`, and
+        # before anything reads the arriving face -- its replacements and the
+        # enters event are the copied card's, as for a copy applied as a
+        # permanent enters (614.1b).
+        obj.apply_copy_effect(obj.enters_copy_effect)
+        obj.enters_copy_effect = None
+        card = state.card_of(obj)
     if to_zone is Zone.BATTLEFIELD:
         obj.mana_granted_keywords = mana_granted_keywords
         obj.mana_spent_origins = mana_spent_origins
@@ -568,6 +589,7 @@ def move_object(
             had_toughness=had_toughness,
             had_auras=had_auras,
             had_keywords=had_keywords,
+            had_subtypes=had_subtypes,
             # 1/0 for `was_attacking`'s reason; a trigger filter's `modified`
             # answers a departure from it (`triggers.departed_modified`).
             was_modified=1 if was_modified else 0,
@@ -591,6 +613,7 @@ def move_object(
                 card=card.id,
                 was_creature=was_creature,
                 had_auras=had_auras,
+                had_subtypes=had_subtypes,
                 was_modified=1 if was_modified else 0,
             )
         if to_zone is Zone.GRAVEYARD:
@@ -607,6 +630,7 @@ def move_object(
                 had_toughness=had_toughness,
                 had_auras=had_auras,
                 had_keywords=had_keywords,
+                had_subtypes=had_subtypes,
                 # 1/0 for `was_attacking`'s reason.
                 was_modified=1 if was_modified else 0,
             )
@@ -2139,6 +2163,13 @@ def _enter_battlefield(
         # Escape (702.138c) asks the same thing of the same arrival: a
         # permanent that escaped, left and came back did not escape this time.
         obj.cast_escaped = False
+        # A granted evoke's sacrifice is owed by the evoked cast alone.
+        obj.cast_evoke_sacrifice = False
+        # And so is a printed one (702.74a, "if its evoke cost was paid"): a
+        # reanimated Mulldrifter was not cast at all, and stays.
+        obj.cast_evoked = False
+        # And "if {G}{G} was spent to cast it": nothing was, this time.
+        obj.mana_spent_by_color = NO_MANA_BY_COLOR
     # A fresh arrival answers for nothing that happened before it.
     obj.left_with = ()
     # What it carried in, so the counters it enters with -- and only those --
@@ -2213,6 +2244,7 @@ def _enter_battlefield(
                 ):
                     exception = {}
                 obj.copying = copy_on_arrival
+                obj.copy_overrides_with_copy = False
                 obj.copying_until_eot = replacement.get("duration") == "end_of_turn"
                 added = exception.get("add_keywords")
                 obj.copying_keywords = frozenset(added) if added else None

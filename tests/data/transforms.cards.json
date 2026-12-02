@@ -1,0 +1,92 @@
+{
+  "_comment": "Shapes for tests/unit/triggers/test_transforms.py. t_tf_front // t_tf_back is Ashling, Rekindled // Ashling, Rimebound reduced to bare effects: the front's 'enters or transforms into' line is two triggered abilities claiming one printed sentence, the back's 'transforms into' line is one, and both faces can turn over for {1}. The front's tap ability returns it transformed, which is entering transformed and not transforming. t_tf_cult is Cult of the Waxing Moon's 'Whenever a permanent you control transforms into a non-Human creature', with the filter narrowed to Werewolf (a trigger filter has no not_subtypes) and the token reduced to a life gain.",
+  "cards": [
+    {
+      "id": "t_tf_front",
+      "name": "Test Moonfront",
+      "oracle_text": "Whenever this creature enters or transforms into Test Moonfront, you gain 1 life.\n{1}: Transform this creature.\n{T}: Exile this creature, then return it to the battlefield transformed under its owner's control.",
+      "mana_cost": "{1}{G}",
+      "types": ["Creature"],
+      "subtypes": ["Human", "Peasant"],
+      "power": 2,
+      "toughness": 2,
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "back_face": "t_tf_back",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "Whenever this creature enters or transforms into Test Moonfront, you gain 1 life.",
+          "trigger": {"event": "self_enters", "source": "self"},
+          "effects": [{"op": "gain_life", "player": "you", "amount": {"const": 1}}]
+        },
+        {
+          "kind": "triggered",
+          "text": "Whenever this creature enters or transforms into Test Moonfront, you gain 1 life.",
+          "trigger": {"event": "transforms", "source": "self"},
+          "effects": [{"op": "gain_life", "player": "you", "amount": {"const": 1}}]
+        },
+        {
+          "kind": "activated",
+          "text": "{1}: Transform this creature.",
+          "cost": {"mana": "{1}"},
+          "effects": [{"op": "transform"}]
+        },
+        {
+          "kind": "activated",
+          "text": "{T}: Exile this creature, then return it to the battlefield transformed under its owner's control.",
+          "cost": {"tap": true},
+          "effects": [
+            {"op": "exile_and_return", "objects": {"self_only": true}, "face": "back"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_tf_back",
+      "name": "Test Moonback",
+      "oracle_text": "Whenever this creature transforms into Test Moonback, draw a card.\n{1}: Transform this creature.",
+      "types": ["Creature"],
+      "subtypes": ["Werewolf"],
+      "power": 3,
+      "toughness": 3,
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "Whenever this creature transforms into Test Moonback, draw a card.",
+          "trigger": {"event": "transforms", "source": "self"},
+          "effects": [{"op": "draw", "player": "you", "amount": {"const": 1}}]
+        },
+        {
+          "kind": "activated",
+          "text": "{1}: Transform this creature.",
+          "cost": {"mana": "{1}"},
+          "effects": [{"op": "transform"}]
+        }
+      ]
+    },
+    {
+      "id": "t_tf_cult",
+      "name": "Test Waxing Cult",
+      "oracle_text": "Whenever a permanent you control transforms into a Werewolf, you gain 2 life.",
+      "mana_cost": "{1}{G}",
+      "types": ["Enchantment"],
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "Whenever a permanent you control transforms into a Werewolf, you gain 2 life.",
+          "trigger": {
+            "event": "transforms",
+            "controller": "you",
+            "filter": {"subtypes": ["Werewolf"]}
+          },
+          "effects": [{"op": "gain_life", "player": "you", "amount": {"const": 2}}]
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, NamedTuple
 
 from .enums import COLOR_ORDER, COLORLESS, Color
@@ -829,6 +829,35 @@ class Pip(NamedTuple):
         """
         return _permits(self.restriction, purpose)
 
+    @property
+    def locks_generic(self) -> bool:
+        """Jegantha's "this mana can't be spent to pay generic mana costs"."""
+        return self.restriction is not None and not self.restriction.generic
+
+
+class Spendable(tuple):
+    """:meth:`ManaPool.spendable`'s answer: six counts, and which can't pay generic.
+
+    A tuple so every caller that hands the pool to :func:`solve_payment` keeps
+    handing it six integers. ``locked`` rides beside them: per symbol, how many
+    of those units carry Jegantha's "can't be spent to pay generic mana costs"
+    and so may pay only a coloured, hybrid or ``{C}`` pip. ``None``, the
+    overwhelmingly common case, is a pool with none, and the solver then runs
+    exactly as it always has.
+    """
+
+    locked: tuple[int, ...] | None
+
+    def __new__(cls, counts: Iterable[int], locked: Sequence[int] | None = None) -> Spendable:
+        out = super().__new__(cls, counts)
+        out.locked = tuple(locked) if locked is not None and any(locked) else None
+        return out
+
+
+def locks_generic(restriction: ManaRestriction | None) -> bool:
+    """Does mana under ``restriction`` refuse the generic part of a cost?"""
+    return restriction is not None and not restriction.generic
+
 
 @dataclass(frozen=True)
 class SpentMana:
@@ -841,6 +870,10 @@ class SpentMana:
 
     #: Sunburst and converge -- which colours were spent, generic included.
     colors: frozenset[str] = frozenset()
+    #: **How much** of each colour was spent, in `COLOR_ORDER`, generic
+    #: included -- "if {G}{G} was spent to cast it" (Wistfulness). `colors`
+    #: above is a set, so it cannot tell one green from two.
+    color_amounts: tuple[int, ...] = (0,) * len(COLOR_ORDER)
     #: "When **that mana** is spent..." -- which permanents' mana abilities made
     #: the mana this payment consumed. Path of Ancestry, Opal Palace.
     sources: frozenset[int] = frozenset()
@@ -968,15 +1001,26 @@ class ManaPool:
 
         Returns ``amounts`` untouched when nothing in the pool is restricted,
         which is every pool in almost every game.
+
+        The answer is a :class:`Spendable`: the same six counts, plus how many
+        of them can't pay generic mana (Jegantha), so the solver can plan the
+        generic part of a cost on the rest alone.
         """
         counts: list[int] | None = None
+        locked: list[int] | None = None
         for i, pips in enumerate(self.tags):
             for pip in pips:
-                if pip.restriction is not None and not pip.permits(purpose):
+                if pip.restriction is None:
+                    continue
+                if not pip.permits(purpose):
                     if counts is None:
                         counts = list(self.amounts)
                     counts[i] -= 1
-        return tuple(self.amounts) if counts is None else tuple(counts)
+                elif pip.locks_generic:
+                    if locked is None:
+                        locked = _zeros()
+                    locked[i] += 1
+        return Spendable(self.amounts if counts is None else counts, locked)
 
     def total(self) -> int:
         return sum(self.amounts)
@@ -1044,7 +1088,12 @@ class ManaPool:
         return ManaPool(self.amounts, self.tags)
 
     def _take(
-        self, index: int, count: int, purpose: SpendPurpose | None = None
+        self,
+        index: int,
+        count: int,
+        purpose: SpendPurpose | None = None,
+        *,
+        generic: bool = False,
     ) -> list[Pip]:
         """Deduct ``count`` pips of one symbol and report who made them.
 
@@ -1062,6 +1111,12 @@ class ManaPool:
         left. The two must agree -- a take that reached past the permission
         would spend Klauth's mana on an ability while the offer said it could
         not be.
+
+        ``generic`` is whether these pips pay the generic part of the cost.
+        A pip that can't (Jegantha's) is skipped over then, and taken **first**
+        otherwise: a coloured pip it pays is one an ordinary mana of that
+        colour is kept free for the generic part, which is the order
+        :func:`satisfies` planned in.
         """
         pips = self.tags[index]
         if all(pip.restriction is None for pip in pips):
@@ -1071,11 +1126,19 @@ class ManaPool:
             del pips[cut:]
             return taken
         usable = [i for i, pip in enumerate(pips) if pip.permits(purpose)]
+        if generic:
+            usable = [i for i in usable if not pips[i].locks_generic]
+        else:
+            # Taken from the end: the locked pips go last so they go first,
+            # newest first within each kind.
+            usable = [i for i in usable if not pips[i].locks_generic] + [
+                i for i in usable if pips[i].locks_generic
+            ]
         if len(usable) < count:
             raise ValueError("pool cannot cover requirement with this purpose")
         chosen = usable[len(usable) - count :]
-        taken = [pips[i] for i in chosen]
-        for i in reversed(chosen):
+        taken = [pips[i] for i in sorted(chosen)]
+        for i in sorted(chosen, reverse=True):
             del pips[i]
         self.amounts[index] -= count
         return taken
@@ -1123,10 +1186,19 @@ class ManaPool:
         spend_triggers: list[ManaSpendTrigger] = []
         # One entry per pip with a known source -- see `SpentMana.origins`.
         origins: list[ManaOrigin] = []
+        # Per colour, counted where the pips are taken -- coloured, hybrid and
+        # generic alike -- so every unit of a colour is one, whichever part of
+        # the cost it paid. See `SpentMana.color_amounts`.
+        by_color = [0] * len(COLOR_ORDER)
 
         # The pool as this payment may spend it, kept in step with every take
         # below: a restricted pip is not in these counts and is not taken.
-        avail = list(self.spendable(purpose))
+        spendable = self.spendable(purpose)
+        avail = list(spendable)
+        # Of those, the ones that can't pay generic mana (Jegantha), kept in
+        # step the same way. `_take` spends them first on every pip that is
+        # not generic, so `locked[i]` falls by `min(locked[i], count)`.
+        locked = list(spendable.locked) if spendable.locked is not None else None
 
         def record(taken: list[Pip]) -> None:
             nonlocal rider
@@ -1143,9 +1215,18 @@ class ManaPool:
                 if tag is not None and not any(tag is seen for seen in spend_triggers):
                     spend_triggers.append(tag)
 
-        def take(index: int, count: int) -> None:
+        def take(index: int, count: int, *, generic: bool = False) -> None:
             avail[index] -= count
-            record(self._take(index, count, purpose))
+            if index < len(COLOR_ORDER):
+                by_color[index] += count
+            taken = self._take(index, count, purpose, generic=generic)
+            if locked is not None:
+                locked[index] -= sum(1 for pip in taken if pip.locks_generic)
+            record(taken)
+
+        def free(index: int) -> int:
+            """What of ``avail[index]`` may pay generic mana."""
+            return avail[index] - (locked[index] if locked is not None else 0)
 
         remaining_generic = req.generic
         for i in range(N_SYMBOLS):
@@ -1161,7 +1242,15 @@ class ManaPool:
         # looser rule here could take a symbol the solver was relying on for a
         # coloured pip and strand the payment halfway through.
         if req.hybrid:
-            chosen = assign_hybrid(list(avail), req.hybrid, remaining_generic)
+            if locked is None:
+                chosen = assign_hybrid(list(avail), req.hybrid, remaining_generic)
+            else:
+                chosen = assign_hybrid(
+                    [free(i) for i in range(N_SYMBOLS)],
+                    req.hybrid,
+                    remaining_generic,
+                    list(locked),
+                )
             if chosen is None:
                 raise ValueError("pool cannot cover hybrid requirement")
             for pip, symbol in zip(req.hybrid, chosen, strict=True):
@@ -1174,16 +1263,17 @@ class ManaPool:
         # Pay generic from the most plentiful symbols first so scarce colours are
         # preserved for later spells in the same step.  Deterministic by index.
         while remaining_generic > 0:
-            best = max(range(N_SYMBOLS), key=lambda i: (avail[i], -i))
-            if avail[best] <= 0:
+            best = max(range(N_SYMBOLS), key=lambda i: (free(i), -i))
+            if free(best) <= 0:
                 raise ValueError("pool cannot cover generic requirement")
-            amount = min(avail[best], remaining_generic)
-            take(best, amount)
+            amount = min(free(best), remaining_generic)
+            take(best, amount, generic=True)
             remaining_generic -= amount
             if best < len(COLOR_ORDER):
                 spent.add(COLOR_ORDER[best].value)
         return SpentMana(
             colors=frozenset(spent),
+            color_amounts=tuple(by_color),
             sources=frozenset(made_by),
             source_traits=frozenset(made_by_traits),
             origins=tuple(origins),
@@ -1239,6 +1329,9 @@ ACTIVATE = "activate"
 #: has to say yes to these too, and a purpose of ``None`` cannot carry that
 #: yes without also handing it to every count that has no payment in mind.
 OTHER = "other"
+#: The key of a restriction that narrows which pip mana pays rather than what it
+#: pays for -- see :attr:`ManaRestriction.generic`.
+GENERIC = "generic"
 
 
 @dataclass(frozen=True)
@@ -1426,6 +1519,15 @@ class ManaRestriction:
     #: nonartifact spell", which leaves a ward price payable). There is no
     #: spell or source to name, so nothing narrower is meaningful.
     other: tuple[RestrictionGroup, ...] = ()
+    #: May this mana pay the **generic** part of a cost? -- "This mana can't be
+    #: spent to pay generic mana costs" (Jegantha, the Wellspring). A question
+    #: about *which pip* a unit of mana pays rather than what the payment is
+    #: for, so it is answered by the solver and the pool (`satisfies`,
+    #: `ManaPool.spend`) and never by :func:`_permits`. ``False`` mana still
+    #: pays a coloured pip, either coloured half of a hybrid pip and a Phyrexian
+    #: pip paid with mana (107.4e); it never pays generic mana, nor the ``{2}``
+    #: half of a ``{2/W}`` pip, which is generic mana by another route.
+    generic: bool = True
     #: Does any group name :data:`CHOSEN_TYPE`?  Derived here rather than stored
     #: by the loader so it cannot drift from the groups it describes, and
     #: computed once at load so `costs.resolve_mana_restriction` can return an
@@ -1454,6 +1556,18 @@ class ManaRestriction:
             self, "dynamic", any(CHOSEN_TYPE in g.names() for g in self.cast + self.activate)
         )
 
+    @property
+    def purpose_free(self) -> bool:
+        """Does this restriction permit every payment, whatever it is for?
+
+        True of Jegantha's mana, whose only restriction is :attr:`generic`: it
+        pays for any spell, any ability and any other payment, and only *which
+        pip* it may pay is narrowed. :func:`_permits` answers yes for it even
+        with no purpose in mind, because there is no purpose it would refuse.
+        """
+        anything = (RestrictionGroup(),)
+        return self.cast == anything and self.activate == anything and self.other == anything
+
     def groups(self, kind: str) -> tuple[RestrictionGroup, ...]:
         if kind == OTHER:
             return self.other
@@ -1477,7 +1591,7 @@ def _permits(restriction: ManaRestriction | None, purpose: SpendPurpose | None) 
     source -- an under-count rather than an over-count, which is the safe
     direction for a number the AI reads.
     """
-    if restriction is None:
+    if restriction is None or restriction.purpose_free:
         return True
     if purpose is None:
         return False
@@ -1555,14 +1669,45 @@ def compile_restriction(spec: Any, where: str) -> ManaRestriction:
 
     Omitted, as on every "spend this mana only to …" card, it means "never",
     which is what those cards print: Cryptic Trilobite's mana pays no ward.
+
+    A fourth key, ``"generic"``, takes only ``false`` and narrows *which pip*
+    the mana may pay rather than what for: "This mana can't be spent to pay
+    generic mana costs" (Jegantha, the Wellspring). Alone it is the whole
+    restriction, and the three halves are then all unrestricted -- the printed
+    line forbids no spell, ability or payment:
+
+    ```jsonc
+    "mana_restriction": {"generic": false}
+    ```
+
+    Beside ``cast`` or ``activate`` the halves mean what they always mean,
+    omitted ones included, and the pip rule applies on top.
     """
     if isinstance(spec, Mapping):
-        unknown = sorted(set(spec) - {"cast", "activate", OTHER})
+        unknown = sorted(set(spec) - {"cast", "activate", OTHER, GENERIC})
         if unknown:
             raise DslError(
                 f"{where}: 'mana_restriction' names {unknown}; mana is only ever spent "
-                f"to 'cast' a spell, 'activate' an ability, or on an 'other' payment"
+                f"to 'cast' a spell, 'activate' an ability, or on an 'other' payment, "
+                f"and 'generic' says whether it may pay generic mana"
             )
+        if GENERIC in spec:
+            if spec[GENERIC] is not False:
+                # `true` is ordinary mana wearing a restriction, and a truthy
+                # anything-else is a typo that would load as one.
+                raise DslError(
+                    f"{where}.generic: takes only false -- \"this mana can't be spent "
+                    f"to pay generic mana costs\"; omit it for mana that can"
+                )
+            halves = {k: v for k, v in spec.items() if k != GENERIC}
+            if not halves:
+                return ManaRestriction(
+                    cast=(RestrictionGroup(),),
+                    activate=(RestrictionGroup(),),
+                    other=(RestrictionGroup(),),
+                    generic=False,
+                )
+            return replace(compile_restriction(halves, where), generic=False)
         other = spec.get(OTHER)
         if other is not None and other != WILDCARD:
             # Neither a spell nor a source stands behind a ward price or an
@@ -1943,12 +2088,22 @@ def parse_mana_production(text: str) -> tuple[int, ...]:
     return tuple(out)
 
 
-def satisfies(produced: Sequence[int], req: Requirement) -> bool:
+def satisfies(
+    produced: Sequence[int], req: Requirement, locked: Sequence[int] | None = None
+) -> bool:
     """Can ``produced`` pay ``req``?
 
     Colored (and ``{C}``) pips need their exact symbol; everything left over --
     of any symbol -- can pay generic.
+
+    ``locked`` is how many of ``produced`` can't pay generic mana, per symbol
+    (Jegantha, the Wellspring). They go to the coloured pips first and then to
+    hybrid ones, and whatever of them is left over pays nothing: spending one on
+    a pip of its colour frees an ordinary mana of that colour for the generic
+    part, so no other order pays a cost this one cannot.
     """
+    if locked is not None and any(locked):
+        return _satisfies_locked(produced, req, locked)
     surplus = 0
     for i in range(N_SYMBOLS):
         have = produced[i]
@@ -1966,8 +2121,29 @@ def satisfies(produced: Sequence[int], req: Requirement) -> bool:
     return assign_hybrid(left, req.hybrid, req.generic) is not None
 
 
+def _satisfies_locked(
+    produced: Sequence[int], req: Requirement, locked: Sequence[int]
+) -> bool:
+    """:func:`satisfies` for a pool some of which can't pay generic mana."""
+    free = [produced[i] - locked[i] for i in range(N_SYMBOLS)]
+    held = list(locked)
+    for i in range(N_SYMBOLS):
+        need = req.colored[i]
+        if produced[i] < need:
+            return False
+        from_locked = min(held[i], need)
+        held[i] -= from_locked
+        free[i] -= need - from_locked
+    if not req.hybrid:
+        return sum(free) >= req.generic
+    return assign_hybrid(free, req.hybrid, req.generic, held) is not None
+
+
 def assign_hybrid(
-    left: list[int], pips: Sequence[HybridPip], generic: int
+    left: list[int],
+    pips: Sequence[HybridPip],
+    generic: int,
+    locked: list[int] | None = None,
 ) -> list[int] | None:
     """Pick a half for each hybrid pip, or ``None`` if the mana cannot cover them.
 
@@ -1987,21 +2163,33 @@ def assign_hybrid(
     different symbols, and any rule-of-thumb that picks "most plentiful first"
     gets that wrong.  Real costs carry at most three hybrid pips, so the search
     is tiny -- and it never runs at all for a cost without them.
+
+    ``locked`` is mana that can't pay generic mana (Jegantha), counted apart
+    from ``left``: a pip taking symbol *i* takes a locked one first, for
+    :func:`satisfies`' reason, and the generic total -- ``{2/W}``'s ``{2}``
+    half included, which is generic mana by another route -- is met from
+    ``left`` alone.
     """
     if not pips:
         return [] if sum(left) >= generic else None
 
     pip, rest = pips[0], pips[1:]
     for i in sorted(pip.symbols):
-        if left[i] > 0:
+        if locked is not None and locked[i] > 0:
+            locked[i] -= 1
+            tail = assign_hybrid(left, rest, generic, locked)
+            locked[i] += 1
+            if tail is not None:
+                return [i, *tail]
+        elif left[i] > 0:
             left[i] -= 1
-            tail = assign_hybrid(left, rest, generic)
+            tail = assign_hybrid(left, rest, generic, locked)
             left[i] += 1
             if tail is not None:
                 return [i, *tail]
     if pip.generic is not None:
         # "{2/W}" paid the expensive way: two mana of anything at all.
-        tail = assign_hybrid(left, rest, generic + pip.generic)
+        tail = assign_hybrid(left, rest, generic + pip.generic, locked)
         if tail is not None:
             return [-1, *tail]
     return None
@@ -2018,18 +2206,31 @@ def solve_payment(
     ordinary board; a bounded backtracking search catches the awkward cases
     (duals covering two different pips, filter lands, and so on).
     """
-    base = tuple(pool.amounts) if isinstance(pool, ManaPool) else tuple(pool)
-    if satisfies(base, req):
+    if isinstance(pool, ManaPool):
+        spendable = Spendable(
+            pool.amounts,
+            [sum(1 for pip in pips if pip.locks_generic) for pips in pool.tags],
+        )
+    else:
+        spendable = pool if isinstance(pool, Spendable) else Spendable(pool)
+    base = tuple(spendable)
+    # Mana that can't pay generic (Jegantha): what the pool already holds, and
+    # whether any source would make more. With neither -- every board but a
+    # handful -- `locked` stays None and the solver runs exactly as before.
+    base_locked = spendable.locked
+    locking = base_locked is not None or any(locks_generic(s.restriction) for s in sources)
+    locked = (base_locked or (0,) * N_SYMBOLS) if locking else None
+    if satisfies(base, req, locked):
         return Payment(taps=[], produced=base)
 
     ordered = sorted(sources, key=lambda s: (s.sort_key, s.oid, s.ability_index))
     if not ordered:
         return None
 
-    greedy = _greedy_solve(base, req, ordered)
+    greedy = _greedy_solve(base, req, ordered, locked)
     if greedy is not None:
         return greedy
-    return _search_solve(base, req, ordered)
+    return _search_solve(base, req, ordered, locked)
 
 
 def max_affordable_x(
@@ -2116,8 +2317,20 @@ def _colour_abundance(sources: Iterable[ManaSource]) -> list[int]:
     return counts
 
 
+def _add_locked(
+    locked: tuple[int, ...] | None, source: ManaSource, option: Sequence[int]
+) -> tuple[int, ...] | None:
+    """``locked`` after tapping ``source`` for ``option`` -- see `solve_payment`."""
+    if locked is None or not locks_generic(source.restriction):
+        return locked
+    return tuple(locked[i] + option[i] for i in range(N_SYMBOLS))
+
+
 def _greedy_solve(
-    base: tuple[int, ...], req: Requirement, sources: Sequence[ManaSource]
+    base: tuple[int, ...],
+    req: Requirement,
+    sources: Sequence[ManaSource],
+    locked: tuple[int, ...] | None = None,
 ) -> Payment | None:
     produced = list(base)
     # Permanents already tapped in this plan.  Keyed by oid, not by position in
@@ -2154,6 +2367,7 @@ def _greedy_solve(
         )
         for i in range(N_SYMBOLS):
             produced[i] += option[i]
+        locked = _add_locked(locked, chosen, option)
         used.add(chosen.oid)
         taps.append((chosen.oid, chosen.ability_index, option_index))
 
@@ -2165,13 +2379,17 @@ def _greedy_solve(
     # this one sort key.  Abundance is measured over the player's whole mana base
     # rather than the shrinking remainder, so a run of generic payments keeps
     # draining the same plentiful colour instead of alternating.
+    #
+    # Mana that can't pay generic goes last: it can only still help a hybrid
+    # pip, and tapped for a generic shortfall it is a permanent wasted.
     abundance = _colour_abundance(sources)
-    while not satisfies(produced, req):
+    while not satisfies(produced, req, locked):
         remaining = [s for s in sources if s.oid not in used and s.max_output() > 0]
         if not remaining:
             return None
         remaining.sort(
             key=lambda s: (
+                locks_generic(s.restriction),
                 -s.max_output(),
                 -min((abundance[i] for i in s.producible()), default=0),
                 0 if s.is_land else 1,
@@ -2184,6 +2402,7 @@ def _greedy_solve(
         )
         for i in range(N_SYMBOLS):
             produced[i] += option[i]
+        locked = _add_locked(locked, source, option)
         used.add(source.oid)
         taps.append((source.oid, source.ability_index, option_index))
 
@@ -2191,7 +2410,10 @@ def _greedy_solve(
 
 
 def _search_solve(
-    base: tuple[int, ...], req: Requirement, sources: Sequence[ManaSource]
+    base: tuple[int, ...],
+    req: Requirement,
+    sources: Sequence[ManaSource],
+    locked: tuple[int, ...] | None = None,
 ) -> Payment | None:
     """Bounded depth-first fallback over "skip this source / use option k"."""
     n = len(sources)
@@ -2217,12 +2439,13 @@ def _search_solve(
         produced: tuple[int, ...],
         taps: list[tuple[int, int, int]],
         tapped: set[int],
+        locked: tuple[int, ...] | None,
     ):
         nonlocal nodes
         nodes += 1
         if nodes > MAX_SOLVER_NODES:
             return None
-        if satisfies(produced, req):
+        if satisfies(produced, req, locked):
             return Payment(taps=list(taps), produced=produced)
         if idx >= n:
             return None
@@ -2237,14 +2460,14 @@ def _search_solve(
             for option_index, option in options:
                 nxt = tuple(produced[i] + option[i] for i in range(N_SYMBOLS))
                 taps.append((source.oid, source.ability_index, option_index))
-                found = recurse(idx + 1, nxt, taps, tapped)
+                found = recurse(idx + 1, nxt, taps, tapped, _add_locked(locked, source, option))
                 taps.pop()
                 if found is not None:
                     return found
             tapped.discard(source.oid)
-        return recurse(idx + 1, produced, taps, tapped)
+        return recurse(idx + 1, produced, taps, tapped, locked)
 
-    return recurse(0, base, [], set())
+    return recurse(0, base, [], set(), locked)
 
 
 def format_symbols(amounts: Iterable[int]) -> str:

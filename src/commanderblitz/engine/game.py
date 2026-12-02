@@ -34,6 +34,8 @@ from .casting import (
     convoke_payments,
     convoke_pips,
     deferred_target_spec,
+    evoke_grant_owes_sacrifice,
+    evoke_grant_reads_as_evoked,
     granted_escape_permission,
     granted_retrace_permission,
     life_x_ceiling,
@@ -72,7 +74,8 @@ from .costs import (
     spell_purpose,
     split_amount,
 )
-from .division import divided_damage, division_amount, division_caps, fits_division
+from .division import ask_damage_division, divided_damage, division_caps, fits_division
+from .division import divide as _divide
 from .effects.context import EffectContext, ask_mode, ask_objects, ask_targets, ask_x, ask_yes_no
 from .effects.modes import (
     ask_repeated_modes,
@@ -89,11 +92,13 @@ from .legality import _targets_read_x
 from .mana import N_SYMBOLS, OTHER_PAYMENT, ManaCost, format_symbols, max_affordable_x
 from .player import PlayerState
 from .player_statics import (
+    PERMANENT_TYPE_SLOTS,
     ability_mana_tax,
     any_color_added_on_tap,
     blitz_cost_reduction,
     cast_lock_min_x,
     graveyard_cast_permissions,
+    graveyard_land_permission,
     library_top_cast_permissions,
     own_graveyard_cast_permission,
     player_doubles_mana_from,
@@ -389,6 +394,14 @@ class Game:
             # Scion): a land is one of them, so the drop spends the group the
             # way a cast does, in the same ledger slot legality reads.
             state.turn_ledger.activated(played.playable_group, GRAVEYARD_CAST_SLOT)
+        if played.zone is Zone.GRAVEYARD:
+            # "…you may play a land … from your graveyard" -- Muldrotha's
+            # land use, in its own slot beside the casts. The drop is still a
+            # land drop (305.2), counted above; this is only which permission
+            # it spent, the one legality offered it under.
+            billed = graveyard_land_permission(state, pid, played)
+            if billed is not None and billed[1]:
+                state.turn_ledger.activated(billed[0].oid, PERMANENT_TYPE_SLOTS["Land"])
         # A modal DFC played as its land half shows that face from the moment it
         # arrives, and the flag is set *before* the move so the enters-the-
         # battlefield replacements are read off the land rather than off the
@@ -628,6 +641,9 @@ class Game:
             # and this charge being made -- at which point a re-derived price
             # would be `None` and the spell would be charged its printed cost.
             cost = ManaCost.parse(action.warp)
+        elif action.granted_evoke is not None:
+            # A granted evoke's price, off the answer for `warp`'s reason.
+            cost = ManaCost.parse(action.granted_evoke)
         elif action.impending and card.impending is not None:
             cost = card.impending[0]
         elif action.bestowed and card.bestow is not None:
@@ -1078,6 +1094,16 @@ class Game:
             if own_graveyard_cast_permission(state, pid, oid):
                 permission = oid
                 granting = None
+            elif action.graveyard_type is not None:
+                # Muldrotha: the type the line named is the type billed, in
+                # that type's own slot on the granting permanent.
+                granting = _graveyard_cast_permission(
+                    state, pid, card, oid, pay_life=False, as_type=action.graveyard_type
+                )
+                if granting is not None:
+                    state.turn_ledger.activated(
+                        granting.oid, PERMANENT_TYPE_SLOTS[action.graveyard_type]
+                    )
             else:
                 # The lane the line was offered in: a life line priced at the
                 # mana value is a `pay_life_instead` permission's (Eye of
@@ -1091,7 +1117,8 @@ class Game:
                     granting = _graveyard_cast_permission(state, pid, card, oid, pay_life=False)
             if granting is not None:
                 permission = granting.oid
-                state.turn_ledger.activated(granting.oid, GRAVEYARD_CAST_SLOT)
+                if action.graveyard_type is None:
+                    state.turn_ledger.activated(granting.oid, GRAVEYARD_CAST_SLOT)
 
                 for source_obj, static in graveyard_cast_permissions(state, pid):
                     if source_obj.oid != granting.oid:
@@ -1174,7 +1201,12 @@ class Game:
             # under 601.2g. What the promise then *buys* the opponent is an
             # ordinary effect on the card, and it happens on resolution.
             gift_to=action.gift_to,
-            evoked=action.evoked,
+            # A granted evoke is evoke (702.74a): the spell is evoked for every
+            # reader of the flag, unless the card's slot is dash or blitz.
+            evoked=action.evoked
+            or (action.granted_evoke is not None and evoke_grant_reads_as_evoked(card)),
+            # And the rule owes the sacrifice the card prints no sentence for.
+            evoke_sacrifice=action.granted_evoke is not None and evoke_grant_owes_sacrifice(card),
             warped=action.warp is not None,
             blitzed=action.blitzed,
             impending=action.impending,
@@ -1602,28 +1634,19 @@ class Game:
         Returns the same ``{target_id: [[oid, n], ...]}`` shape, for the stack
         item's ``bindings["distribution"]``.
         """
-        wanted = divided_damage(card)
-        if not wanted:
+        if not divided_damage(card):
             return {}
-        state = self.state
-        declared = declared_by_spec(card.specs_for_modes(modes), targets)
-        ctx = EffectContext(state=state, controller=pid, source_oid=oid, source_name=card.name)
-        out: dict[str, list[list[int]]] = {}
-        for effect in wanted:
-            target_id = str(effect["divided"])
-            oids = [r.id for r in declared.get(target_id, ()) if r.kind == "object"]
-            if not oids:
-                continue
-            total = division_amount(state, pid, oid, effect, x=x)
-            out[target_id] = yield from _divide(
-                ctx,
+        return (
+            yield from ask_damage_division(
+                self.state,
                 pid,
-                oids,
-                total,
-                lambda left: f"Divide {card.name}: 1 more damage to which target? ({left} left)",
-                "divide_damage",
+                oid,
+                card.name,
+                card.spell_effects,
+                declared_by_spec(card.specs_for_modes(modes), targets),
+                x=x,
             )
-        return out
+        )
 
     def _ask_pay_generic(
         self,
@@ -2798,15 +2821,3 @@ def _deal_deck(state: GameState, pid: int, deck: DeckList, registry: CardRegistr
     state.rng.shuffle(player.library)
 
 
-def _divide(ctx: EffectContext, pid: int, oids, total: int, prompt, purpose: str):
-    """601.2d's division: one each, then the rest one at a time.
-
-    Reaches every legal division and asks nothing when the split is forced --
-    as many targets as there is to divide, or a single target. ``prompt`` is
-    given how many are left to place. Returns ``[[oid, n], ...]``.
-    """
-    shares = dict.fromkeys(oids, 1)
-    for left in range(total - len(oids), 0, -1):
-        picked = yield from ask_objects(ctx, prompt(left), list(oids), 1, 1, pid, purpose)
-        shares[picked[0] if picked else oids[0]] += 1
-    return [[oid, n] for oid, n in shares.items()]

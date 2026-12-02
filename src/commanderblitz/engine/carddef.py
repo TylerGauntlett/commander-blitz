@@ -15,6 +15,7 @@ import json
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
 from .enums import AbilityKind, CardType, Keyword, Step, Supertype, Zone
@@ -485,6 +486,16 @@ class Cost:
     #: (601.2a). A matching permanent does not pay it, which is the whole
     #: difference from behold; nothing moves, and the reveal is the price.
     reveal_from_hand: Mapping[str, Any] | None = None
+    #: "As an additional cost to cast this spell, you may **choose a creature
+    #: type and behold two creatures of that type**" -- Celestial Reunion.
+    #: ``"creature_type"``, the only axis, always beside a `behold` whose
+    #: selector names the type as ``{"chosen_type_of": "self"}``. The type is
+    #: chosen as the cost is paid (601.2h), among the types that behold could
+    #: actually be paid with, and rides on the stack item (`CAST_CHOSEN_TYPE`)
+    #: to be written onto the spell as it resolves -- so ``spell_effects`` read
+    #: it back the way a permanent's abilities read a type chosen as it
+    #: entered. See `effects.behold.chosen_type_counts`.
+    choose_type: str | None = None
     #: The Eldrazi processor cost -- "Put **a card an opponent owns** from
     #: exile into that player's graveyard" (Void Attendant), "put **two cards
     #: your opponents own** from exile into their owners' graveyards" (Ulamog's
@@ -712,6 +723,7 @@ class Cost:
             reveal_from_hand=(
                 dict(spec["reveal_from_hand"]) if spec.get("reveal_from_hand") else None
             ),
+            choose_type=(str(spec["choose_type"]) if spec.get("choose_type") else None),
             process=int(spec.get("process", 0) or 0),
             mana_reduction=(
                 dict(spec["mana_reduction"]) if spec.get("mana_reduction") else None
@@ -870,6 +882,8 @@ class Cost:
             parts.append(f"Exile {count} from your hand")
         if self.behold:
             count = self.behold.get("count", 1)
+            if self.choose_type:
+                parts.append("Choose a creature type")
             parts.append("Behold" if count == 1 else f"Behold {count}")
         if self.reveal_from_hand:
             count = self.reveal_from_hand.get("count", 1)
@@ -2086,6 +2100,10 @@ class CardDef:
     #: to it. Zero means no vanishing. The abilities are already on the card:
     #: the loader lowered them (`loader._vanishing_abilities`).
     vanishing: int = 0
+    #: Companion (702.139a) -- the printed deckbuilding condition, kept so gate
+    #: 3 can hold the "Companion — …" line to it. Read by nothing in a game: the
+    #: ability functions only outside the game, and this engine has none.
+    companion: str | None = None
     #: Madness -- the price of casting it out of the exile a discard sent it to.
     madness: ManaCost | None = None
     #: Miracle -- the price of casting it as the first card drawn this turn.
@@ -2234,6 +2252,34 @@ class CardDef:
     @property
     def is_basic(self) -> bool:
         return Supertype.BASIC.value in self.supertypes
+
+    @cached_property
+    def cda_subtypes(self) -> frozenset[str]:
+        """The subtypes this face's own characteristic-defining abilities add.
+
+        "Changeling (This object is every creature type.)" -- 702.73a, and 604.3
+        has a CDA function in **every** zone, so the card is an Elemental in a
+        hand, a library, a graveyard and on the stack exactly as on the
+        battlefield. The DSL writes one as an unconditional `add_subtype` static
+        whose `affects` is the card alone (``self_only``); a conditional one is
+        an ordinary static that works only on the battlefield. A
+        ``{"chosen_type_of": "self"}`` entry is skipped -- a card that is not a
+        permanent has chosen nothing.
+
+        Derived from `abilities` rather than compiled beside them, so a face
+        made with `dataclasses.replace` (a copy, a printed-face reader's
+        rewrite) answers for the abilities it carries. The readers that union
+        it in say which faces must not: a face already holding derived types.
+        """
+        out: set[str] = set()
+        for ability in self.abilities:
+            static = ability.static if ability.is_static else None
+            if not static or static.get("condition") or static.get("effect") != "add_subtype":
+                continue
+            if dict(static.get("affects") or {}) != {"self_only": True}:
+                continue
+            out.update(sub for sub in static.get("subtypes", ()) if isinstance(sub, str))
+        return frozenset(out)
 
     @property
     def any_number_in_deck(self) -> bool:
@@ -2784,3 +2830,26 @@ BLITZ_DIES_DRAW = Ability(
     active_zones=(Zone.BATTLEFIELD,),
 )
 _RULES_ABILITIES.append(BLITZ_DIES_DRAW)
+
+
+#: Evoke's sacrifice (702.74a) for a permanent cast for a **granted** evoke
+#: cost: "When this permanent enters, if its evoke cost was paid, its
+#: controller sacrifices it."
+#:
+#: Rules-supplied for exalted's reason: "Elemental permanent spells you cast
+#: from your hand gain evoke {4}" (Ashling, the Limitless) hands evoke to a
+#: card that prints no such sentence. `triggers._candidate_abilities` yields it
+#: for a battlefield permanent whose `cast_evoke_sacrifice` is set, with that
+#: permanent as the source, and the flag is the "if its evoke cost was paid":
+#: it is written by the evoked resolution alone. A card that prints evoke
+#: writes this trigger itself, on `{"evoked": true}`, and never has the flag
+#: (`casting.evoke_grant_owes_sacrifice`).
+EVOKE_SACRIFICE = Ability(
+    kind=AbilityKind.TRIGGERED,
+    index=-len(_RULES_ABILITIES) - 1,
+    text="Evoke (it's sacrificed when it enters)",
+    trigger=TriggerSpec(event="self_enters"),
+    effects=({"op": "sacrifice", "objects": {"zone": "battlefield", "self_only": True}},),
+    active_zones=(Zone.BATTLEFIELD,),
+)
+_RULES_ABILITIES.append(EVOKE_SACRIFICE)

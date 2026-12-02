@@ -1,0 +1,31 @@
+{
+  "_comment": "Shapes for tests/unit/damage/test_divided_damage_on_trigger.py. t_dt_fury is Fury's enters trigger on a plain creature: 4 damage divided among any number of target creatures and/or planeswalkers, divided as the trigger is put on the stack. The walls the tests aim at are t_dd_wall, from divided_damage.cards.json.",
+  "cards": [
+    {
+      "id": "t_dt_fury",
+      "name": "Test Divided Fury",
+      "oracle_text": "When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or planeswalkers.",
+      "mana_cost": "{1}{R}",
+      "types": ["Creature"],
+      "subtypes": ["Elemental"],
+      "power": 3,
+      "toughness": 3,
+      "colors": ["R"],
+      "color_identity": ["R"],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "text": "When this creature enters, it deals 4 damage divided as you choose among any number of target creatures and/or planeswalkers.",
+          "trigger": {"event": "self_enters"},
+          "targets": [
+            {"id": "t1", "kind": "permanent", "count": "any",
+             "selector": {"any_types": ["Creature", "Planeswalker"], "controller": "any"}}
+          ],
+          "effects": [
+            {"op": "damage", "amount": {"const": 4}, "divided": "t1"}
+          ]
+        }
+      ]
+    }
+  ]
+}

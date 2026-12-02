@@ -1251,6 +1251,14 @@ FLASH_PERMISSION_DURATIONS = ("this_turn", "until_your_next_turn")
 #: Progenitor's Icon killed in response still grants its flash.
 ACTIVATION_CHOSEN_TYPE = "source_chosen_type"
 
+#: The binding a spell's stack item carries the creature type its caster
+#: chose while paying a ``choose_type`` additional cost in (Celestial
+#: Reunion's "choose a creature type and behold two creatures of that type").
+#: Written by `costs.pay`, bound on the item by `Game._cast`, copied with the
+#: rest of the bindings by a spell copy (707.10), and written onto the spell's
+#: `chosen_type` by `stack._resolve_spell` before its effects run.
+CAST_CHOSEN_TYPE = "cast_chosen_type"
+
 
 #: The durations a `LifeFloor` may carry.
 LIFE_FLOOR_DURATIONS = ("this_turn",)
@@ -1786,6 +1794,13 @@ class StackItem:
     #: that has blitz this way prints none of them -- and read at the same
     #: moment, in `_place_after_resolution`. A printed blitz is `evoked`.
     blitzed: bool = False
+    #: Cast for a **granted** evoke cost (702.74a, `Action.granted_evoke`) on a
+    #: card whose own text does not sacrifice it -- `warped`'s kind of flag,
+    #: the rider being the rule's. Copied onto the object as
+    #: `cast_evoke_sacrifice` just before the permanent enters, so
+    #: `triggers._candidate_abilities` hears its arrival. Whether the spell is
+    #: *evoked* is `evoked`, set beside this by `Game._cast`.
+    evoke_sacrifice: bool = False
     #: Cast for its **impending** cost (702.176a). `warped`'s kind of flag --
     #: every rider is the rule's -- and read at the same moment: copied onto
     #: the object as `cast_impending` just before the permanent enters, so the
@@ -1866,6 +1881,8 @@ class StackItem:
     granted_ability: Ability | None = None
     #: See `TriggerInstance.mana_spent`. A copy keeps it (706.10).
     mana_spent: bool = False
+    #: See `TriggerInstance.face`.
+    face: str = ""
 
     @property
     def is_spell(self) -> bool:
@@ -1925,6 +1942,14 @@ class TriggerInstance:
     #: flag to step from one to the other. A flag beside the index rather than
     #: an index of its own, because the rider is not in any abilities list.
     mana_spent: bool = False
+    #: The id of the face the ability is printed on, snapshotted as it
+    #: triggered. A transforming permanent can turn over before its trigger
+    #: resolves -- Ashling, Rimebound's two first-main-phase triggers, where the
+    #: one that pays {R} to transform resolves first -- and its index then
+    #: names an ability of the *other* face. 113.7a: the ability resolves as
+    #: the one that triggered, so `stack.ability_of` reads this face's list
+    #: whenever the source no longer shows it.
+    face: str = ""
 
 
 @dataclass

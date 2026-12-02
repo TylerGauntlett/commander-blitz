@@ -1,0 +1,87 @@
+{
+  "_comment": "Shapes for tests/unit/statics/test_changeling_every_creature_type.py. t_cect_changeling is a changeling written with the 'all_creature_types' spelling; t_cect_elk_lord pumps Elks and t_cect_time_lord_lord pumps Time Lords, two types no closed changeling list carried; t_cect_vault is Mutavault's animation.",
+  "cards": [
+    {
+      "id": "t_cect_changeling",
+      "name": "Test Every-Type Changeling",
+      "oracle_text": "Changeling (This card is every creature type.)",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Creature"],
+      "subtypes": ["Shapeshifter"],
+      "power": 1,
+      "toughness": 1,
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Changeling (This card is every creature type.)",
+          "effect": "add_subtype",
+          "affects": {"self_only": true},
+          "subtypes": "all_creature_types"
+        }
+      ]
+    },
+    {
+      "id": "t_cect_elk_lord",
+      "name": "Test Elk Lord",
+      "oracle_text": "Elks you control get +1/+1.",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Enchantment"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Elks you control get +1/+1.",
+          "effect": "buff",
+          "affects": {"subtypes": ["Elk"]},
+          "power": {"const": 1},
+          "toughness": {"const": 1}
+        }
+      ]
+    },
+    {
+      "id": "t_cect_time_lord_lord",
+      "name": "Test Time Lord Lord",
+      "oracle_text": "Time Lords you control get +0/+2.",
+      "mana_cost": "{1}{G}",
+      "colors": ["G"],
+      "color_identity": ["G"],
+      "types": ["Enchantment"],
+      "abilities": [
+        {
+          "kind": "static",
+          "text": "Time Lords you control get +0/+2.",
+          "effect": "buff",
+          "affects": {"subtypes": ["Time Lord"]},
+          "power": {"const": 0},
+          "toughness": {"const": 2}
+        }
+      ]
+    },
+    {
+      "id": "t_cect_vault",
+      "name": "Test Every-Type Vault",
+      "oracle_text": "{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+      "types": ["Land"],
+      "abilities": [
+        {
+          "kind": "activated",
+          "text": "{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+          "cost": {"mana": "{1}"},
+          "effects": [
+            {
+              "op": "animate",
+              "power": {"const": 2},
+              "toughness": {"const": 2},
+              "types": ["Creature"],
+              "subtypes": "all_creature_types",
+              "objects": {"zone": "battlefield", "self_only": true}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

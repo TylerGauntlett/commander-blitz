@@ -13,15 +13,15 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Effect ops](#effect-ops) | 192 |
 | [Selectors](#selectors) | 84 |
 | [Player specs](#player-specs) | 10 |
-| [Values](#values) | 80 |
-| [Conditions](#conditions) | 38 |
-| [Trigger events](#trigger-events) | 68 |
+| [Values](#values) | 81 |
+| [Conditions](#conditions) | 39 |
+| [Trigger events](#trigger-events) | 69 |
 | [Trigger filters](#trigger-filters) | 41 |
-| [Static effects](#static-effects) | 116 |
-| [Player-wide statics](#player-wide-statics) | 54 |
+| [Static effects](#static-effects) | 117 |
+| [Player-wide statics](#player-wide-statics) | 55 |
 | [Grantable statics](#grantable-statics) | 52 |
 | [Cost reduction](#cost-reduction) | 9 |
-| [Ability costs](#ability-costs) | 38 |
+| [Ability costs](#ability-costs) | 39 |
 | [Card-level costs](#card-level-costs) | 36 |
 | [Keywords](#keywords) | 47 |
 | [Card types and supertypes](#card-types-and-supertypes) | 12 |
@@ -36,7 +36,7 @@ The vocabulary of the card DSL, one table per family, with the names read off th
 | [Mana rider ops](#mana-rider-ops) | 7 |
 | [Delayed-trigger keys](#delayed-trigger-keys) | 5 |
 | [Card-level face keys](#card-level-face-keys) | 6 |
-| [Card-level rider keys](#card-level-rider-keys) | 24 |
+| [Card-level rider keys](#card-level-rider-keys) | 25 |
 | [Engine events](#engine-events) | 89 |
 
 ## Effect ops
@@ -153,7 +153,7 @@ Every `op` an `effects` list may name. Each takes a spec dict; the common fields
 | `ungoad` | Board |  | End every goad on creatures, any goader and any clock; a `goaded` static still applies. | ["…is no longer goaded" — ungoad](card-dsl-cookbook.md#is-no-longer-goaded--ungoad) |
 | `untap` | Board |  | Untap permanents. | [Untapping on somebody else's turn](card-dsl-cookbook.md#untapping-on-somebody-elses-turn) |
 | `add_color` | Modify |  | Permanents gain a colour in addition to their others, for as long as they stay on the battlefield; no duration, no type or size. | ["It's a black Zombie in addition to its other colors and types"](card-dsl-cookbook.md#its-a-black-zombie-in-addition-to-its-other-colors-and-types) |
-| `add_subtype` | Modify |  | Permanents gain a subtype in addition to their others, for good, for a duration, or `while_counter` (with `counter`) for as long as a counter of that kind stays on it. | ["It becomes a Vampire in addition to its other types"](card-dsl-cookbook.md#it-becomes-a-vampire-in-addition-to-its-other-types) |
+| `add_subtype` | Modify |  | Permanents gain a subtype in addition to their others, for good, for a duration, or `while_counter` (with `counter`) for as long as a counter of that kind stays on it; `"subtypes": "all_creature_types"` is every creature type. | ["It becomes a Vampire in addition to its other types"](card-dsl-cookbook.md#it-becomes-a-vampire-in-addition-to-its-other-types) |
 | `animate` | Modify |  | A permanent becomes a creature, or another type (types, P/T, colors), for a duration; `exact` replaces, `keep_colors` keeps the colours, a non-creature animation may omit P/T, `keep_pt` keeps a Vehicle's own size (on itself, or on a target or selector narrowed to Vehicles). | [Creature-lands](card-dsl-cookbook.md#creature-lands) |
 | `become_level` | Modify |  | A Class becomes level N. | [Classes](card-dsl-cookbook.md#classes) |
 | `change_text` | Modify |  | Replace one creature type or color word with another in its text. | [change_text — "replacing all instances of one creature type"](card-dsl-cookbook.md#change_text--replacing-all-instances-of-one-creature-type) |
@@ -170,7 +170,7 @@ Every `op` an `effects` list may name. Each takes a spec dict; the common fields
 | `add_energy` | Life & damage |  | A player gets N energy counters ({E}). | [Energy](card-dsl-cookbook.md#energy) |
 | `add_poison` | Life & damage |  | A player gets N poison counters. | [Effect ops](card-dsl.md#effect-ops) |
 | `cant_lose_the_game` | Life & damage |  | A player can't lose and opponents can't win, for a duration. | [Effect ops](card-dsl.md#effect-ops) |
-| `damage` | Life & damage | yes | A source deals N damage to objects or players; `excess_to` spills over; `defender_of` hits what a creature is attacking; `divided` splits it among a target spec as the spell is cast; `as` records how much was actually dealt. | [damage's excess_to](card-dsl.md#damages-excess_to) |
+| `damage` | Life & damage | yes | A source deals N damage to objects or players; `excess_to` spills over; `defender_of` hits what a creature is attacking; `divided` splits it among a target spec as the spell is cast or the trigger is put on the stack; `as` records how much was actually dealt. | [damage's excess_to](card-dsl.md#damages-excess_to) |
 | `damage_life_floor` | Life & damage |  | Damage can't reduce a player's life below N this turn. | [Damage can't take you below 1](card-dsl-cookbook.md#damage-cant-take-you-below-1) |
 | `double_player_counters` | Life & damage |  | Each named player gets as many more of each kind of counter they have. | [Doubling a player's counters](card-dsl-cookbook.md#doubling-a-players-counters) |
 | `exchange_life_total` | Life & damage |  | Exchange a player's life total with the source creature's toughness (701.12), in full or not at all. | [Exchanging a life total with a toughness](card-dsl-cookbook.md#exchanging-a-life-total-with-a-toughness) |
@@ -395,7 +395,8 @@ Every head a value expression may have, anywhere a number is expected. Defined u
 | `loop_value` | The current item of an enclosing `for_each`. | [Value expressions](card-dsl.md#value-expressions) |
 | `loyalty_activations_this_turn` | Loyalty abilities the player activated this turn. | [Counting an event rather than the board](card-dsl.md#counting-an-event-rather-than-the-board) |
 | `mana_spent_from` | Units of mana spent to cast this whose source matched a `paid_by`-style filter ("for each mana from a Desert"). | [mana_spent_from — how much of the payment came from a kind of permanent](card-dsl.md#mana_spent_from--how-much-of-the-payment-came-from-a-kind-of-permanent) |
-| `mana_spent_of` | Mana of a color actually spent to cast this. | [mana_spent_of — what was paid, not what is printed](card-dsl.md#mana_spent_of--what-was-paid-not-what-is-printed) |
+| `mana_spent_of` | Total mana actually spent to cast an object, every color and colorless. | [mana_spent_of — what was paid, not what is printed](card-dsl.md#mana_spent_of--what-was-paid-not-what-is-printed) |
+| `mana_spent_of_color` | Units of one color (`W`/`U`/`B`/`R`/`G`) spent to cast this, generic part included ("if {G}{G} was spent"). | [mana_spent_of_color — how much of one color was spent](card-dsl.md#mana_spent_of_color--how-much-of-one-color-was-spent) |
 | `mana_symbols` | Pips of a color, or of any of a list of colors, among a pool's mana costs (chroma, devotion). | [Counting mana symbols](card-dsl.md#counting-mana-symbols) |
 | `mana_value_of` | Mana value of an object (summed over a pool). | [Value expressions](card-dsl.md#value-expressions) |
 | `max` | The greatest of several values. | [Value expressions](card-dsl.md#value-expressions) |
@@ -456,6 +457,7 @@ Every head a condition may have: an effect's `if`, a trigger's intervening `cond
 | `escaped` | The source was cast for its escape cost (702.138c-d), or resolved from that spell. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
 | `evoked` | The source was cast with evoke. | [Conditions](card-dsl.md#conditions) |
 | `exists` | A selector finds at least one object. | [Conditions](card-dsl.md#conditions) |
+| `foretold` | This spell was a foretold card when it was cast from exile (702.143), whatever cost was paid. | ["If this spell was foretold"](card-dsl.md#if-this-spell-was-foretold) |
 | `gift_promised` | A gift was promised as this spell was cast. | [Gift — a promise made to one opponent, for nothing](card-dsl-cookbook.md#gift--a-promise-made-to-one-opponent-for-nothing) |
 | `has_city_s_blessing` | The player has the city's blessing (ascend). | [Ascend](card-dsl-cookbook.md#ascend) |
 | `has_flag` | The source carries a word written by `set_flag`. | ["If this creature hasn't been exerted this turn"](card-dsl-cookbook.md#if-this-creature-hasnt-been-exerted-this-turn) |
@@ -546,6 +548,7 @@ Every `event` a trigger may name, and the engine event each one listens to. Defi
 | `state` | `state` | A state holds (603.8): the trigger's `state` condition; no event. | [state — "When there are four or more page counters on this artifact"](card-dsl.md#state--when-there-are-four-or-more-page-counters-on-this-artifact) |
 | `surveils` | `surveilled` | A player surveils, once per surveil after its cards are placed (never for surveil 0); `nth` counts that player's surveils this turn. | [Surveil — the surveil op and the surveils trigger](card-dsl-cookbook.md#surveil--the-surveil-op-and-the-surveils-trigger) |
 | `token_created` | `token_created` | A token is created. | [Triggers](card-dsl.md#triggers) |
+| `transforms` | `transformed` | A permanent transforms in place (701.28); the subject is that permanent, showing the face it turned to. | [transforms — "Whenever this creature transforms into …"](card-dsl.md#transforms--whenever-this-creature-transforms-into-) |
 | `turned_face_up` | `turned_face_up` | A face-down permanent is turned face up; the subject is that permanent, face up. | ["When this creature is turned face up"](card-dsl-cookbook.md#when-this-creature-is-turned-face-up) |
 | `upkeep` | `upkeep` | At the beginning of the upkeep. | [Triggers](card-dsl.md#triggers) |
 | `wins_clash` | `clashed` | A clashing player wins a clash (701.23b), whatever made it; a lost or tied clash fires nothing. | [Clash](card-dsl-cookbook.md#clash) |
@@ -611,7 +614,7 @@ Every `effect` a `kind: "static"` ability may name. *Player-wide* ones take `aff
 | `ability_cost_reduction` |  | yes | Activated abilities of a class (`equip`, or `any` beside `targeting`, `first_each_turn` or `from_graveyard`) cost less; `first_during_your_turn` limits it to your first matching activation of your turn; `first_each_turn` to your first activation each turn of an ability whose source matches `affects`, mana abilities included; `from_graveyard` to abilities of cards in your graveyard; `mana_floor` stops its cut where the cost keeps that many mana. | [A static that discounts another permanent's activated ability](card-dsl.md#a-static-that-discounts-another-permanents-activated-ability) |
 | `activate_loyalty_as_though_instant` |  | yes | The player may activate loyalty abilities any time they could cast an instant. | [Static abilities](card-dsl.md#static-abilities) |
 | `add_mana_on_tap` | yes |  | Whenever a matching permanent is tapped for mana, add extra mana. | [Static abilities](card-dsl.md#static-abilities) |
-| `add_subtype` |  | yes | Matching permanents have an extra subtype; a printed one with `off_battlefield` also reaches matching spells you control and cards you own in every other zone. | ["…is the chosen type in addition to its other types"](card-dsl-cookbook.md#is-the-chosen-type-in-addition-to-its-other-types) |
+| `add_subtype` |  | yes | Matching permanents have an extra subtype; a printed one with `off_battlefield` also reaches matching spells you control and cards you own in every other zone; `"subtypes": "all_creature_types"` is every creature type (changeling). | ["…is the chosen type in addition to its other types"](card-dsl-cookbook.md#is-the-chosen-type-in-addition-to-its-other-types) |
 | `all_damage_wither` |  |  | All damage to creatures, from every source, is dealt as -1/-1 counters. | ["All damage is dealt as though its source had wither"](card-dsl-cookbook.md#all-damage-is-dealt-as-though-its-source-had-wither) |
 | `assign_damage_as_though_unblocked` |  | yes | Matching creatures' controller may have each, when blocked, assign all its combat damage as though it weren't blocked. | [Combat damage as though it weren't blocked](card-dsl-cookbook.md#combat-damage-as-though-it-werent-blocked) |
 | `attack_despite_defender` |  | yes | Matching creatures can attack as though they didn't have defender (`defending`: only the players it names). | [Attacking as though it didn't have defender](card-dsl-cookbook.md#attacking-as-though-it-didnt-have-defender) |
@@ -640,7 +643,7 @@ Every `effect` a `kind: "static"` ability may name. *Player-wide* ones take `aff
 | `cant_search_library` | yes |  | The player can't search libraries. | ["Can't cause their controller to search their library"](card-dsl-cookbook.md#cant-cause-their-controller-to-search-their-library) |
 | `cant_win_the_game` | yes |  | The player can't win the game. | [Static abilities](card-dsl.md#static-abilities) |
 | `cast_as_though_flash` | yes |  | The player may cast matching spells as though they had flash. | [Static abilities](card-dsl.md#static-abilities) |
-| `cast_from_graveyard` | yes |  | The player may cast matching spells from their graveyard, narrowed to cards surveilled this turn by `surveilled_this_turn`, for life equal to their mana value with `pay_life_instead`, for an escape cost with `escape`, or with retrace's land discard on top with `grants_retrace`; with `active_zones: ["graveyard"]`, the card may cast itself from there. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
+| `cast_from_graveyard` | yes |  | The player may cast matching spells from their graveyard, narrowed to cards surveilled this turn by `surveilled_this_turn`, for life equal to their mana value with `pay_life_instead`, for an escape cost with `escape`, or with retrace's land discard on top with `grants_retrace`; metered once per permanent type, the type a multi-type card is billed as named by its cast line, with `per_permanent_type`; with `active_zones: ["graveyard"]`, the card may cast itself from there. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
 | `cast_from_library_top` | yes |  | The player may cast spells from the top of their library: for life with `pay_life_instead`, or matching `affects_spells` at the printed cost, granting `cast_gains_keywords` to what is cast that way. | [Static abilities](card-dsl.md#static-abilities) |
 | `cast_only_at_sorcery_speed` | yes |  | The player may cast matching spells only at sorcery speed. | [Static abilities](card-dsl.md#static-abilities) |
 | `combat_damage_by_toughness` |  | yes | Matching creatures assign combat damage equal to their toughness rather than their power. | [Combat damage equal to toughness](card-dsl-cookbook.md#combat-damage-equal-to-toughness) |
@@ -663,6 +666,7 @@ Every `effect` a `kind: "static"` ability may name. *Player-wide* ones take `aff
 | `goaded` |  | yes | Matching creatures are goaded by the static's controller while it applies. | [Goaded for as long as a static applies](card-dsl-cookbook.md#goaded-for-as-long-as-a-static-applies) |
 | `grant_ability` |  |  | Matching permanents have one of the card's `grantable_abilities`. | [grant_ability as a static, and where the line now runs](card-dsl-cookbook.md#grant_ability-as-a-static-and-where-the-line-now-runs) |
 | `grant_blitz` | yes |  | Matching creature spells the player casts have blitz at their own mana cost. | [grant_blitz — blitz at a spell's own mana cost](card-dsl-cookbook.md#grant_blitz--blitz-at-a-spells-own-mana-cost) |
+| `grant_evoke` | yes |  | Matching spells the player casts from hand have evoke for a price. | [grant_evoke — evoke for a price handed to spells you cast from hand](card-dsl-cookbook.md#grant_evoke--evoke-for-a-price-handed-to-spells-you-cast-from-hand) |
 | `grant_exiled_abilities` |  |  | Matching permanents have every activated ability of the cards of `types` exiled with this permanent. | [grant_exiled_abilities — abilities lent by the cards exiled with a permanent](card-dsl-cookbook.md#grant_exiled_abilities--abilities-lent-by-the-cards-exiled-with-a-permanent) |
 | `grant_graveyard_abilities` |  |  | Matching permanents have every activated ability of the cards of `types` in the controller's graveyard. | [grant_graveyard_abilities — abilities lent by the cards in your graveyard](card-dsl-cookbook.md#grant_graveyard_abilities--abilities-lent-by-the-cards-in-your-graveyard) |
 | `grant_keyword` |  | yes | Matching permanents have keywords. | [Static abilities](card-dsl.md#static-abilities) |
@@ -684,7 +688,7 @@ Every `effect` a `kind: "static"` ability may name. *Player-wide* ones take `aff
 | `no_hand_limit` | yes |  | The player has no maximum hand size. | [Static abilities](card-dsl.md#static-abilities) |
 | `note_exiled_mana_value` |  |  | This permanent notes the mana value of each card put into exile while it is on the battlefield; read back by `greatest_noted_exile_mana_value`. | [A size read off the mana values noted as cards are exiled](card-dsl-cookbook.md#a-size-read-off-the-mana-values-noted-as-cards-are-exiled) |
 | `opponents_cant_force_discard_or_sacrifice` | yes |  | Opponents' spells and abilities can't make the player discard or sacrifice. | ["Can't cause you to discard cards or sacrifice permanents"](card-dsl-cookbook.md#cant-cause-you-to-discard-cards-or-sacrifice-permanents) |
-| `play_lands_from_graveyard` | yes |  | The player may play lands from their graveyard: every land, or only those whose printed face matches `affects_spells`, or those surveilled this turn with `surveilled_this_turn`. | [Static abilities](card-dsl.md#static-abilities) |
+| `play_lands_from_graveyard` | yes |  | The player may play lands from their graveyard: every land, or only those whose printed face matches `affects_spells`, or those surveilled this turn with `surveilled_this_turn`; one a turn, as the land type's use, with `per_permanent_type`. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
 | `play_lands_from_library_top` | yes |  | The player may play lands from the top of their library. | [Static abilities](card-dsl.md#static-abilities) |
 | `player_hexproof` | yes |  | The player has hexproof: opponents' spells and abilities can't target them. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `player_protection` | yes |  | The player has protection from a quality: damage, targeting and enchanting by it. | [Protection](card-dsl-cookbook.md#protection) |
@@ -741,7 +745,7 @@ The static effects that describe the *player* rather than a characteristic, and 
 | `cant_search_library` | The player can't search libraries. | ["Can't cause their controller to search their library"](card-dsl-cookbook.md#cant-cause-their-controller-to-search-their-library) |
 | `cant_win_the_game` | The player can't win the game. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `cast_as_though_flash` | The player may cast matching spells as though they had flash. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
-| `cast_from_graveyard` | The player may cast matching spells from their graveyard, narrowed to cards surveilled this turn by `surveilled_this_turn`, for life equal to their mana value with `pay_life_instead`, for an escape cost with `escape`, or with retrace's land discard on top with `grants_retrace`; with `active_zones: ["graveyard"]`, the card may cast itself from there. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
+| `cast_from_graveyard` | The player may cast matching spells from their graveyard, narrowed to cards surveilled this turn by `surveilled_this_turn`, for life equal to their mana value with `pay_life_instead`, for an escape cost with `escape`, or with retrace's land discard on top with `grants_retrace`; metered once per permanent type, the type a multi-type card is billed as named by its cast line, with `per_permanent_type`; with `active_zones: ["graveyard"]`, the card may cast itself from there. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
 | `cast_from_library_top` | The player may cast spells from the top of their library: for life with `pay_life_instead`, or matching `affects_spells` at the printed cost, granting `cast_gains_keywords` to what is cast that way. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `cast_only_at_sorcery_speed` | The player may cast matching spells only at sorcery speed. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `damage_doesnt_cause_life_loss` | Damage dealt to the player causes no life loss; it is still dealt. | [Damage can't take you below 1](card-dsl-cookbook.md#damage-cant-take-you-below-1) |
@@ -754,6 +758,7 @@ The static effects that describe the *player* rather than a characteristic, and 
 | `free_cast_permission` | The player may cast matching spells without paying their mana cost. | [free_cast_permission — Dracogenesis' standing free cast](card-dsl-cookbook.md#free_cast_permission--dracogenesis-standing-free-cast) |
 | `freeze_opponent_lands` | The player's lands don't untap during their untap step. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `grant_blitz` | Matching creature spells the player casts have blitz at their own mana cost. | [grant_blitz — blitz at a spell's own mana cost](card-dsl-cookbook.md#grant_blitz--blitz-at-a-spells-own-mana-cost) |
+| `grant_evoke` | Matching spells the player casts from hand have evoke for a price. | [grant_evoke — evoke for a price handed to spells you cast from hand](card-dsl-cookbook.md#grant_evoke--evoke-for-a-price-handed-to-spells-you-cast-from-hand) |
 | `grant_miracle` | Matching cards in the player's hand have miracle for a price. | [grant_miracle — miracle handed to cards in your hand](card-dsl-cookbook.md#grant_miracle--miracle-handed-to-cards-in-your-hand) |
 | `grant_pay_generic_with` | Matching spells the player casts have convoke, improvise or delve. | [grant_pay_generic_with — "spells you cast have improvise"](card-dsl-cookbook.md#grant_pay_generic_with--spells-you-cast-have-improvise) |
 | `grant_warp` | Matching spells the player casts have warp for a price. | [grant_warp — a card-level price handed to somebody else's cards](card-dsl-cookbook.md#grant_warp--a-card-level-price-handed-to-somebody-elses-cards) |
@@ -765,7 +770,7 @@ The static effects that describe the *player* rather than a characteristic, and 
 | `must_attack_with_at_least_one_creature` | The player must attack with at least one creature each combat if able. | ["…must attack with at least one creature" — a requirement on a player](card-dsl-cookbook.md#must-attack-with-at-least-one-creature--a-requirement-on-a-player) |
 | `no_hand_limit` | The player has no maximum hand size. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `opponents_cant_force_discard_or_sacrifice` | Opponents' spells and abilities can't make the player discard or sacrifice. | ["Can't cause you to discard cards or sacrifice permanents"](card-dsl-cookbook.md#cant-cause-you-to-discard-cards-or-sacrifice-permanents) |
-| `play_lands_from_graveyard` | The player may play lands from their graveyard: every land, or only those whose printed face matches `affects_spells`, or those surveilled this turn with `surveilled_this_turn`. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
+| `play_lands_from_graveyard` | The player may play lands from their graveyard: every land, or only those whose printed face matches `affects_spells`, or those surveilled this turn with `surveilled_this_turn`; one a turn, as the land type's use, with `per_permanent_type`. | [Casting from the graveyard](card-dsl-cookbook.md#casting-from-the-graveyard) |
 | `play_lands_from_library_top` | The player may play lands from the top of their library. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `player_hexproof` | The player has hexproof: opponents' spells and abilities can't target them. | [Player-wide statics](card-dsl-cookbook.md#player-wide-statics) |
 | `player_protection` | The player has protection from a quality: damage, targeting and enchanting by it. | [Protection](card-dsl-cookbook.md#protection) |
@@ -794,7 +799,7 @@ The static effects a `grant_ability` static may hand to another permanent. Defin
 | `ability_cost_increase` | Activated abilities of a class (`equip`, or `any` beside `targeting`) cost more generic mana (`cost.mana`); `activated_by` names the activator, `targeting` is read against the chosen targets. | […and on activated abilities](card-dsl-cookbook.md#and-on-activated-abilities) |
 | `ability_cost_reduction` | Activated abilities of a class (`equip`, or `any` beside `targeting`, `first_each_turn` or `from_graveyard`) cost less; `first_during_your_turn` limits it to your first matching activation of your turn; `first_each_turn` to your first activation each turn of an ability whose source matches `affects`, mana abilities included; `from_graveyard` to abilities of cards in your graveyard; `mana_floor` stops its cut where the cost keeps that many mana. | [A static that discounts another permanent's activated ability](card-dsl.md#a-static-that-discounts-another-permanents-activated-ability) |
 | `activate_loyalty_as_though_instant` | The player may activate loyalty abilities any time they could cast an instant. | [grant_ability as a static, and where the line now runs](card-dsl-cookbook.md#grant_ability-as-a-static-and-where-the-line-now-runs) |
-| `add_subtype` | Matching permanents have an extra subtype; a printed one with `off_battlefield` also reaches matching spells you control and cards you own in every other zone. | ["…is the chosen type in addition to its other types"](card-dsl-cookbook.md#is-the-chosen-type-in-addition-to-its-other-types) |
+| `add_subtype` | Matching permanents have an extra subtype; a printed one with `off_battlefield` also reaches matching spells you control and cards you own in every other zone; `"subtypes": "all_creature_types"` is every creature type (changeling). | ["…is the chosen type in addition to its other types"](card-dsl-cookbook.md#is-the-chosen-type-in-addition-to-its-other-types) |
 | `assign_damage_as_though_unblocked` | Matching creatures' controller may have each, when blocked, assign all its combat damage as though it weren't blocked. | [Combat damage as though it weren't blocked](card-dsl-cookbook.md#combat-damage-as-though-it-werent-blocked) |
 | `attack_despite_defender` | Matching creatures can attack as though they didn't have defender (`defending`: only the players it names). | [Attacking as though it didn't have defender](card-dsl-cookbook.md#attacking-as-though-it-didnt-have-defender) |
 | `attack_tax` | Matching creatures can't attack unless their controller pays (`x_per_attacker`: {X} read off each attacker). | [Pricing an attack rather than forbidding it](card-dsl.md#pricing-an-attack-rather-than-forbidding-it) |
@@ -868,6 +873,7 @@ Every field an activated ability's `cost` (or a `may`'s `pay`) may carry -- the 
 |---|---|---|
 | `behold` | Behold: choose matching permanents you control or reveal matching cards from hand. | [behold — choose a permanent or reveal a card](card-dsl-cookbook.md#behold--choose-a-permanent-or-reveal-a-card) |
 | `blight` | Blight N: the payer puts N -1/-1 counters on a creature they control. | [blight — -1/-1 counters on a creature the payer chooses](card-dsl.md#blight---1-1-counters-on-a-creature-the-payer-chooses) |
+| `choose_type` | `"creature_type"`: choose a creature type as the cost is paid, then `behold` creatures of it; the spell reads it as `{"chosen_type_of": "self"}`. Spell additional costs only. | [behold — choose a permanent or reveal a card](card-dsl-cookbook.md#behold--choose-a-permanent-or-reveal-a-card) |
 | `discard` | Discard N cards. | [Costs](card-dsl.md#costs) |
 | `discard_hand` | Discard your hand: every card in it, no choice; an empty hand pays it. | [discard_hand — discard your hand as a cost](card-dsl.md#discard_hand--discard-your-hand-as-a-cost) |
 | `discard_selector` | …matching this selector. | [Costs](card-dsl.md#costs) |
@@ -1201,7 +1207,7 @@ The ops a mana ability may carry beside `add_mana` -- the painland's drawback. D
 |---|---|---|
 | `add_counters` | Put N counters of a kind on permanents (`objects`), or of a bound kind on players (`player`); `counter: {"binding": "counter"}` on a `counter_placed` trigger is the kind that placement put, and any other `{"binding": …}` a kind `choose_counter_kind` or `for_each_counter_kind` bound. `as` binds the number of counters that actually arrived (after replacements; none where they can't be put), read back with `{"binding": …}` -- Guinan's "two or more counters this way". | [A mana ability with a rider — the painland's drawback](card-dsl-cookbook.md#a-mana-ability-with-a-rider--the-painlands-drawback) |
 | `add_poison` | A player gets N poison counters. | [A mana ability with a rider — the painland's drawback](card-dsl-cookbook.md#a-mana-ability-with-a-rider--the-painlands-drawback) |
-| `damage` | A source deals N damage to objects or players; `excess_to` spills over; `defender_of` hits what a creature is attacking; `divided` splits it among a target spec as the spell is cast; `as` records how much was actually dealt. | [damage's excess_to](card-dsl.md#damages-excess_to) |
+| `damage` | A source deals N damage to objects or players; `excess_to` spills over; `defender_of` hits what a creature is attacking; `divided` splits it among a target spec as the spell is cast or the trigger is put on the stack; `as` records how much was actually dealt. | [damage's excess_to](card-dsl.md#damages-excess_to) |
 | `delayed_trigger` | Create a trigger that watches an event for a `duration` (the rest of the turn by default, or this combat). | [delayed_trigger — an ability that watches an event](card-dsl-cookbook.md#delayed_trigger--an-ability-that-watches-an-event) |
 | `gain_life` | A player gains N life. | [A mana ability with a rider — the painland's drawback](card-dsl-cookbook.md#a-mana-ability-with-a-rider--the-painlands-drawback) |
 | `lose_life` | A player loses N life; `as` records how much. | [A mana ability with a rider — the painland's drawback](card-dsl-cookbook.md#a-mana-ability-with-a-rider--the-painlands-drawback) |
@@ -1260,6 +1266,7 @@ Things a card says about itself that are neither a price nor a second face. Defi
 | `toxic` | Toxic N: the N, beside `toxic` in `keywords`. | [Toxic N](card-dsl-cookbook.md#toxic-n) |
 | `annihilator` | Annihilator N: the N, beside `annihilator` in `keywords`. | [Annihilator N](card-dsl-cookbook.md#annihilator-n) |
 | `vanishing` | Vanishing N: the time counters it enters with; the upkeep tick and the sacrifice are supplied. | [Vanishing — a permanent that counts itself out](card-dsl-cookbook.md#vanishing--a-permanent-that-counts-itself-out) |
+| `companion` | Companion: the printed deckbuilding condition, verbatim; inert in a game (702.139a). | [Companion — a keyword that works outside the game](card-dsl-cookbook.md#companion--a-keyword-that-works-outside-the-game) |
 | `morph_counter` | Megamorph: turns face up with a +1/+1 counter, beside `morph`. | [Face-down permanents — morph, megamorph and manifest](card-dsl-cookbook.md#face-down-permanents--morph-megamorph-and-manifest) |
 | `as_cast` | Named values fixed as the spell is cast, read by `spell_effects` as `{"binding": name}`. | ["As you cast this spell" — a value fixed at cast time](card-dsl-cookbook.md#as-you-cast-this-spell--a-value-fixed-at-cast-time) |
 
@@ -1350,7 +1357,7 @@ Every `EventType` the engine emits, and which trigger events listen to it. An ev
 | `tapped` | `becomes_tapped` |  | [Triggers](card-dsl.md#triggers) |
 | `time_counter_removed` |  |  | [Triggers](card-dsl.md#triggers) |
 | `token_created` | `token_created` |  | [Triggers](card-dsl.md#triggers) |
-| `transformed` |  |  | [Triggers](card-dsl.md#triggers) |
+| `transformed` | `transforms` |  | [Triggers](card-dsl.md#triggers) |
 | `turn_began` |  |  | [Triggers](card-dsl.md#triggers) |
 | `turn_skipped` |  |  | [Triggers](card-dsl.md#triggers) |
 | `turned_face_up` | `turned_face_up` |  | [Triggers](card-dsl.md#triggers) |

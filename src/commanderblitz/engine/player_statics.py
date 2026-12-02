@@ -24,6 +24,7 @@ from .characteristics import (
     chars,
     compare_pt,
     is_chosen_player_spec,
+    off_battlefield_face,
     prevention_reaches,
     resolve_chosen_color_list,
     resolve_chosen_colors,
@@ -3095,8 +3096,35 @@ def player_plays_lands_from_graveyard(state: GameState, pid: int) -> bool:
     return _player_static(state, pid, "play_lands_from_graveyard")
 
 
-def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> bool:
-    """Whether some `play_lands_from_graveyard` reaching ``pid`` covers *this* land.
+#: The ledger slots a ``per_permanent_type`` graveyard permission bills, one
+#: per permanent type (110.4a) -- Muldrotha, the Gravetide's "a land and a
+#: permanent spell **of each permanent type**". Keyed on the granting object
+#: through `TurnLedger.activations` like `casting.GRAVEYARD_CAST_SLOT` (-1)
+#: and below it, so neither a real ability index nor an ordinary
+#: graveyard-cast count shares a counter with them. One Muldrotha's land play
+#: and its casts read the same table: the land slot is the land play's.
+PERMANENT_TYPE_SLOTS: dict[str, int] = {
+    name: -2 - index
+    for index, name in enumerate(
+        ("Land", "Creature", "Artifact", "Enchantment", "Planeswalker", "Battle")
+    )
+}
+
+
+def permanent_type_slot_open(state: GameState, source: GameObject, type_name: str) -> bool:
+    """Is a ``per_permanent_type`` permission's ``type_name`` use unspent this turn?
+
+    One use per type per turn, counted per granting object -- two Muldrothas
+    are two creatures a turn, the way two Edgars are two artifacts.
+    """
+    slot = PERMANENT_TYPE_SLOTS.get(type_name)
+    return slot is not None and not state.turn_ledger.activations(source.oid, slot)
+
+
+def graveyard_land_permission(
+    state: GameState, pid: int, obj: GameObject
+) -> tuple[GameObject, bool] | None:
+    """The `play_lands_from_graveyard` a drop of *this* land would use, if any.
 
     The per-card half of the permission. Crucible of Worlds prints no filter and
     lets every land out; Hazezon, Shaper of Sand's "Desert lands" and Titania,
@@ -3108,8 +3136,17 @@ def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> b
 
     Eye of Duskmantle's ``surveilled_this_turn`` is asked of the land's
     *object*, for `graveyard_cast_arrival_ok`'s reason.
+
+    A ``per_permanent_type`` permission -- Muldrotha's "you may play a land
+    … from your graveyard" -- covers a land only while its land use is unspent
+    this turn, and an unmetered one is preferred to it: a drop Crucible could
+    make by itself spends nothing, so Muldrotha's use is not taken for no
+    reason. Returned as ``(grantor, metered)``; `Game._play_land` bills the
+    grantor's land slot when ``metered``, so the permission offered and the
+    permission spent are the same one.
     """
     card = state.card_of(obj)
+    metered: tuple[GameObject, bool] | None = None
     for source, static in _active_player_statics(state, "play_lands_from_graveyard"):
         if not _reaches_player(source, static, pid):
             continue
@@ -3119,9 +3156,21 @@ def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> b
         if ways is not None and not obj.arrived_in_graveyard_this_turn(state.turn, ways):
             continue
         filt = static.get("affects_spells")
-        if filt is None or _matches_printed(card, filt):
-            return True
-    return False
+        if filt is not None and not _matches_printed(card, filt):
+            continue
+        if not static.get("per_permanent_type"):
+            return source, False
+        if metered is None and permanent_type_slot_open(state, source, "Land"):
+            metered = (source, True)
+    return metered
+
+
+def graveyard_land_play_allows(state: GameState, pid: int, obj: GameObject) -> bool:
+    """Whether some `play_lands_from_graveyard` reaching ``pid`` covers *this* land.
+
+    `graveyard_land_permission`, as a yes or no.
+    """
+    return graveyard_land_permission(state, pid, obj) is not None
 
 
 def graveyard_cast_permissions(
@@ -3405,6 +3454,42 @@ def granted_warp_cost(state: GameState, pid: int, card: CardDef) -> str | None:
         if not filt or not price:
             # The loader requires both. Defaulting either here would hand warp
             # to every card in the hand, or hand it over free.
+            continue
+        who = str(filt.get("controller", "you"))
+        if who == "you" and source_obj.controller != pid:
+            continue
+        if who == "opponent" and source_obj.controller == pid:
+            continue
+        resolved = resolve_chosen_colors(resolve_chosen_subtypes(filt, source_obj), source_obj)
+        if _matches_printed(card, resolved):
+            return str(price)
+    return None
+
+
+def granted_evoke_cost(state: GameState, pid: int, card: CardDef) -> str | None:
+    """The evoke cost a static hands this card as ``pid`` casts it, or None.
+
+    "Elemental permanent spells you cast from your hand gain evoke {4} as you
+    cast them" -- Ashling, the Limitless. `granted_warp_cost`'s shape with
+    evoke's rider (702.74a): a second price beside the printed one, and a
+    permanent cast for it is sacrificed when it enters. The price is a fact
+    about the granter (``evoke_cost``), so it is read here and carried on the
+    action (`Action.granted_evoke`) for `Action.warp`'s reason.
+
+    Hand-only, and not through a zone key on the filter: "from your hand" is
+    the printed sentence, and the engine offers a printed evoke from the hand
+    alone too, so `casting._cast_options` asks only for a card in a hand.
+
+    **The first grant wins**, for `granted_warp_cost`'s reason.
+    """
+    for source_obj, static in _active_player_statics(state, "grant_evoke"):
+        if not _reaches_player(source_obj, static, pid):
+            continue
+        filt = static.get("affects_spells")
+        price = static.get("evoke_cost")
+        if not filt or not price:
+            # The loader requires both. Defaulting either would hand evoke to
+            # every spell in the game, or hand it over free.
             continue
         who = str(filt.get("controller", "you"))
         if who == "you" and source_obj.controller != pid:
@@ -3803,63 +3888,114 @@ def player_counter_replacements(
     return out
 
 
+#: The keys a ``damage_source`` with ``any_zone`` may name beside
+#: ``controller`` and ``exclude_self``: the face `_matches_printed` reads, and
+#: nothing that only a permanent has. "A **Giant** source you control"
+#: (Calamity Bearer), "a **red** source you control" (Torbran), "sources you
+#: control **of the chosen type**" (Collective Inferno) -- each a quality the
+#: instant on the stack has as readily as the creature on the battlefield,
+#: where "tapped", "attached" or "entered this turn" would describe a
+#: permanent and nothing else. The loader refuses any other key beside it.
+DAMAGE_SOURCE_FACE_KEYS = frozenset(
+    {
+        "types",
+        "any_types",
+        "not_types",
+        "subtypes",
+        "not_subtypes",
+        "supertypes",
+        "not_supertypes",
+        "colors",
+        "min_colors",
+        "colorless",
+        "keywords",
+        "not_keywords",
+        "name",
+        "mana_cost",
+        "mana_value",
+    }
+)
+
+
+def _dealer_controlled(obj: GameObject, source_obj: GameObject, dealer: Mapping[str, Any]) -> bool:
+    """The ``controller`` and ``exclude_self`` half of an any-zone ``damage_source``.
+
+    Off the dealer's controller wherever it stands: a spell's is whoever cast
+    it, a permanent's whoever holds it now, an emblem's the player who has it
+    (114.2). "**Another** source you control" (Thor, Asgard's Avenger) leaves
+    the static's own permanent out: its abilities' damage is dealt by it, and
+    a burn spell never is.
+    """
+    if dealer.get("exclude_self") and obj.oid == source_obj.oid:
+        return False
+    if is_chosen_player_spec(dealer.get("controller")):
+        return source_obj.chosen_player is not None and obj.controller == source_obj.chosen_player
+    who = str(dealer.get("controller") or "you")
+    if who == "you":
+        return obj.controller == source_obj.controller
+    if who == "opponent":
+        return obj.controller != source_obj.controller
+    return True
+
+
 def _matches_damage_source(
     state: GameState,
     obj: GameObject,
     source_obj: GameObject,
     dealer: Mapping[str, Any],
-    *,
-    derived: bool = False,
 ) -> bool:
     """Does ``obj`` answer a damage static's ``damage_source``?
 
-    `_matches` everywhere else, with one widening: a filter naming **only**
-    ``controller`` is "a source you control" and is answered off the dealer's
-    controller in whatever zone it is standing.
+    Two readings, and the printed noun picks between them (109.2, 109.5).
 
-    That distinction is the printed one. 109.5's "a source you control" covers
-    the instant on the stack, the token, the ability -- anything that can deal
-    damage -- while "equipped creature", "another creature", "a creature you
-    control that entered this turn" all name characteristics, and only a
-    permanent has those. `_matches` refuses anything off the battlefield by
-    construction, so it answers the second kind exactly and the first kind not
-    at all: Twinflame Tyrant and Fiery Emancipation are about burn spells
-    first and creatures second, and `op_damage`'s dealer for a burn spell is
-    the resolving *spell* object.
+    **A source**, in any zone. "A source you control" covers the instant on
+    the stack, the token, the ability -- anything that can deal damage -- and
+    `op_damage`'s dealer for a burn spell is the resolving *spell* object.
+    Twinflame Tyrant and Fiery Emancipation are about burn spells first and
+    creatures second. A filter naming **only** ``controller`` (and
+    ``exclude_self``) says it by its shape; a filter that also names a quality
+    of the source -- "a **Giant** source", "a **red** source", "sources ...
+    **of the chosen type**" -- says it with ``any_zone``, and its quality is
+    read off the source's current characteristics wherever it stands: `chars`
+    for a permanent, so a changeling and a creature granted the type (Arcane
+    Adaptation, Maskwood Nexus, "it becomes a Dragon") count, and
+    `off_battlefield_face` for anything else, so a Kindred instant of the
+    chosen type doubles from the stack, changeling CDA and off-battlefield
+    type grants included. A face-down spell shows no name, colour or
+    creature type, so it matches no quality.
 
-    Keyed on the filter's shape rather than a new key, because the shape
-    already says it: the moment a card names a type, a zone, an attachment or
-    any other characteristic it is describing a permanent and wants the
-    permanent reading. ``exclude_self`` beside ``controller`` keeps the
-    any-zone reading: "another source you control" is still "a source".
+    **A permanent**, everywhere else: "equipped creature", "another
+    creature", "a Lizard you control" all name a permanent (109.2), and
+    `_matches` refuses anything off the battlefield by construction, so it
+    answers them exactly. Read with ``derived`` -- the characteristics the
+    dealer has *now*, after every layer -- because no layer reads damage,
+    so asking `chars` here is no loop: "if a creature would deal damage"
+    asks about a creature-land that is animated and not about one that is
+    not.
 
-    An **empty** filter is not this -- ``{}`` falls through to `_matches`,
-    where the default ``controller: "you"`` makes it "a permanent you control".
-
-    ``derived`` is `_matches`' own: the characteristics the dealer has *now*,
-    after every layer. `replace_damage` reads the printed face;
-    `prevented_player_damage` reads the derived one, because "if a creature
-    would deal damage to you" asks about a creature-land that is animated and
-    not about one that is not.
+    An **empty** filter is neither widened shape -- ``{}`` falls through to
+    `_matches`, where the default ``controller: "you"`` makes it "a permanent
+    you control".
     """
-    if "controller" in dealer and set(dealer) <= {"controller", "exclude_self"}:
-        # "**Another** source you control" (Thor, Asgard's Avenger) is the same
-        # any-zone reading with the static's own permanent left out: its
-        # abilities' damage is dealt by it, and a burn spell never is.
-        if dealer.get("exclude_self") and obj.oid == source_obj.oid:
+    if dealer.get("any_zone") or (
+        "controller" in dealer and set(dealer) <= {"controller", "exclude_self"}
+    ):
+        if not _dealer_controlled(obj, source_obj, dealer):
             return False
-        if is_chosen_player_spec(dealer.get("controller")):
-            return (
-                source_obj.chosen_player is not None
-                and obj.controller == source_obj.chosen_player
+        face_filter = {k: v for k, v in dealer.items() if k in DAMAGE_SOURCE_FACE_KEYS}
+        if not face_filter:
+            return True
+        if obj.on_battlefield:
+            return _matches(
+                state, obj, source_obj, {**face_filter, "controller": "any"}, derived=True
             )
-        who = str(dealer.get("controller") or "you")
-        if who == "you":
-            return obj.controller == source_obj.controller
-        if who == "opponent":
-            return obj.controller != source_obj.controller
-        return True
-    return _matches(state, obj, source_obj, dealer, derived=derived)
+        if obj.face_down:
+            return False
+        face_filter = resolve_chosen_colors(
+            resolve_chosen_subtypes(face_filter, source_obj), source_obj
+        )
+        return _matches_printed(off_battlefield_face(state, obj), face_filter, cdas=False)
+    return _matches(state, obj, source_obj, dealer, derived=True)
 
 
 def _damage_replacements(
@@ -4084,9 +4220,7 @@ def prevented_player_damage(
         dealer = static.get("damage_source")
         if dealer is not None:
             obj = state.objects.get(source_oid) if source_oid is not None else None
-            if obj is None or not _matches_damage_source(
-                state, obj, source_obj, dealer, derived=True
-            ):
+            if obj is None or not _matches_damage_source(state, obj, source_obj, dealer):
                 continue
         total += max(0, _static_value(state, static.get("amount"), source_obj))
     return total
@@ -4134,5 +4268,6 @@ def commander_subtypes(state: GameState, pid: int) -> frozenset[str]:
         if obj.zone is Zone.BATTLEFIELD:
             out |= set(chars(state, oid).subtypes)
         else:
-            out |= set(state.card_of(obj).subtypes)
+            card = state.card_of(obj)
+            out |= card.subtypes | card.cda_subtypes  # 604.3: changeling in the command zone
     return frozenset(out)

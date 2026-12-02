@@ -3997,38 +3997,7 @@
           "affects": {
             "self_only": true
           },
-          "subtypes": [
-            "Human",
-            "Soldier",
-            "Warrior",
-            "Wizard",
-            "Cleric",
-            "Rogue",
-            "Knight",
-            "Elf",
-            "Goblin",
-            "Zombie",
-            "Vampire",
-            "Spirit",
-            "Beast",
-            "Elemental",
-            "Dragon",
-            "Angel",
-            "Demon",
-            "Sphinx",
-            "Bird",
-            "Cat",
-            "Snake",
-            "Insect",
-            "Serpent",
-            "Giant",
-            "Orc",
-            "Merfolk",
-            "Druid",
-            "Shaman",
-            "Bear",
-            "Wall"
-          ]
+          "subtypes": "all_creature_types"
         }
       ]
     },
@@ -5414,38 +5383,7 @@
           "affects": {
             "self_only": true
           },
-          "subtypes": [
-            "Human",
-            "Soldier",
-            "Warrior",
-            "Wizard",
-            "Cleric",
-            "Rogue",
-            "Knight",
-            "Elf",
-            "Goblin",
-            "Zombie",
-            "Vampire",
-            "Spirit",
-            "Beast",
-            "Elemental",
-            "Dragon",
-            "Angel",
-            "Demon",
-            "Sphinx",
-            "Bird",
-            "Cat",
-            "Snake",
-            "Insect",
-            "Serpent",
-            "Giant",
-            "Orc",
-            "Merfolk",
-            "Druid",
-            "Shaman",
-            "Bear",
-            "Wall"
-          ]
+          "subtypes": "all_creature_types"
         }
       ]
     },
@@ -5476,38 +5414,7 @@
           "affects": {
             "self_only": true
           },
-          "subtypes": [
-            "Human",
-            "Soldier",
-            "Warrior",
-            "Wizard",
-            "Cleric",
-            "Rogue",
-            "Knight",
-            "Elf",
-            "Goblin",
-            "Zombie",
-            "Vampire",
-            "Spirit",
-            "Beast",
-            "Elemental",
-            "Dragon",
-            "Angel",
-            "Demon",
-            "Sphinx",
-            "Bird",
-            "Cat",
-            "Snake",
-            "Insect",
-            "Serpent",
-            "Giant",
-            "Orc",
-            "Merfolk",
-            "Druid",
-            "Shaman",
-            "Bear",
-            "Wall"
-          ]
+          "subtypes": "all_creature_types"
         }
       ]
     },
@@ -5831,38 +5738,7 @@
           "affects": {
             "self_only": true
           },
-          "subtypes": [
-            "Human",
-            "Soldier",
-            "Warrior",
-            "Wizard",
-            "Cleric",
-            "Rogue",
-            "Knight",
-            "Elf",
-            "Goblin",
-            "Zombie",
-            "Vampire",
-            "Spirit",
-            "Beast",
-            "Elemental",
-            "Dragon",
-            "Angel",
-            "Demon",
-            "Sphinx",
-            "Bird",
-            "Cat",
-            "Snake",
-            "Insect",
-            "Serpent",
-            "Giant",
-            "Orc",
-            "Merfolk",
-            "Druid",
-            "Shaman",
-            "Bear",
-            "Wall"
-          ]
+          "subtypes": "all_creature_types"
         }
       ]
     },

@@ -376,7 +376,8 @@ OPS: dict[str, tuple[str, str, str | None]] = {
                 "Creature-lands"),
     "add_subtype": ("Modify", "Permanents gain a subtype in addition to their others, "
                     "for good, for a duration, or `while_counter` (with `counter`) for as long "
-                    "as a counter of that kind stays on it.",
+                    "as a counter of that kind stays on it; `\"subtypes\": \"all_creature_types\"` "
+                    "is every creature type.",
                     '"It becomes a Vampire in addition to its other types"'),
     "add_color": ("Modify", "Permanents gain a colour in addition to their others, for as long "
                   "as they stay on the battlefield; no duration, no type or size.",
@@ -404,7 +405,7 @@ OPS: dict[str, tuple[str, str, str | None]] = {
     "lose_life": ("Life & damage", "A player loses N life; `as` records how much.", None),
     "damage": ("Life & damage", "A source deals N damage to objects or players; `excess_to` spills over; "
                "`defender_of` hits what a creature is attacking; `divided` splits it among a target spec "
-               "as the spell is cast; `as` records how much was actually dealt.",
+               "as the spell is cast or the trigger is put on the stack; `as` records how much was actually dealt.",
                "`damage`'s `excess_to`"),
     "fight": ("Life & damage", "Two creatures fight.", H_FIGHT),
     "add_poison": ("Life & damage", "A player gets N poison counters.", None),
@@ -747,8 +748,10 @@ VALUES: dict[str, Entry] = {
     "loop_value": ("The current item of an enclosing `for_each`.", None),
     "graveyard_plays_this_turn": ("Spells the player cast from a graveyard plus abilities of cards in a graveyard they activated, this turn.", H_LEDGER),
     "loyalty_activations_this_turn": ("Loyalty abilities the player activated this turn.", H_LEDGER),
-    "mana_spent_of": ("Mana of a color actually spent to cast this.",
+    "mana_spent_of": ("Total mana actually spent to cast an object, every color and colorless.",
                       "`mana_spent_of` — what was paid, not what is printed"),
+    "mana_spent_of_color": ("Units of one color (`W`/`U`/`B`/`R`/`G`) spent to cast this, generic part included (\"if {G}{G} was spent\").",
+                            "`mana_spent_of_color` — how much of one color was spent"),
     "mana_spent_from": ("Units of mana spent to cast this whose source matched a `paid_by`-style filter (\"for each mana from a Desert\").",
                         "`mana_spent_from` — how much of the payment came from a kind of permanent"),
     "mana_symbols": ("Pips of a color, or of any of a list of colors, among a pool's mana costs (chroma, devotion).", "Counting mana symbols"),
@@ -812,6 +815,8 @@ CONDITIONS: dict[str, Entry] = {
     "cast_from_graveyard": ("This spell was cast from a graveyard.", None),
     "cast_from_hand": ("This spell was cast from hand.", None),
     "cast_from_exile": ("This spell was cast from exile (foretell, plot or any exile play permission).", None),
+    "foretold": ("This spell was a foretold card when it was cast from exile (702.143), whatever cost was paid.",
+                 '"If this spell was foretold"'),
     "cmp": ("Compare `left` and `right` values with `op`.", None),
     "combat_damage_by": ("A player was dealt combat damage this turn by one of these subtypes (prowl).",
                          None),
@@ -992,6 +997,8 @@ TRIGGER_EVENT_DESCRIPTIONS: dict[str, Entry] = {
     "token_created": ("A token is created.", None),
     "turned_face_up": ("A face-down permanent is turned face up; the subject is that permanent, face up.",
                        '"When this creature is turned face up"'),
+    "transforms": ("A permanent transforms in place (701.28); the subject is that permanent, showing the face it turned to.",
+                   '`transforms` — "Whenever this creature transforms into …"'),
     "upkeep": ("At the beginning of the upkeep.", None),
     "wins_clash": ("A clashing player wins a clash (701.23b), whatever made it; a lost or tied clash fires nothing.",
                    "Clash"),
@@ -1011,7 +1018,8 @@ STATICS: dict[str, Entry] = {
     "add_mana_on_tap": ("Whenever a matching permanent is tapped for mana, add extra mana.", None),
     "add_subtype": ("Matching permanents have an extra subtype; a printed one with "
                     "`off_battlefield` also reaches matching spells you control and cards "
-                    "you own in every other zone.",
+                    "you own in every other zone; `\"subtypes\": \"all_creature_types\"` is "
+                    "every creature type (changeling).",
                     '"…is the chosen type in addition to its other types"'),
     "attack_tax": ("Matching creatures can't attack unless their controller pays "
                    "(`x_per_attacker`: {X} read off each attacker).",
@@ -1072,7 +1080,9 @@ STATICS: dict[str, Entry] = {
                             "cards surveilled this turn by `surveilled_this_turn`, for life equal "
                             "to their mana value with `pay_life_instead`, for an escape "
                             "cost with `escape`, or with retrace's land discard on top with "
-                            "`grants_retrace`; with "
+                            "`grants_retrace`; metered once per permanent type, the type a "
+                            "multi-type card is billed as named by its cast line, with "
+                            "`per_permanent_type`; with "
                             "`active_zones: [\"graveyard\"]`, the card may cast itself from there.",
                             H_CASTING_FROM_GY),
     "cast_from_library_top": ("The player may cast spells from the top of their library: for life "
@@ -1117,6 +1127,8 @@ STATICS: dict[str, Entry] = {
                    "`grant_warp` — a card-level price handed to somebody else's cards"),
     "grant_blitz": ("Matching creature spells the player casts have blitz at their own mana cost.",
                     "`grant_blitz` — blitz at a spell's own mana cost"),
+    "grant_evoke": ("Matching spells the player casts from hand have evoke for a price.",
+                    "`grant_evoke` — evoke for a price handed to spells you cast from hand"),
     "grant_miracle": ("Matching cards in the player's hand have miracle for a price.",
                       "`grant_miracle` — miracle handed to cards in your hand"),
     "grant_pay_generic_with": ("Matching spells the player casts have convoke, improvise or delve.",
@@ -1149,8 +1161,9 @@ STATICS: dict[str, Entry] = {
                                                   '"Can\'t cause you to discard cards or sacrifice permanents"'),
     "play_lands_from_graveyard": ("The player may play lands from their graveyard: every land, or "
                                   "only those whose printed face matches `affects_spells`, or "
-                                  "those surveilled this turn with `surveilled_this_turn`.",
-                                  None),
+                                  "those surveilled this turn with `surveilled_this_turn`; "
+                                  "one a turn, as the land type's use, with `per_permanent_type`.",
+                                  H_CASTING_FROM_GY),
     "play_lands_from_library_top": ("The player may play lands from the top of their library.", None),
     "plot_cost_reduction": ("Plotting a card from the player's hand costs N less generic mana.", "Plot"),
     "blitz_cost_reduction": ("Blitz costs the player pays cost N less generic mana.",
@@ -1276,6 +1289,8 @@ ABILITY_COSTS: dict[str, Entry] = {
                "behold — choose a permanent or reveal a card"),
     "reveal_from_hand": ("Reveal matching cards from your own hand; nothing moves.",
                          "behold — choose a permanent or reveal a card"),
+    "choose_type": ("`\"creature_type\"`: choose a creature type as the cost is paid, then `behold` creatures of it; the spell reads it as `{\"chosen_type_of\": \"self\"}`. Spell additional costs only.",
+                    "behold — choose a permanent or reveal a card"),
     "exile_self": ("Exile the source.", None),
     "exile_self_from_hand": ("Exile this card from your hand.", None),
     "tuck_self": ("Put the source on the bottom of its owner's library.",
@@ -1410,6 +1425,8 @@ RIDER_KEYS: dict[str, Entry] = {
     "annihilator": ("Annihilator N: the N, beside `annihilator` in `keywords`.", "Annihilator N"),
     "vanishing": ("Vanishing N: the time counters it enters with; the upkeep tick and the sacrifice are supplied.",
                   "Vanishing — a permanent that counts itself out"),
+    "companion": ("Companion: the printed deckbuilding condition, verbatim; inert in a game (702.139a).",
+                  "Companion — a keyword that works outside the game"),
     "morph_counter": ("Megamorph: turns face up with a +1/+1 counter, beside `morph`.", H_MORPH),
     "as_cast": ("Named values fixed as the spell is cast, read by `spell_effects` as `{\"binding\": name}`.",
                 '"As you cast this spell" — a value fixed at cast time'),

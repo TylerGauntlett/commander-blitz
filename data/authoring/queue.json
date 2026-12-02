@@ -8216,7 +8216,7 @@
       "name": "Ancient Amphitheater",
       "reason": "",
       "scryfall_id": "ac1a0c88-dc72-459d-bcca-f37eb46cba92",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -14952,13 +14952,13 @@
     },
     "Ashling, Rekindled // Ashling, Rimebound": {
       "edhrec_rank": 5925,
-      "gate": "template",
+      "gate": null,
       "name": "Ashling, Rekindled // Ashling, Rimebound",
-      "reason": "no template for: Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a car",
+      "reason": "",
       "scryfall_id": "7110cae6-b0ed-4495-9f36-751ce25c9538",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Ashling, the Extinguisher": {
       "edhrec_rank": 13765,
@@ -14972,13 +14972,13 @@
     },
     "Ashling, the Limitless": {
       "edhrec_rank": 5749,
-      "gate": "template",
+      "gate": null,
       "name": "Ashling, the Limitless",
-      "reason": "no template for: Elemental permanent spells you cast from your hand gain evoke {4} as you cast them",
+      "reason": "",
       "scryfall_id": "5924c01f-2815-4e37-b700-3ba6cc81e0e4",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Ashmouth Hound": {
       "edhrec_rank": 22423,
@@ -16436,7 +16436,7 @@
       "name": "Auntie's Hovel",
       "reason": "",
       "scryfall_id": "c5585b62-b9dc-4a48-bf2a-a25d14dbd7a3",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -18046,7 +18046,7 @@
       "name": "Avian Changeling",
       "reason": "",
       "scryfall_id": "dd21451e-42c5-4ed8-9b08-f07b3e97ef09",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -42612,13 +42612,13 @@
     },
     "Celestial Reunion": {
       "edhrec_rank": 9896,
-      "gate": "template",
+      "gate": null,
       "name": "Celestial Reunion",
-      "reason": "no template for: As an additional cost to cast this spell, you may choose a creature type and behold two cr",
+      "reason": "",
       "scryfall_id": "583b2863-aca1-4dab-9196-ea453b5d9454",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Celestial Sword": {
       "edhrec_rank": 30874,
@@ -44646,7 +44646,7 @@
       "name": "Changeling Sentinel",
       "reason": "",
       "scryfall_id": "fe7e0c9f-000d-494d-86f6-95e8d2b59ac7",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -46206,7 +46206,7 @@
       "name": "Chitinous Graspling",
       "reason": "",
       "scryfall_id": "a9767360-d536-4902-9d2d-1f3474ce89d6",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -46436,7 +46436,7 @@
       "name": "Choked Estuary",
       "reason": "",
       "scryfall_id": "0c37e84e-e7e0-4dfe-bf17-daeb2e434861",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -50592,13 +50592,13 @@
     },
     "Collective Inferno": {
       "edhrec_rank": 3660,
-      "gate": "template",
+      "gate": null,
       "name": "Collective Inferno",
-      "reason": "no template for: Convoke",
+      "reason": "",
       "scryfall_id": "1ec084cc-997d-4079-b445-8f701ec3c277",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Collective Nightmare": {
       "edhrec_rank": 23226,
@@ -94382,13 +94382,13 @@
     },
     "Fell the Profane // Fell Mire": {
       "edhrec_rank": 203,
-      "gate": "template",
+      "gate": null,
       "name": "Fell the Profane // Fell Mire",
-      "reason": "no template for: Destroy target creature or planeswalker",
+      "reason": "",
       "scryfall_id": "a3cb782d-c459-468d-9779-9b5669abc337",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Felling Blow": {
       "edhrec_rank": 11072,
@@ -98212,13 +98212,13 @@
     },
     "Flamekin Village": {
       "edhrec_rank": 3623,
-      "gate": "template",
+      "gate": null,
       "name": "Flamekin Village",
-      "reason": "no template for: {R}, {T}: Target creature gains haste until end of turn",
+      "reason": "",
       "scryfall_id": "df0affe7-92d8-422f-833d-74089626b829",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Flamerush Rider": {
       "edhrec_rank": 4737,
@@ -101366,7 +101366,7 @@
       "name": "Foreboding Ruins",
       "reason": "",
       "scryfall_id": "76fdf6be-e13b-49ee-9d50-8625edb49951",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -102066,7 +102066,7 @@
       "name": "Fortified Village",
       "reason": "",
       "scryfall_id": "15f81ac6-a550-4782-a3a9-22d7fef1c206",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -103946,7 +103946,7 @@
       "name": "Frostboil Snarl",
       "reason": "",
       "scryfall_id": "20a82ce4-da2b-4210-94f6-2778eca608e7",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -104872,13 +104872,13 @@
     },
     "Fury": {
       "edhrec_rank": 2389,
-      "gate": "template",
+      "gate": null,
       "name": "Fury",
-      "reason": "no template for: When this creature enters, it deals 4 damage divided as you choose among any number of tar",
+      "reason": "",
       "scryfall_id": "932d0fb9-382d-464a-9427-b91fa2398cdb",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Fury Charm": {
       "edhrec_rank": 9632,
@@ -104946,7 +104946,7 @@
       "name": "Furycalm Snarl",
       "reason": "",
       "scryfall_id": "afc12892-4978-4442-ace5-c4dea5c0ee00",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -106066,7 +106066,7 @@
       "name": "Game Trail",
       "reason": "",
       "scryfall_id": "4d62258f-135b-44ca-a27d-3c2267f408a5",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -106086,7 +106086,7 @@
       "name": "Game-Trail Changeling",
       "reason": "",
       "scryfall_id": "f2bfd529-9ef5-4497-8545-9a25ac384849",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -106276,7 +106276,7 @@
       "name": "Gangly Stompling",
       "reason": "",
       "scryfall_id": "502000a7-a3c1-4259-aea5-ff01724396a1",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -106316,9 +106316,9 @@
       "name": "Gardenize",
       "reason": "",
       "scryfall_id": "1ed34863-2dca-444e-85ea-70f305b0d32a",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Garenbrig Carver // Shield's Might": {
       "edhrec_rank": 21157,
@@ -110826,7 +110826,7 @@
       "name": "Gilt-Leaf Palace",
       "reason": "",
       "scryfall_id": "262d0329-db88-4bcb-87d3-979edb5bac8b",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -125042,13 +125042,13 @@
     },
     "Haunting Voyage": {
       "edhrec_rank": 3713,
-      "gate": "template",
+      "gate": null,
       "name": "Haunting Voyage",
-      "reason": "no template for: Choose a creature type. Return up to two creature cards of that type from your graveyard t",
+      "reason": "",
       "scryfall_id": "203ddc5e-3824-4a97-b97d-aeda7b82c704",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Haunting Wind": {
       "edhrec_rank": 25125,
@@ -136496,7 +136496,7 @@
       "name": "Impostor of the Sixth Pride",
       "reason": "",
       "scryfall_id": "41dfb1c3-d81f-4a27-add4-568da1e23bdc",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -144072,13 +144072,13 @@
     },
     "Jegantha, the Wellspring": {
       "edhrec_rank": 3861,
-      "gate": "template",
+      "gate": null,
       "name": "Jegantha, the Wellspring",
-      "reason": "no template for: Companion — No card in your starting deck has more than one of the same mana symbol in its",
+      "reason": "",
       "scryfall_id": "79ec30d9-daf7-4f1d-ac16-4d11e8160d97",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "template:companion",
+      "status": "done",
+      "wanted": true
     },
     "Jelenn Sphinx": {
       "edhrec_rank": 23844,
@@ -144172,13 +144172,13 @@
     },
     "Jenova, Ancient Calamity": {
       "edhrec_rank": 4448,
-      "gate": "template",
+      "gate": null,
       "name": "Jenova, Ancient Calamity",
-      "reason": "no template for: At the beginning of combat on your turn, put a number of +1/+1 counters equal to Jenova's ",
+      "reason": "",
       "scryfall_id": "22dd493f-e481-4563-8f87-c5bdbfd54fdd",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Jenson Carthalion, Druid Exile": {
       "edhrec_rank": 7723,
@@ -177676,7 +177676,7 @@
       "name": "Mischievous Sneakling",
       "reason": "",
       "scryfall_id": "3b66fa00-2fa6-4060-9e7f-8e3fde6deb73",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -182802,13 +182802,13 @@
     },
     "Muldrotha, the Gravetide": {
       "edhrec_rank": 1104,
-      "gate": "template",
+      "gate": null,
       "name": "Muldrotha, the Gravetide",
-      "reason": "no template for: During each of your turns, you may play a land and cast a permanent spell of each permanen",
+      "reason": "",
       "scryfall_id": "705b4d97-2f50-47f7-9053-d748f4337553",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Mulldrifter": {
       "edhrec_rank": 584,
@@ -183286,7 +183286,7 @@
       "name": "Murmuring Bosk",
       "reason": "",
       "scryfall_id": "87d11136-c8d6-402d-8cb4-cc0117fe2f1a",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -183446,7 +183446,7 @@
       "name": "Mutable Explorer",
       "reason": "",
       "scryfall_id": "8d10a060-5abd-4982-996c-a8fc420e44ba",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -183566,7 +183566,7 @@
       "name": "Mutavault",
       "reason": "",
       "scryfall_id": "2ac4ada1-1b60-49ec-b187-0b2844d5704f",
-      "source": "template:creature-land",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -186396,7 +186396,7 @@
       "name": "Necroblossom Snarl",
       "reason": "",
       "scryfall_id": "4355ba23-de6a-4f18-baf4-82ae47cc2965",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -194722,13 +194722,13 @@
     },
     "Omni-Changeling": {
       "edhrec_rank": 6458,
-      "gate": "template",
+      "gate": null,
       "name": "Omni-Changeling",
-      "reason": "no template for: Convoke",
+      "reason": "",
       "scryfall_id": "f29ce8f9-42a3-43fa-8197-666cc26e2c76",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Omni-Cheese Pizza": {
       "edhrec_rank": 14223,
@@ -207496,7 +207496,7 @@
       "name": "Port Town",
       "reason": "",
       "scryfall_id": "3f962cab-c058-41f5-b7e1-5b063f374eb0",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -209056,7 +209056,7 @@
       "name": "Prideful Feastling",
       "reason": "",
       "scryfall_id": "7578cb61-f606-4559-a10a-343a583228ab",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -223236,9 +223236,9 @@
       "name": "Replicator",
       "reason": "",
       "scryfall_id": "98308586-5ac3-4130-878b-d235b9e1343c",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Repopulate": {
       "edhrec_rank": 19828,
@@ -241006,7 +241006,7 @@
       "name": "Secluded Glen",
       "reason": "",
       "scryfall_id": "ef35566b-79cb-4462-9711-7f5322b3a528",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -247266,19 +247266,19 @@
       "name": "Shineshadow Snarl",
       "reason": "",
       "scryfall_id": "7a198106-4d31-4e10-884a-bdf2316f8088",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
     "Shinestriker": {
       "edhrec_rank": 10981,
-      "gate": "template",
+      "gate": null,
       "name": "Shinestriker",
-      "reason": "no template for: Vivid — When this creature enters, draw cards equal to the number of colors among permanen",
+      "reason": "",
       "scryfall_id": "214e78f9-5364-49ab-b17e-0c76549c583e",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Shinewend": {
       "edhrec_rank": 19177,
@@ -298412,13 +298412,13 @@
     },
     "Twinflame Travelers": {
       "edhrec_rank": 5606,
-      "gate": "template",
+      "gate": null,
       "name": "Twinflame Travelers",
-      "reason": "no template for: If a triggered ability of another Elemental you control triggers, it triggers an additiona",
+      "reason": "",
       "scryfall_id": "5fc9f409-3aef-4403-bf17-6e9a72ecfada",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Twinflame Tyrant": {
       "edhrec_rank": 822,
@@ -301796,7 +301796,7 @@
       "name": "Universal Automaton",
       "reason": "",
       "scryfall_id": "bdb05eed-4c00-485d-a519-293a18815324",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -306516,7 +306516,7 @@
       "name": "Venomous Changeling",
       "reason": "",
       "scryfall_id": "4c5a1d73-d102-469b-82ca-ec18f616375e",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -308846,7 +308846,7 @@
       "name": "Vineglimmer Snarl",
       "reason": "",
       "scryfall_id": "445bd162-b523-45f4-83d0-ffc702fc1fac",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -313976,7 +313976,7 @@
       "name": "Wanderwine Hub",
       "reason": "",
       "scryfall_id": "934bd7eb-4f35-470b-92e9-245ad22b8cef",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -321092,13 +321092,13 @@
     },
     "Wistfulness": {
       "edhrec_rank": 8680,
-      "gate": "template",
+      "gate": null,
       "name": "Wistfulness",
-      "reason": "no template for: When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchan",
+      "reason": "",
       "scryfall_id": "280eb666-e918-4640-9c43-19bc71af06b6",
-      "source": "",
-      "status": "pending",
-      "wanted": false
+      "source": "agent",
+      "status": "done",
+      "wanted": true
     },
     "Wit's End": {
       "edhrec_rank": 21031,
@@ -322306,7 +322306,7 @@
       "name": "Woodland Changeling",
       "reason": "",
       "scryfall_id": "5970fdca-4c7b-49a1-9804-e3f4aee5a340",
-      "source": "template:changeling",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },

@@ -8,7 +8,7 @@ from typing import Any
 
 from ..enums import Zone
 from ..errors import DslError
-from ..objects import playable_duration_of
+from ..objects import CopiableValues, GameObject, playable_duration_of
 from ..player_statics import forced_discard_or_sacrifice_barred
 from ..primitives import add_counters, attach, create_token
 from ..stack import pull_spell_off_stack
@@ -179,6 +179,9 @@ def op_become_copy(ctx: EffectContext, spec: Mapping[str, Any]):
         if obj is None or not obj.on_battlefield:
             continue
         obj.copying = copied.id
+        # Over a token's inherited copy too: a later copy effect overwrites
+        # every copiable value, its creating exception included (613.2a).
+        obj.copy_overrides_with_copy = False
         obj.copying_name = spec.get("except_name")
         obj.copying_keywords = frozenset(added) if added else None
         obj.copying_remove_supertypes = None
@@ -994,6 +997,23 @@ def _fixed_exception(
     return fixed
 
 
+def _copiable_values(source: GameObject, *, by_target: bool) -> CopiableValues:
+    """What a copy of ``source`` copies beyond its printed card (707.2).
+
+    A permanent answers with its copiable values now. One that has left the
+    battlefield answers with them as it last existed there (608.2h), the
+    snapshot `zones.move_object` took as it left (`left_copiable`) -- "create a
+    token that's a copy of **it**" about a sacrificed or destroyed permanent.
+    A target off the battlefield is a card (a creature card in a graveyard,
+    Feldon of the Third Path): it was chosen where it is, so it is copied as
+    the card it is, and so is a card that has moved since it left, whose
+    snapshot that move replaced.
+    """
+    if not source.on_battlefield and not by_target and source.left_copiable is not None:
+        return source.left_copiable
+    return source.copiable_values()
+
+
 @register("copy_permanent")
 def op_copy_permanent(ctx: EffectContext, spec: Mapping[str, Any]):
     """ "Create a token that's a copy of target creature."
@@ -1001,8 +1021,18 @@ def op_copy_permanent(ctx: EffectContext, spec: Mapping[str, Any]):
     The object model already *is* a copy model: an object's identity is its
     ``def_id`` pointing at a `CardDef`, and `is_token` is a separate flag.  So a
     token copy is a token whose ``def_id`` is the copied permanent's -- which is
-    also exactly right, because a copy copies the printed card and not the
-    counters, damage or Auras that have accumulated on it.
+    also exactly right, because a copy copies the copiable values and not the
+    counters, damage or Auras that have accumulated on it (707.2). Those values
+    are the printed card, the exception a token's creating effect set, and the
+    copy effect the permanent is under with its exceptions: a copy of a
+    Metamorph copying a Bear is made as that copy (`create_token`'s
+    ``copy_effect``), an artifact Bear.
+
+    A permanent that has left the battlefield is copied as it last existed
+    there (608.2h), from the snapshot `zones.move_object` took
+    (`GameObject.left_copiable`): Ashling, the Limitless's "a copy of **it**"
+    of a sacrificed Omni-Changeling that was copying something. See
+    `_copiable_values` for the cards that are copied as cards instead.
 
     Unlike `create_token` this names no token id, so there is nothing for
     `validate_token_references` to check and nothing to pre-declare: the thing
@@ -1055,15 +1085,18 @@ def op_copy_permanent(ctx: EffectContext, spec: Mapping[str, Any]):
     exception = _fixed_exception(ctx, spec.get("except_") or spec.get("except"))
     attacking = _attacking_player(ctx, spec, _attack_target)
     made: list[int] = []
+    by_target = isinstance(selector, Mapping) and "target" in selector
     for oid in oids:
         source = ctx.state.objects.get(oid)
         if source is None:
             continue
+        values = _copiable_values(source, by_target=by_target)
+        inherited_overrides = values.overrides or {}
         # 707.2: a token's copiable values are the ones the effect that created
         # it set -- an X/X Shark's size, an eternalized token's 4/4 -- so they
         # come along, and this copy's own exception goes on top (707.9b).
-        overrides = {**(source.copy_overrides or {}), **(exception or {})}
-        if inherited := (source.copy_overrides or {}).get("add_keywords"):
+        overrides = {**inherited_overrides, **(exception or {})}
+        if inherited := inherited_overrides.get("add_keywords"):
             # Keywords are an addition, so an inherited haste and this copy's
             # flying both stand: a copy of a Twinflame token made by Will of
             # the Temur has haste and flying.
@@ -1074,13 +1107,12 @@ def op_copy_permanent(ctx: EffectContext, spec: Mapping[str, Any]):
             copies = yield from ask_token_copies(ctx, pid, amount)
             # "You may have this creature enter as a copy of…" on the copied
             # card (an embalmed Vizier of Many Faces): asked of each token now,
-            # before it exists. Not of a copy of a permanent that is itself
-            # copying something -- its token is made from the printed card
-            # (`docs/rules-coverage.md`), whose clause the copiable values it
-            # should have taken do not print.
+            # before it exists. Not of a copy of a permanent that was itself
+            # copying something: the token is a copy of what that permanent
+            # copied (707.2), which does not print the clause.
             entering = (
                 []
-                if source.copying is not None
+                if values.effect is not None
                 else (
                     yield from ask_token_enters_copies(
                         ctx, pid, source.def_id, amount, copies
@@ -1100,6 +1132,7 @@ def op_copy_permanent(ctx: EffectContext, spec: Mapping[str, Any]):
                     copies=copies,
                     embalmed=bool(spec.get("embalm")),
                     enters_copies=entering,
+                    copy_effect=values.effect,
                 )
             )
     if made and attacking is not None:
