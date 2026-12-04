@@ -1,6 +1,6 @@
 {
   "window_years": 5,
-  "as_of": "2026-11-13",
+  "as_of": "2026-12-03",
   "rows": [
     {
       "id": "trc_federation_fleet",
@@ -1401,34 +1401,6 @@
         {
           "name": "Chishiro, the Shattered Blade",
           "scryfall_id": "bffa36ac-137d-481c-b1b7-76a88ef15d54"
-        }
-      ]
-    },
-    {
-      "id": "voc_spirit_squadron",
-      "product": "Spirit Squadron",
-      "set_code": "VOC",
-      "set_name": "Crimson Vow Commander",
-      "date": "2021-11-19",
-      "source": "https://mtgjson.com/api/v5/decks/SpiritSquadron_VOC.json",
-      "commanders": [
-        {
-          "name": "Millicent, Restless Revenant",
-          "scryfall_id": "2b86b538-0766-440d-a2cd-f5d5bfcfb010"
-        }
-      ]
-    },
-    {
-      "id": "voc_vampiric_bloodline",
-      "product": "Vampiric Bloodline",
-      "set_code": "VOC",
-      "set_name": "Crimson Vow Commander",
-      "date": "2021-11-19",
-      "source": "https://mtgjson.com/api/v5/decks/VampiricBloodline_VOC.json",
-      "commanders": [
-        {
-          "name": "Strefan, Maurer Progenitor",
-          "scryfall_id": "8f54c6ce-fde4-47ef-a106-5c68b4397f99"
         }
       ]
     }
